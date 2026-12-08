@@ -24,6 +24,13 @@ class HomePageTest extends TestCase
         $this->assertSame(1, substr_count($response->getContent(), '<h1'));
     }
 
+    public function test_homepage_has_the_previous_sites_title_and_description(): void
+    {
+        $this->get('/')
+            ->assertSee('<title>Best Train Tours &amp; Rail Vacations Worldwide | GoRail Travel</title>', false)
+            ->assertSee('<meta name="description" content="Book the best train tours', false);
+    }
+
     public function test_unverified_claims_offers_and_reviews_are_not_on_the_homepage(): void
     {
         $response = $this->get('/');

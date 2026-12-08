@@ -69,6 +69,12 @@ class CatalogueSeeder extends Seeder
         'search-location-by-map-test',
     ];
 
+    /** The previous site's home page title and description. */
+    private const HOME_SEO = [
+        'seo_title' => 'Best Train Tours & Rail Vacations Worldwide | GoRail Travel',
+        'meta_description' => 'Book the best train tours and rail vacations worldwide. Explore scenic rail journeys, luxury trains, and unforgettable travel experiences with GoRail Travel.',
+    ];
+
     public function run(): void
     {
         DB::transaction(function () {
@@ -77,6 +83,7 @@ class CatalogueSeeder extends Seeder
 
             $maps = $this->seedTaxonomies($terms);
             $this->seedPages($pages, $maps);
+            $this->seedHomeSeo();
             $this->seedPackages($this->data('packages'), $maps);
             $this->seedPosts($this->data('posts'));
             $this->seedPageContent($this->data('page_content'));
@@ -173,6 +180,18 @@ class CatalogueSeeder extends Seeder
             }
 
             $this->url($record, $row['path']);
+        }
+    }
+
+    /** Fills the home page's search text; anything already set in the admin is kept. */
+    private function seedHomeSeo(): void
+    {
+        $home = UrlPath::firstWhere('path', '/')?->routable;
+
+        foreach (self::HOME_SEO as $field => $value) {
+            if ($home && ! $home->{$field}) {
+                $home->update([$field => $value]);
+            }
         }
     }
 

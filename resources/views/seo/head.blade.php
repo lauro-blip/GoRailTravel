@@ -1,8 +1,10 @@
 @php
     $brand = $settings['brand_name'] ?? config('app.name');
     $meta = $seo ?? [];
-    $title = $meta['title'] ?? (trim($__env->yieldContent('title')) ?: $brand);
-    $description = $meta['description'] ?? trim($__env->yieldContent('description'));
+    // Blade has already escaped section text; decode it so the tags below do not escape it twice.
+    $section = fn (string $name) => html_entity_decode(trim($__env->yieldContent($name)), ENT_QUOTES);
+    $title = $meta['title'] ?? ($section('title') ?: $brand);
+    $description = $meta['description'] ?? $section('description');
     $canonical = $meta['canonical'] ?? rtrim(url(request()->getPathInfo()), '/').'/';
     $image = $meta['image'] ?? ($settings['logo'] ?? null);
     $organisation = array_filter([
