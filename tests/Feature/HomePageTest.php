@@ -50,6 +50,13 @@ class HomePageTest extends TestCase
         $this->get('/')->assertHeaderMissing('X-Robots-Tag');
     }
 
+    public function test_old_addresses_redirect_in_one_hop_keeping_the_trailing_slash(): void
+    {
+        $response = $this->get('/regions/central-europe/poland-test/')->assertStatus(301);
+
+        $this->assertSame('/regions/central-europe/poland/', $response->headers->get('Location'));
+    }
+
     public function test_every_internal_menu_link_resolves(): void
     {
         $broken = MenuItem::whereNotNull('url')->distinct()->pluck('url')

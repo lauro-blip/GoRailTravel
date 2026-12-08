@@ -17,7 +17,8 @@ class ContentController extends Controller
         $path = $path === '/' ? '/' : $path.'/';
 
         if ($redirect = Redirect::firstWhere('from_path', $path)) {
-            return redirect($redirect->to_path, $redirect->status);
+            // away() keeps the trailing slash; redirect() would strip it and cause a second hop.
+            return redirect()->away($redirect->to_path, $redirect->status);
         }
 
         $record = UrlPath::with('routable')->firstWhere('path', $path)?->routable;
