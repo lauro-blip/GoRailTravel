@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Page;
 use App\Models\Redirect;
 use App\Models\UrlPath;
 use Illuminate\Http\Request;
@@ -19,13 +20,13 @@ class ContentController extends Controller
             return redirect($redirect->to_path, $redirect->status);
         }
 
-        if ($path === '/') {
-            return response()->view('placeholder', ['title' => 'Go Rail Travel']);
-        }
-
         $record = UrlPath::with('routable')->firstWhere('path', $path)?->routable;
 
         abort_if(! $record || ! $record->is_published, 404);
+
+        if ($record instanceof Page && $record->template === 'home') {
+            return response(app(HomeController::class)($record));
+        }
 
         return response()->view('placeholder', ['title' => $record->title ?? $record->name]);
     }

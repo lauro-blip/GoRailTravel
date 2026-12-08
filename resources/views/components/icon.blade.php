@@ -1,0 +1,38 @@
+@props(['name'])
+@php
+    $paths = [
+        'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
+        'chevron-right' => '<path d="m9 6 6 6-6 6"/>',
+        'chevron-left' => '<path d="m15 6-6 6 6 6"/>',
+        'arrow-right' => '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+        'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        'close' => '<path d="M6 6l12 12M18 6 6 18"/>',
+        'check' => '<path d="m5 13 4 4L19 7"/>',
+        'pin' => '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+        'pin-check' => '<path d="M12 17s-6-5-6-9a6 6 0 0 1 12 0c0 4-6 9-6 9Z"/><path d="m9.5 8 2 2 3.5-3.5M6 19c1.5 1.3 3.6 2 6 2s4.500-.7 6-2"/>',
+        'phone' => '<path d="M6 3h3l2 5-2.500 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/>',
+        'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+        'compass' => '<circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5 5-2Z"/>',
+        'train' => '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 3v7m6-7v7M8 21l2-4m6 4-2-4"/><path d="M8.500 13.500h.01M15.500 13.500h.01"/>',
+        'bus' => '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 12h16M8 6h8M7 21v-3m10 3v-3M8 15h.01M16 15h.01"/>',
+        'certificate' => '<circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7M9.500 9l2 2 3-3.500"/>',
+        'percent' => '<path d="m12 2 2.400 2.200 3.200-.3.9 3.100 2.700 1.800-1.300 3.200 1.300 3.200-2.700 1.800-.9 3.100-3.200-.3L12 22l-2.400-2.200-3.200.3-.9-3.100-2.700-1.800L4.100 12 2.800 8.800 5.500 7l.9-3.100 3.200.3L12 2Zm-3 13 6-6"/><path d="M9 9h.01M15 15h.01"/>',
+        'headset' => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.500"/><rect x="17" y="13" width="4" height="6" rx="1.500"/><path d="M19 19c0 1.500-2 2-5 2"/>',
+        'clipboard' => '<path d="M9 4H6v17h12V4h-3"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 10h6m-6 4h6m-6 4h3"/>',
+        'route' => '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h8"/>',
+        'user' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+        'user-check' => '<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6 7-6 1.500 0 3 .3 4 1m1 2 2 2 4-4"/>',
+        'users' => '<circle cx="9" cy="8" r="3.500"/><path d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 5a3.500 3.500 0 0 1 0 6.500m2 3.500c2.500.7 4 2.500 4 5"/>',
+        'family' => '<circle cx="7" cy="5" r="2.500"/><circle cx="17" cy="5" r="2.500"/><circle cx="12" cy="12" r="2"/><path d="M3 21v-7a4 4 0 0 1 5-3.800M21 21v-7a4 4 0 0 0-5-3.800M9 21v-3a3 3 0 0 1 6 0v3"/>',
+        'heart' => '<path d="M12 20s-8-4.500-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6.500-8 11-8 11Z"/>',
+        'diamond' => '<path d="M6 3h12l3 6-9 12L3 9l3-6Zm-3 6h18M12 21 8 9l4-6 4 6-4 12"/>',
+        'briefcase' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>',
+        'clock' => '<circle cx="12" cy="13" r="8"/><path d="M12 9v4h3M5 3 2 6m17-3 3 3"/>',
+        'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
+        'spring' => '<circle cx="12" cy="7" r="2"/><path d="M12 5a2.500 2.500 0 1 1 2.500 2A2.500 2.500 0 1 1 12 10a2.500 2.500 0 1 1-2.500-3A2.500 2.500 0 1 1 12 5Zm0 7v10m0-4c-3 0-5-1.500-5-4 3 0 5 1.500 5 4Zm0 0c3 0 5-1.500 5-4-3 0-5 1.500-5 4Z"/>',
+        'summer' => '<circle cx="18" cy="6" r="2.500"/><path d="M18 1v1m0 8v1m5-5h-1m-8 0h-1M3 12a7 7 0 0 1 12-4L3 12Zm7-2 3 9M2 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/>',
+        'autumn' => '<path d="M12 22v-6m0 0-6 1 1-4-4-3 4-1V5l4 3 1-5 1 5 4-3v4l4 1-4 3 1 4-6-1Z"/>',
+        'winter' => '<path d="M12 2v20M3.300 7l17.400 10M3.300 17 20.700 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/>',
+    ];
+@endphp
+<svg {{ $attributes->merge(['class' => 'size-5 shrink-0']) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $paths[$name] ?? $paths['compass'] !!}</svg>

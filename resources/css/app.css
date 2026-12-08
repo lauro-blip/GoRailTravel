@@ -1,3 +1,13 @@
+/* Barlow stands in for URW DIN until the web licence is confirmed. */
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow/latin-700.css';
+@import '@fontsource/barlow/latin-ext-400.css';
+@import '@fontsource/barlow/latin-ext-700.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/jetbrains-mono/latin-700.css';
 @import 'tailwindcss';
 
 @source '../**/*.blade.php';
@@ -6,6 +16,7 @@
 /* Design tokens measured from the previous site. Change the look here. */
 @theme {
     --color-navy: #051e34;
+    --color-navy-soft: #03396a;
     --color-orange: #ff8921;
     --color-blue: #0c589d;
     --color-amber: #ff9e0d;
@@ -14,10 +25,41 @@
 
     /* URW DIN is a commercial font: its files are added only once the web licence is confirmed. */
     --font-display: 'URW DIN', 'Barlow', ui-sans-serif, system-ui, sans-serif;
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-condensed: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+    --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     --radius-button: 3px;
     --radius-card: 8px;
     --shadow-card: 0 4px 24px rgb(0 0 0 / 0.08);
+}
+
+@layer base {
+    [x-cloak] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 2px; }
+    button { cursor: pointer; }
+}
+
+@layer components {
+    .btn-primary { @apply inline-flex items-center justify-center rounded-button border border-orange bg-orange px-6 py-2.5 font-semibold text-white transition-colors hover:border-navy hover:bg-navy; }
+    .btn-outline { @apply inline-flex items-center justify-center rounded-button border border-orange px-6 py-2.5 font-semibold text-orange transition-colors hover:bg-orange hover:text-white; }
+    .section-title { @apply font-display text-[32px] font-bold leading-tight text-navy md:text-[56px]; }
+    .section-text { @apply mx-auto mt-3 max-w-[1050px] font-display text-base leading-8 text-navy md:text-xl; }
+    .eyebrow { @apply font-condensed text-sm font-semibold uppercase tracking-[0.2em] text-orange; }
+
+    /* Horizontal, swipeable card rows driven by the "carousel" script. */
+    .track { @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth; scrollbar-width: none; }
+    .track::-webkit-scrollbar { display: none; }
+    .slide { @apply w-[85%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]; }
+    .arrow { @apply absolute top-1/2 z-10 hidden -translate-y-1/2 rounded-[4px] bg-blue p-2.5 text-white hover:bg-navy md:block; }
+}
+
+.ticker { animation: ticker 60s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker { animation: none; }
+    .track { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

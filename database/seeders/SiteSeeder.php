@@ -18,7 +18,7 @@ class SiteSeeder extends Seeder
             'phone_international' => '+1 773-232-1992',
             'email' => 'info@gorailtravel.com',
             'address' => 'Kilroys House, Patrick Street, Mullingar, Co. Westmeath, N91 N6CW',
-            'facebook_url' => null,
+            'facebook_url' => 'https://www.facebook.com/GoRailTravel',
             'gtm_id' => null,
         ];
         foreach ($settings as $key => $value) {

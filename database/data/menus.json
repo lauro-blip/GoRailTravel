@@ -1,0 +1,758 @@
+{
+ "primary": [
+  {
+   "label": "Home",
+   "url": "/"
+  },
+  {
+   "label": "Destinations",
+   "url": "/all-destinations/",
+   "icon": "destinations",
+   "children": [
+    {
+     "label": "Explore By Region",
+     "url": "/regions/",
+     "description": "Discover breathtaking regions",
+     "icon": "compass",
+     "children": [
+      {
+       "label": "The Alps",
+       "url": "/regions/the-alps/",
+       "children": [
+        {
+         "label": "Switzerland",
+         "url": "/regions/the-alps/switzerland/",
+         "children": [
+          {
+           "label": "Interlaken",
+           "url": "/regions/the-alps/switzerland/interlaken/"
+          },
+          {
+           "label": "Lucerne",
+           "url": "/regions/the-alps/switzerland/lucerne/"
+          },
+          {
+           "label": "Zermatt",
+           "url": "/regions/the-alps/switzerland/zermatt/"
+          },
+          {
+           "label": "Zurich",
+           "url": "/regions/the-alps/switzerland/zurich/"
+          }
+         ]
+        },
+        {
+         "label": "Austria",
+         "url": "/regions/the-alps/austria/",
+         "children": [
+          {
+           "label": "Vienna",
+           "url": "/regions/the-alps/austria/vienna/"
+          },
+          {
+           "label": "Salzburg",
+           "url": "/regions/the-alps/austria/salzburg/"
+          },
+          {
+           "label": "Innsbruck",
+           "url": "/regions/the-alps/austria/innsbruck/"
+          },
+          {
+           "label": "Hallstatt",
+           "url": "/regions/the-alps/austria/hallstatt/"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Western Europe",
+       "url": "/regions/western-europe/",
+       "children": [
+        {
+         "label": "Spain",
+         "url": "/regions/western-europe/spain/",
+         "children": [
+          {
+           "label": "Barcelona",
+           "url": "/regions/western-europe/spain/barcelona/"
+          },
+          {
+           "label": "Madrid",
+           "url": "/regions/western-europe/spain/madrid/"
+          },
+          {
+           "label": "Seville",
+           "url": "/regions/western-europe/spain/seville/"
+          },
+          {
+           "label": "Granada",
+           "url": "/regions/western-europe/spain/granada/"
+          }
+         ]
+        },
+        {
+         "label": "Portugal",
+         "url": "/regions/western-europe/portugal/",
+         "children": [
+          {
+           "label": "Lisbon",
+           "url": "/regions/western-europe/portugal/lisbon/"
+          },
+          {
+           "label": "Porto",
+           "url": "/regions/western-europe/portugal/porto/"
+          },
+          {
+           "label": "Sintra",
+           "url": "/regions/western-europe/portugal/sintra/"
+          }
+         ]
+        },
+        {
+         "label": "Ireland",
+         "url": "/regions/western-europe/ireland/",
+         "children": [
+          {
+           "label": "Dublin",
+           "url": "/regions/western-europe/ireland/dublin/"
+          },
+          {
+           "label": "Cork",
+           "url": "/regions/western-europe/ireland/cork/"
+          },
+          {
+           "label": "Galway",
+           "url": "/regions/western-europe/ireland/galway/"
+          },
+          {
+           "label": "Limerick",
+           "url": "/regions/western-europe/ireland/limerick/"
+          }
+         ]
+        },
+        {
+         "label": "Scotland",
+         "url": "/regions/western-europe/scotland/",
+         "children": [
+          {
+           "label": "Edinburgh",
+           "url": "/regions/western-europe/scotland/edinburgh/"
+          },
+          {
+           "label": "Glasgow",
+           "url": "/regions/western-europe/scotland/glasgow/"
+          },
+          {
+           "label": "Inverness",
+           "url": "/regions/western-europe/scotland/inverness/"
+          },
+          {
+           "label": "Aberdeen",
+           "url": "/regions/western-europe/scotland/aberdeen/"
+          }
+         ]
+        },
+        {
+         "label": "England",
+         "url": "/regions/western-europe/england/",
+         "children": [
+          {
+           "label": "London",
+           "url": "/regions/western-europe/england/london/"
+          },
+          {
+           "label": "Oxford",
+           "url": "/regions/western-europe/england/oxford/"
+          },
+          {
+           "label": "York",
+           "url": "/regions/western-europe/england/york/"
+          },
+          {
+           "label": "Bath",
+           "url": "/regions/western-europe/england/bath/"
+          }
+         ]
+        },
+        {
+         "label": "Wales",
+         "url": "/regions/western-europe/wales/",
+         "children": [
+          {
+           "label": "Cardiff",
+           "url": "/regions/western-europe/wales/cardiff/"
+          }
+         ]
+        },
+        {
+         "label": "France",
+         "url": "/regions/western-europe/france/",
+         "children": [
+          {
+           "label": "Paris",
+           "url": "/regions/western-europe/france/paris/"
+          },
+          {
+           "label": "Nice",
+           "url": "/regions/western-europe/france/nice/"
+          },
+          {
+           "label": "Lyon",
+           "url": "/regions/western-europe/france/lyon/"
+          },
+          {
+           "label": "Bordeaux",
+           "url": "/regions/western-europe/france/bordeaux/"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Mediterranean",
+       "url": "/regions/mediterranean/",
+       "children": [
+        {
+         "label": "Italy",
+         "url": "/regions/mediterranean/italy/"
+        }
+       ]
+      },
+      {
+       "label": "Iberian Peninsula",
+       "url": "/regions/iberian-peninsula/",
+       "children": [
+        {
+         "label": "Spain",
+         "url": "/regions/iberian-peninsula/spain/"
+        },
+        {
+         "label": "Portugal",
+         "url": "/regions/iberian-peninsula/portugal/"
+        }
+       ]
+      },
+      {
+       "label": "Central Europe",
+       "url": "/regions/central-europe/",
+       "children": [
+        {
+         "label": "Switzerland",
+         "url": "/regions/central-europe/switzerland/",
+         "children": [
+          {
+           "label": "Interlaken",
+           "url": "/regions/central-europe/interlaken/"
+          },
+          {
+           "label": "Lucerne",
+           "url": "/regions/central-europe/lucerne/"
+          },
+          {
+           "label": "Zermatt",
+           "url": "/regions/central-europe/zermatt/"
+          },
+          {
+           "label": "Zurich",
+           "url": "/regions/central-europe/zurich/"
+          }
+         ]
+        },
+        {
+         "label": "Austria",
+         "url": "/regions/central-europe/austria/",
+         "children": [
+          {
+           "label": "Vienna",
+           "url": "/regions/central-europe/austria/vienna/"
+          },
+          {
+           "label": "Innsbruck",
+           "url": "/regions/central-europe/austria/innsbruck/"
+          },
+          {
+           "label": "Hallstatt",
+           "url": "/regions/central-europe/austria/hallstatt/"
+          }
+         ]
+        },
+        {
+         "label": "Italy",
+         "url": "/regions/central-europe/italy/"
+        },
+        {
+         "label": "Poland",
+         "url": "/regions/central-europe/poland/",
+         "children": [
+          {
+           "label": "Kraków",
+           "url": "/regions/central-europe/poland/krakow/"
+          },
+          {
+           "label": "Gdańsk",
+           "url": "/regions/central-europe/poland/gdansk/"
+          },
+          {
+           "label": "Warsaw",
+           "url": "/regions/central-europe/poland/warsaw/"
+          },
+          {
+           "label": "Zakopane",
+           "url": "/regions/central-europe/poland/zakopane/"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Scandinavia",
+       "url": "/regions/scandinavia/",
+       "children": [
+        {
+         "label": "Finland",
+         "url": "/regions/scandinavia/finland/",
+         "children": [
+          {
+           "label": "Helsinki",
+           "url": "/regions/scandinavia/finland/helsinki/"
+          },
+          {
+           "label": "Tampere",
+           "url": "/regions/scandinavia/finland/tampere/"
+          },
+          {
+           "label": "Turku",
+           "url": "/regions/scandinavia/finland/turku/"
+          },
+          {
+           "label": "Rovaniemi",
+           "url": "/regions/scandinavia/finland/rovaniemi/"
+          }
+         ]
+        },
+        {
+         "label": "Sweden",
+         "url": "/regions/scandinavia/sweden/"
+        },
+        {
+         "label": "Norway",
+         "url": "/regions/scandinavia/norway/",
+         "children": [
+          {
+           "label": "Trondheim",
+           "url": "/regions/scandinavia/norway/trondheim/"
+          },
+          {
+           "label": "Bergen",
+           "url": "/regions/scandinavia/norway/bergen/"
+          },
+          {
+           "label": "Oslo",
+           "url": "/regions/scandinavia/norway/oslo/"
+          },
+          {
+           "label": "Voss",
+           "url": "/regions/scandinavia/norway/voss/"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "The Balkans",
+       "url": "/regions/the-balkans/",
+       "children": [
+        {
+         "label": "Greece",
+         "url": "/regions/the-balkans/greece/",
+         "children": [
+          {
+           "label": "Athens",
+           "url": "/regions/the-balkans/greece/athens/"
+          },
+          {
+           "label": "Thessaloniki",
+           "url": "/regions/the-balkans/greece/thessaloniki/"
+          },
+          {
+           "label": "Nafplio",
+           "url": "/regions/the-balkans/greece/nafplio/"
+          },
+          {
+           "label": "Corinth",
+           "url": "/regions/the-balkans/greece/corinth/"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Popular Destinations",
+     "description": "Choose your Rail Travel escape",
+     "icon": "pin",
+     "children": [
+      {
+       "label": "Zurich",
+       "url": "/regions/the-alps/switzerland/zurich/"
+      },
+      {
+       "label": "Lucerne",
+       "url": "/regions/the-alps/switzerland/lucerne/"
+      },
+      {
+       "label": "Interlaken",
+       "url": "/regions/the-alps/switzerland/interlaken/"
+      },
+      {
+       "label": "Zermatt",
+       "url": "/regions/the-alps/switzerland/zermatt/"
+      },
+      {
+       "label": "Vienna",
+       "url": "/regions/the-alps/austria/vienna/"
+      },
+      {
+       "label": "Salzburg",
+       "url": "/regions/the-alps/austria/salzburg/"
+      },
+      {
+       "label": "Innsbruck",
+       "url": "/regions/the-alps/austria/innsbruck/"
+      },
+      {
+       "label": "Hallstatt",
+       "url": "/regions/the-alps/austria/hallstatt/"
+      },
+      {
+       "label": "Barcelona",
+       "url": "/regions/western-europe/spain/barcelona/"
+      },
+      {
+       "label": "Madrid",
+       "url": "/regions/western-europe/spain/madrid/"
+      },
+      {
+       "label": "Seville",
+       "url": "/regions/western-europe/spain/seville/"
+      },
+      {
+       "label": "Granada",
+       "url": "/regions/western-europe/spain/granada/"
+      },
+      {
+       "label": "Lisbon",
+       "url": "/regions/western-europe/portugal/lisbon/"
+      },
+      {
+       "label": "Porto",
+       "url": "/regions/western-europe/portugal/porto/"
+      },
+      {
+       "label": "Sintra",
+       "url": "/regions/western-europe/portugal/sintra/"
+      },
+      {
+       "label": "Algarve",
+       "url": "/regions/western-europe/portugal/faro-and-the-algarve/"
+      },
+      {
+       "label": "Rome",
+       "url": "/regions/central-europe/italy/rome/"
+      },
+      {
+       "label": "Venice",
+       "url": "/regions/central-europe/italy/venice/"
+      },
+      {
+       "label": "Florence",
+       "url": "/regions/central-europe/italy/florence/"
+      },
+      {
+       "label": "Milan",
+       "url": "/regions/central-europe/italy/milan/"
+      },
+      {
+       "label": "Giethoorn",
+       "url": "/regions/central-europe/netherland/giethoorn/"
+      },
+      {
+       "label": "The Hague",
+       "url": "/regions/central-europe/netherland/the-hague/"
+      },
+      {
+       "label": "Rotterdam",
+       "url": "/regions/central-europe/netherland/rotterdam/"
+      },
+      {
+       "label": "Kinderdijk",
+       "url": "/regions/central-europe/netherland/kinderdijk/"
+      },
+      {
+       "label": "Stockholm",
+       "url": "/regions/scandinavia/sweden/stockholm/"
+      },
+      {
+       "label": "Gothenburg",
+       "url": "/regions/scandinavia/sweden/gothenburg/"
+      },
+      {
+       "label": "Malmö",
+       "url": "/regions/scandinavia/sweden/malmo/"
+      },
+      {
+       "label": "Lund",
+       "url": "/regions/scandinavia/sweden/lund/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Rail Vacations",
+   "icon": "columns",
+   "children": [
+    {
+     "label": "Signature Collections",
+     "url": "/signature-collection/",
+     "description": "Top Rail Destinations",
+     "icon": "diamond",
+     "children": [
+      {
+       "label": "Luxury",
+       "url": "/signature-collection/luxury/",
+       "description": "Travel in refined comfort.",
+       "image": "/images/site/menu/collection-luxury.webp"
+      },
+      {
+       "label": "Scenic",
+       "url": "/signature-collection/scenic/",
+       "description": "Spectacular views at every turn.",
+       "image": "/images/site/menu/collection-scenic.webp"
+      },
+      {
+       "label": "Multi Country",
+       "url": "/signature-collection/multi-country/",
+       "description": "More countries, one journey.",
+       "image": "/images/site/menu/collection-multi-country.webp"
+      },
+      {
+       "label": "Small Group",
+       "url": "/signature-collection/small-group/",
+       "description": "Personalized travel experiences.",
+       "image": "/images/site/menu/collection-small-group.webp"
+      }
+     ]
+    },
+    {
+     "label": "By Traveler",
+     "url": "/by-traveler/",
+     "description": "Top Rail Destinations",
+     "icon": "briefcase",
+     "children": [
+      {
+       "label": "First Time To Europe",
+       "url": "/by-traveler/first-time-travelers/",
+       "description": "Discover Europe with ease.",
+       "icon": "user"
+      },
+      {
+       "label": "Seniors",
+       "url": "/by-traveler/senior-travelers/",
+       "description": "Comfortable, stress-free journeys.",
+       "icon": "users"
+      },
+      {
+       "label": "Families",
+       "url": "/by-traveler/family-travelers/",
+       "description": "Fun for all ages.",
+       "icon": "family"
+      },
+      {
+       "label": "Honeymooners",
+       "url": "/by-traveler/honeymoon-travellers/",
+       "description": "Romance in every destination.",
+       "icon": "heart"
+      }
+     ]
+    },
+    {
+     "label": "Popular Trains",
+     "url": "/famous-train/",
+     "description": "The World's Finest Trains",
+     "icon": "train",
+     "children": [
+      {
+       "label": "Glacier Express",
+       "url": "/famous-train/glacier-express/",
+       "description": "Scenic Swiss alpine journey",
+       "image": "/images/site/menu/train-0.webp"
+      },
+      {
+       "label": "Bernina Express",
+       "url": "/famous-train/bernina-express/",
+       "description": "Cross-border alpine adventure",
+       "image": "/images/site/menu/train-1.webp"
+      },
+      {
+       "label": "GoldenPass Express",
+       "url": "/famous-train/goldenpass-express/",
+       "description": "Mountains to lakes",
+       "image": "/images/site/menu/train-2.webp"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "Travel Style",
+   "url": "/travel-style/",
+   "icon": "cards",
+   "children": [
+    {
+     "label": "Luxury",
+     "url": "/travel-style/luxury/",
+     "description": "Travel in exceptional comfort and style."
+    },
+    {
+     "label": "Scenic",
+     "url": "/travel-style/scenic/",
+     "description": "Marvel at breathtaking landscapes by rail."
+    },
+    {
+     "label": "Adventure",
+     "url": "/travel-style/adventure/",
+     "description": "Explore beyond the ordinary."
+    },
+    {
+     "label": "Slow Travel",
+     "url": "/travel-style/slow-travel/",
+     "description": "Savor every moment of the journey."
+    },
+    {
+     "label": "Cultural & Heritage",
+     "url": "/travel-style/cultural-and-heritage/",
+     "description": "Discover authentic local traditions and history."
+    },
+    {
+     "label": "Food & Wine",
+     "url": "/travel-style/food-wine/",
+     "description": "Indulge in regional culinary delights."
+    }
+   ]
+  },
+  {
+   "label": "Coach Tour",
+   "icon": "cards",
+   "children": [
+    {
+     "label": "The Emerald & Highland Experience",
+     "url": "/package/the-emerald-highland-experience/",
+     "description": "Experience Ireland and Scotland on a small-group journey at a relaxed pace",
+     "image": "/images/site/menu/coach-the-emerald-highland-experience.webp"
+    },
+    {
+     "label": "Southern Loop Ireland",
+     "url": "/package/southern-loop-ireland/",
+     "description": "Experience Ireland’s magical south on a small-group journey along the Wild Atlantic Way",
+     "image": "/images/site/menu/coach-southern-loop-ireland.webp"
+    },
+    {
+     "label": "Full Loop Ireland",
+     "url": "/package/full-loop-ireland/",
+     "description": "Experience the ultimate 11-day small-group journey around the entire island of Ireland at a relaxed pace",
+     "image": "/images/site/menu/coach-full-loop-ireland.webp"
+    },
+    {
+     "label": "Classic Scotland Loop",
+     "url": "/package/classic-scotland-loop/",
+     "description": "Experience Scotland’s greatest hits on a relaxed small-group journey from Glasgow to Edinburgh",
+     "image": "/images/site/menu/coach-classic-scotland-loop.webp"
+    }
+   ]
+  },
+  {
+   "label": "About Us",
+   "url": "/about-us/",
+   "icon": "cards",
+   "children": [
+    {
+     "label": "Blogs",
+     "url": "/blogs/",
+     "description": "Travel stories, tips, and inspiration.",
+     "image": "/images/site/menu/about-0.webp"
+    },
+    {
+     "label": "Meet The Team",
+     "url": "/meet-the-team/",
+     "description": "Meet the people behind your journey.",
+     "image": "/images/site/menu/about-1.webp"
+    },
+    {
+     "label": "Testimonials",
+     "url": "/testimonial/",
+     "description": "See what our travelers have to say.",
+     "image": "/images/site/menu/about-2.webp"
+    },
+    {
+     "label": "Terms & Conditions",
+     "url": "/terms-and-conditions/",
+     "description": "Important information for your journey.",
+     "image": "/images/site/menu/about-3.webp"
+    },
+    {
+     "label": "Privacy Policy",
+     "url": "/privacy-policy/",
+     "description": "Learn how we protect your information.",
+     "image": "/images/site/menu/about-4.webp"
+    }
+   ]
+  },
+  {
+   "label": "Contact Us",
+   "url": "/contact-us/"
+  }
+ ],
+ "footer_quick": [
+  {
+   "label": "Destinations",
+   "url": "/destinations/"
+  },
+  {
+   "label": "Ireland",
+   "url": "/ireland/"
+  },
+  {
+   "label": "Scotland",
+   "url": "/scotland/"
+  },
+  {
+   "label": "England",
+   "url": "/england/"
+  },
+  {
+   "label": "Wales",
+   "url": "/wales/"
+  }
+ ],
+ "footer_support": [
+  {
+   "label": "About Us",
+   "url": "/about-us/"
+  },
+  {
+   "label": "Contact Us",
+   "url": "/contact-us/"
+  },
+  {
+   "label": "Terms & Conditions",
+   "url": "/terms-and-conditions/"
+  },
+  {
+   "label": "Privacy Policy",
+   "url": "/privacy-policy/"
+  }
+ ]
+}

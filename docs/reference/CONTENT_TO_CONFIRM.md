@@ -18,8 +18,18 @@
 ## Decisions
 - [ ] Travel Butler: the old site has no form for it
 - [ ] SMS consent wording and whether it is a separate optional box
-- [ ] Iceland blog posts (imported as drafts)
+- [ ] "Top 10 Must-See Destinations in Iceland" post has no text; kept as a draft
+- [ ] Three rail articles still use old "iceland" web addresses (kept, so the URLs do not change)
 - [ ] URLs ending `-test` for Poland, Finland, Sweden (kept; rename with redirects?)
+
+## Homepage items hidden until confirmed
+
+- Statistics, trust badges and counters (161 locations, 129 tours, 18 guides, 7 days support, 10,000+ travellers, 4.9/5 on Google, since 2010)
+- The "$1,000 off" banner (it refers to Summer 2026)
+- All five testimonials
+- Review counts, "booked this" counts and crossed-out prices on tour cards
+- "Certified Tour Guides" (first aid training) and "24/7 Support" feature boxes
+- The "Days Left" countdown is **not rebuilt**: the previous site filled it with a random number
 
 ## Package data copied from the live site that looks wrong
 

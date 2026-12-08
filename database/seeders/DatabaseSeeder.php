@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             SiteSeeder::class,
             CatalogueSeeder::class,
+            HomeSeeder::class,
         ]);
     }
 }

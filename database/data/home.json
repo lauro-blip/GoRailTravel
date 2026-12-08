@@ -1,0 +1,210 @@
+{
+ "hero": {
+  "images": [
+   "/images/site/home/hero-1.webp",
+   "/images/site/home/hero-2.webp",
+   "/images/site/home/hero-3.webp"
+  ],
+  "title": "Find the Best Value",
+  "badge": "Rail Travel",
+  "subtitle": [
+   "Complete the Survey Below for",
+   "Exclusive Access to Our Top Package Deals"
+  ],
+  "survey_question": "Which season would you like to book your Rail Travel?",
+  "deals": "Search 100s Of Deals Now",
+  "route": [
+   "London",
+   "Plymouth",
+   "Bath",
+   "Oxford",
+   "Chester",
+   "Bowness-On-Windermere",
+   "York",
+   "Dublin",
+   "Galway",
+   "Cliffs of Moher",
+   "Aran Islands / Connemara",
+   "Killarney",
+   "Ring of Kerry",
+   "Haydon Bridge",
+   "Ullswater",
+   "Penzance"
+  ]
+ },
+ "features": [
+  {
+   "icon": "bus",
+   "title": "Safety First",
+   "text": "Your safety is our top priority. We ensure that all our tours adhere to the highest safety standards.",
+   "verified": true
+  },
+  {
+   "icon": "certificate",
+   "title": "Certified Tour Guides",
+   "text": "Our guides are fully trained and certified in first aid and safety protocols.",
+   "verified": false
+  },
+  {
+   "icon": "percent",
+   "title": "Best Deals",
+   "text": "Our deals are pocket friendly and fun filled. We ensure that you enjoy every moment.",
+   "verified": true
+  },
+  {
+   "icon": "headset",
+   "title": "24/7 Support",
+   "text": "Our support team is always ready to answer all your queries at all times.",
+   "verified": false
+  }
+ ],
+ "destinations": {
+  "title": "Our Train Destinations",
+  "text": "Discover the best of Europe through curated rail journeys across France, Portugal, Spain, Italy, Greece, Ireland, Scotland, England, Wales, Austria, Norway, and Switzerland. Travel seamlessly between iconic cities, charming towns, and breathtaking landscapes — all from the comfort of your train seat."
+ },
+ "offer_image": "/images/site/home/offer-train.webp",
+ "why": {
+  "image": "/images/site/home/why-choose.webp",
+  "eyebrow": "The Go Rail Difference",
+  "title": "Why Choose Go Rail Travel?",
+  "items": [
+   {
+    "icon": "train",
+    "title": "Scenic Rail Journeys",
+    "text": "Experience stunning train routes across Europe, from rolling countryside to dramatic coastlines—all handpicked for cultural depth and visual splendour."
+   },
+   {
+    "icon": "clipboard",
+    "title": "Bespoke Packages",
+    "text": "We design everything for you—train tickets, accommodations, meals, guides, and activities—so you can enjoy a stress-free, bespoke travel experience."
+   },
+   {
+    "icon": "route",
+    "title": "Expertly Crafted",
+    "text": "Our routes are thoughtfully planned by rail specialists to showcase iconic landmarks, hidden gems, and authentic local charm throughout your journey."
+   },
+   {
+    "icon": "user-check",
+    "title": "Solo Friendly",
+    "text": "Travelling alone? Our tours are safe, social, and welcoming for solo adventurers, couples, families, and groups alike—with a built-in community feel."
+   },
+   {
+    "icon": "pin-check",
+    "title": "Local Experiences",
+    "text": "Go beyond the tourist trail with immersive activities—from whisky tastings in the Highlands to castle tours in Ireland and village visits not found in guidebooks."
+   },
+   {
+    "icon": "compass",
+    "title": "Travel Experts",
+    "text": "We know trains inside out. Our tours navigate regions often missed by road travel, using the most efficient connections and scenic overnight trains when needed."
+   }
+  ]
+ },
+ "selection": {
+  "title": "Our Selection Tour",
+  "text": "Browse our handpicked rail itineraries crafted for travellers who want comfort, convenience, and expertly planned journeys across Ireland, Scotland, England, and Wales.",
+  "cards": [
+   {
+    "title": "Solo Tours",
+    "url": "/solo-tours/",
+    "image": "/images/site/collections/solo-tours.webp",
+    "lead": "Traveling solo doesn’t mean traveling alone.",
+    "items": [
+     "Solo Escape to Ireland",
+     "Scotland for Solo Travelers",
+     "British Isles Discovery – Solo Edition"
+    ]
+   },
+   {
+    "title": "Multi-Country Grand Tours",
+    "url": "/multi-country-grand-tours/",
+    "image": "/images/site/collections/multi-country-grand-tours.webp",
+    "lead": "Explore the best of the British Isles.",
+    "items": [
+     "The Great British Rail Adventure",
+     "Celtic Crossroads: Ireland & Scotland",
+     "Britain Uncovered: England, Wales & Scotland"
+    ]
+   },
+   {
+    "title": "England Top Deals Highlights",
+    "url": "/england-top-deals-highlights/",
+    "image": "/images/site/collections/england-top-deals-highlights.webp",
+    "lead": "From timeless villages to iconic cities.",
+    "items": [
+     "Classic England by Rail",
+     "Historic Towns & Royal Landscapes",
+     "The Lake District & Yorkshire Dales"
+    ]
+   },
+   {
+    "title": "Wales Top Deals Highlights",
+    "url": "/wales-top-deals-highlights/",
+    "image": "/images/site/collections/wales-top-deals-highlights.webp",
+    "lead": "Wales is a hidden gem filled with castles.",
+    "items": [
+     "Wales: Castles & Countryside",
+     "Snowdonia & the Scenic Railways",
+     "Coastal Wales Discovery"
+    ]
+   },
+   {
+    "title": "Scotland Top Deals Highlights",
+    "url": "/scotland-top-deals-highlights/",
+    "image": "/images/site/collections/scotland-top-deals-highlights.webp",
+    "lead": "Step into a land of rugged beauty, ancient clans.",
+    "items": [
+     "Highland Majesty by Rail",
+     "Scotland's Castles & Coastlines",
+     "Steam & Whisky Trail"
+    ]
+   },
+   {
+    "title": "Ireland Top Deals Highlights",
+    "url": "/ireland-top-deals-highlights/",
+    "image": "/images/site/collections/ireland-top-deals-highlights.webp",
+    "lead": "Discover the magic of the Emerald Isle.",
+    "items": [
+     "Emerald Rail: Ireland Highlights",
+     "Whiskey & Wonders of Ireland",
+     "Castles, Cliffs & Countryside"
+    ]
+   }
+  ]
+ },
+ "adventure": {
+  "image": "/images/site/home/hero-3.webp",
+  "title": [
+   "Embark on Your Next Adventure",
+   "Book Your Dream Tour Today!"
+  ]
+ },
+ "trending": {
+  "title": "Popular Trending Vacations",
+  "text": "Explore the tours travellers are loving right now — the most booked, most talked-about rail holidays designed for easy travel and memorable moments."
+ },
+ "experiences": {
+  "image": "/images/site/home/hero-2.webp",
+  "blocks": [
+   {
+    "title": "Enjoy Best Rail Travel Experiences",
+    "paragraphs": [
+     "At GoRailTravel, we invite you to explore Europe in the most relaxing and enriching way—by train. Our expertly crafted tours take you through some of the continent’s most iconic and inspiring destinations, including Ireland, Scotland, France, Italy, Germany, Switzerland, and beyond.",
+     "From charming old towns and world-famous landmarks to majestic mountains and coastal escapes, every journey is designed to let you soak in the heart of Europe—comfortably, culturally, and completely stress-free. With GRT, travel isn’t just about the destination—it’s about the experience in between."
+    ]
+   },
+   {
+    "title": "Our Specialty: European Rail Travel",
+    "paragraphs": [
+     "We specialize in unforgettable rail adventures across Europe’s most captivating regions. Each itinerary is thoughtfully built to showcase the unique beauty, history, and charm of every stop—from the snow-capped Alps of Switzerland to the vineyards of France, from Italy’s sun-drenched coasts to the fairy-tale villages of Central Europe.",
+     "Whether you’re planning your first European escape or ticking off a bucket-list route, GoRailTravel helps you travel deeper, smarter, and more memorably—one track at a time."
+    ]
+   }
+  ]
+ },
+ "guides": {
+  "image": "/images/site/home/guides.webp",
+  "text": "Get instant access to downloadable trip planning guides — just answer the quiz below to start planning your perfect rail adventure!"
+ },
+ "gallery_text": "Step into the world of GRT through our gallery—a visual celebration of the breathtaking landscapes, unforgettable experiences, and warm connections made on our rail travel across Ireland, Scotland, Wales, and England."
+}

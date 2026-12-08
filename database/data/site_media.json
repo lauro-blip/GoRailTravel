@@ -1,0 +1,104 @@
+{
+ "logo": "/images/site/logo.webp",
+ "countries": {
+  "ireland": "/images/site/countries/ireland.webp",
+  "scotland": "/images/site/countries/scotland.webp",
+  "england": "/images/site/countries/england.webp",
+  "wales": "/images/site/countries/wales.webp",
+  "france": "/images/site/countries/france.webp",
+  "portugal": "/images/site/countries/portugal.webp",
+  "spain": "/images/site/countries/spain.webp",
+  "italy": "/images/site/countries/italy.webp",
+  "greece": "/images/site/countries/greece.webp",
+  "austria": "/images/site/countries/austria.webp",
+  "norway": "/images/site/countries/norway.webp",
+  "switzerland": "/images/site/countries/switzerland.webp"
+ },
+ "packages": {
+  "echoes-of-history-paris-normandy-britains-timeless-treasures": "/images/site/packages/echoes-of-history-paris-normandy-britains-timeless-treasures.webp",
+  "classic-capitals-of-western-europe": "/images/site/packages/classic-capitals-of-western-europe.webp",
+  "scenic-rails-of-england-wales": "/images/site/packages/scenic-rails-of-england-wales.webp",
+  "across-england": "/images/site/packages/across-england.webp",
+  "discover-england": "/images/site/packages/discover-england.webp",
+  "journey-through-northern-england": "/images/site/packages/journey-through-northern-england.webp"
+ },
+ "posts": {
+  "solo-tours": "/images/site/posts/solo-tours.webp",
+  "multi-country-grand-tours": "/images/site/posts/multi-country-grand-tours.webp",
+  "england-top-deals-highlights": "/images/site/posts/england-top-deals-highlights.webp",
+  "wales-top-deals-highlights": "/images/site/posts/wales-top-deals-highlights.webp",
+  "scotland-top-deals-highlights": "/images/site/posts/scotland-top-deals-highlights.webp",
+  "ireland-top-deals-highlights": "/images/site/posts/ireland-top-deals-highlights.webp",
+  "winter-wonders-why-iceland-is-the-ultimate-cold-weather-destination-2": "/images/site/posts/winter-wonders-why-iceland-is-the-ultimate-cold-weather-destination-2.webp",
+  "winter-wonders-why-iceland-is-the-ultimate-cold-weather-destination": "/images/site/posts/winter-wonders-why-iceland-is-the-ultimate-cold-weather-destination.webp",
+  "discovering-icelands-hidden-gems-beyond-the-tourist-trails": "/images/site/posts/discovering-icelands-hidden-gems-beyond-the-tourist-trails.webp"
+ },
+ "gallery": [
+  {
+   "title": "Cliffs of Moher",
+   "image": "/images/site/gallery/cliffs-of-moher.webp"
+  },
+  {
+   "title": "Cotswolds",
+   "image": "/images/site/gallery/cotswolds.webp"
+  },
+  {
+   "title": "Edinburgh",
+   "image": "/images/site/gallery/edinburgh.webp"
+  },
+  {
+   "title": "Giant’s Causeway",
+   "image": "/images/site/gallery/giants-causeway.webp"
+  },
+  {
+   "title": "Conwy Castle",
+   "image": "/images/site/gallery/conwy-castle.webp"
+  },
+  {
+   "title": "Lake District",
+   "image": "/images/site/gallery/lake-district.webp"
+  }
+ ],
+ "partners": [
+  {
+   "file": "GIT-Blue-300x107",
+   "image": "/images/site/partners/partner-01.webp"
+  },
+  {
+   "file": "Go-Irish-Tours-Logo-min-1-1-1-2-2-1",
+   "image": "/images/site/partners/partner-02.webp"
+  },
+  {
+   "file": "Go-Irish-Tours-Logo-min-1-1-1-2-3-2",
+   "image": "/images/site/partners/partner-03.webp"
+  },
+  {
+   "file": "Logo-2-1",
+   "image": "/images/site/partners/partner-04.webp"
+  },
+  {
+   "file": "Go-Irish-Tours-Logo-min-1-1-1-2-3-1",
+   "image": "/images/site/partners/partner-05.webp"
+  },
+  {
+   "file": "logo",
+   "image": "/images/site/partners/partner-06.webp"
+  },
+  {
+   "file": "gulf-blue-300x95",
+   "image": "/images/site/partners/partner-07.webp"
+  },
+  {
+   "file": "Layer_1-28",
+   "image": "/images/site/partners/partner-08.webp"
+  },
+  {
+   "file": "Layer_1-26",
+   "image": "/images/site/partners/partner-09.webp"
+  },
+  {
+   "file": "Go-Italy-blue-300x95",
+   "image": "/images/site/partners/partner-10.webp"
+  }
+ ]
+}

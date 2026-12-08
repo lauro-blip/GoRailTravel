@@ -295,8 +295,8 @@ class CatalogueSeeder extends Seeder
                 'body' => $row['body'],
                 'image' => $row['image'],
                 'published_at' => $row['published_at'],
-                // The Iceland articles belong to a sister brand; keep them as drafts for review.
-                'is_published' => ! str_contains($row['slug'], 'iceland'),
+                // Some rail articles reuse old "iceland" addresses. A post with no text stays a draft.
+                'is_published' => ! str_contains($row['slug'], 'iceland') || filled($row['body']),
                 'seo_title' => $row['seo_title'],
             ]);
             $this->url($post, $row['path']);
