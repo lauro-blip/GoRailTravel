@@ -42,6 +42,14 @@ class HomePageTest extends TestCase
         $this->get('/')->assertSee('Professional Guides')->assertSee('Sarah B.')->assertDontSee('Linda M.');
     }
 
+    public function test_search_engines_are_blocked_unless_indexing_is_switched_on(): void
+    {
+        $this->get('/')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+
+        config(['site.allow_indexing' => true]);
+        $this->get('/')->assertHeaderMissing('X-Robots-Tag');
+    }
+
     public function test_every_internal_menu_link_resolves(): void
     {
         $broken = MenuItem::whereNotNull('url')->distinct()->pluck('url')
