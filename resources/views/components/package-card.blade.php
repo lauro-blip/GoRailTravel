@@ -1,9 +1,8 @@
 @props(['package'])
 <article {{ $attributes->merge(['class' => 'flex flex-col overflow-hidden rounded-card bg-navy text-white']) }}>
     <div class="relative">
-        @if ($package->social_image && str_starts_with($package->social_image, '/'))
-            <x-img :src="$package->social_image" :alt="$package->title" class="h-[275px] w-full object-cover" />
-        @endif
+        @php($image = \App\Support\Img::url($package->gallery[0] ?? null) ?? \App\Support\Img::url($package->social_image))
+        @if ($image)<x-img :src="$image" :alt="$package->title" class="h-[275px] w-full object-cover" />@endif
         @if ($package->verifiedReviewCount())
             <p class="absolute right-0 top-5 bg-amber px-2.5 py-1.5 font-mono text-xs font-bold uppercase">&#9733; {{ $package->verifiedReviewCount() }} reviews</p>
         @endif

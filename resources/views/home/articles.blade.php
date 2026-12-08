@@ -5,7 +5,7 @@
         <div class="track p-2.5" x-ref="track">
             @foreach ($posts as $post)
                 <article class="slide flex flex-col bg-white p-2.5 shadow-card">
-                    @if ($post->image && str_starts_with($post->image, '/'))<x-img :src="$post->image" :alt="$post->title" class="h-[250px] w-full object-cover" />@endif
+                    @if ($src = \App\Support\Img::url($post->image))<x-img :src="$src" :alt="$post->title" class="h-[250px] w-full object-cover" />@endif
                     <div class="flex flex-1 flex-col items-start p-5">
                         <h3 class="mt-4 text-2xl font-bold leading-tight text-navy">{{ $post->title }}</h3>
                         <p class="mb-4 mt-4 line-clamp-4 leading-5 text-navy">{{ $post->excerpt }}</p>

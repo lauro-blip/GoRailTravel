@@ -13,6 +13,7 @@ class UrlPath extends Model
     {
         return [
             'is_canonical' => 'boolean',
+            'sections' => 'array',
         ];
     }
 

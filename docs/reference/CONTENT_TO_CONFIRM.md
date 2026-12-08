@@ -43,3 +43,21 @@
 | `the-great-irish-rail-adventure` | 8 days stated, 9 itinerary days |
 | `highland-majesty` | No itinerary or gallery on the live page |
 | `portugal-by-rail-...`, `the-belgian-beer-trail-...`, `ghent-and-brussels-...`, `hidden-treasures-of-wallonia` | The live page says "From $0"; imported with no price |
+
+## Added with the inner pages
+- [ ] reCAPTCHA keys: forms cannot be sent without them
+- [ ] Admin account email
+- [ ] Notification email address
+- [ ] Consent wording names "Go Rail Travel" until the legal name is entered in Settings
+- [ ] Wording left off the inner pages: see [REMOVED_WORDING.md](REMOVED_WORDING.md)
+- [ ] "Search 100s Of Deals Now" is now hidden on the homepage
+- [ ] "24/7" lines are hidden from "Package Includes" until the support figure is verified
+- [ ] Inner page copy was filtered automatically for claims; read the main pages yourself, as unusual wording can slip through
+- [ ] Some copy says "GoRailTours" instead of "Go Rail Travel"
+- [ ] Team names and biographies on Meet The Team are current
+- [ ] Terms and Privacy Policy were copied as published; have them reviewed (they should now cover the attribution cookies)
+- [ ] The old FAQs page was filler and another business's text; add real FAQs in the admin
+- [ ] Free guide downloads: no files were supplied, so "Get Now" opens the enquiry form
+- [ ] Newsletter sign-up is not rebuilt (no mailing service chosen)
+- [ ] A city is listed as "Belfast 2" (as in the old site's data); rename or merge it in the admin
+- [ ] One old image no longer downloads: `wp-content/uploads/2024/09/9449590-1.png`

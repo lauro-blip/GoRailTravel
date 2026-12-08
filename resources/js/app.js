@@ -27,5 +27,50 @@ Alpine.data('slideshow', (count) => ({
     },
 }));
 
+/** The quote popup: which form it shows, and which tour or season it was opened for. */
+Alpine.data('quoteModal', (reopen) => ({
+    quote: Boolean(reopen),
+    kind: reopen || 'quote',
+    open(detail) {
+        const options = detail || {};
+        this.kind = options.season ? 'instant' : (options.kind || 'quote');
+        this.quote = true;
+        this.$nextTick(() => {
+            document.querySelectorAll('form[data-modal-form]').forEach((form) => {
+                if (options.package) form.querySelector('[data-context="package_id"]').value = options.package;
+                const season = form.querySelector('select[name="season"]');
+                if (season && options.season) season.value = options.season;
+            });
+            document.querySelector(`#modal-${this.kind} input[name="first_name"]`)?.focus();
+        });
+    },
+}));
+
+/** reCAPTCHA is loaded only when a form first comes into view, then drawn into each one. */
+let captchaReady;
+function loadCaptcha() {
+    captchaReady ??= new Promise((resolve, reject) => {
+        window.grtCaptchaLoaded = () => resolve(window.grecaptcha);
+        const script = document.createElement('script');
+        script.src = 'https://www.google.com/recaptcha/api.js?onload=grtCaptchaLoaded&render=explicit';
+        script.async = true;
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+    return captchaReady;
+}
+
+Alpine.directive('captcha', (el, directive, { cleanup }) => {
+    const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        loadCaptcha()
+            .then((grecaptcha) => grecaptcha.render(el, { sitekey: el.dataset.sitekey, size: window.innerWidth < 380 ? 'compact' : 'normal' }))
+            .catch(() => { el.textContent = 'The security check could not load. Please call or email us instead.'; });
+    });
+    observer.observe(el);
+    cleanup(() => observer.disconnect());
+});
+
 window.Alpine = Alpine;
 Alpine.start();

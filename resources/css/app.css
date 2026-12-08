@@ -63,3 +63,28 @@
     .track { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Imported and admin-written rich text. */
+@layer components {
+    .prose-site { @apply text-base leading-8; }
+    .prose-site :where(p, ul, ol, table) { @apply mb-4; }
+    .prose-site :where(h2) { @apply mb-3 mt-8 font-display text-2xl font-bold text-navy md:text-3xl; }
+    .prose-site :where(h3, h4) { @apply mb-2 mt-6 font-display text-xl font-bold text-navy; }
+    .prose-site :where(ul) { @apply list-disc pl-6; }
+    .prose-site :where(ol) { @apply list-decimal pl-6; }
+    .prose-site :where(a) { @apply break-words text-blue underline; }
+    .prose-site :where(img) { @apply my-4 h-auto max-w-full rounded-card; }
+    .prose-site :where(table) { @apply block w-full overflow-x-auto; }
+    .prose-site :where(td, th) { @apply border border-black/15 p-2 text-left; }
+}
+
+/* Admin panel */
+@layer components {
+    .adm-input { @apply mt-1 block w-full rounded border border-black/20 bg-white px-3 py-2 text-sm font-normal text-ink; }
+    .adm-label { @apply block text-sm font-semibold text-navy; }
+    .adm-card { @apply rounded-card border border-black/10 bg-white p-4 md:p-6; }
+    .adm-btn { @apply inline-flex items-center rounded border border-navy bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-soft; }
+    .adm-btn-light { @apply inline-flex items-center rounded border border-black/20 bg-white px-3 py-1.5 text-sm text-navy hover:border-navy; }
+    .adm-table { @apply w-full text-left text-sm; }
+    .adm-table :where(th, td) { @apply border-b border-black/10 px-3 py-2 align-top; }
+}

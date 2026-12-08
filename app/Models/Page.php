@@ -20,6 +20,11 @@ class Page extends Model
         ];
     }
 
+    public function packages(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Package::class);
+    }
+
     public function scopePublished(Builder $query): void
     {
         $query->where('is_published', true);

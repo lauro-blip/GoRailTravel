@@ -34,7 +34,8 @@
         </div>
     </div>
 
-    <p class="mt-8 font-condensed text-3xl font-semibold md:text-4xl">{{ $hero['deals'] }}</p>
+    {{-- A count of deals is a claim: shown only once a verified "deals" figure exists. --}}
+    @if ($claims->has('deals'))<p class="mt-8 font-condensed text-3xl font-semibold md:text-4xl">{{ $hero['deals'] }}</p>@endif
 
     @php($badges = $claims->only(['travellers', 'google_rating', 'since']))
     @if ($badges->isNotEmpty())

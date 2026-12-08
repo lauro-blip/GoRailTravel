@@ -25,12 +25,17 @@ In `.env`, check the `DB_*` values and set `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PA
 ```
 php artisan migrate --seed
 php artisan storage:link
+php artisan content:images
 npm install
 npm run build
 php artisan serve
 ```
 
-Open http://localhost:8000.
+`content:images` copies the page and tour pictures from the current gorailtravel.com into `storage/app/public/media`. It takes a while and can be run again to fetch anything missed. It must be run **before the old site is switched off**.
+
+Open http://localhost:8000. The admin is at http://localhost:8000/admin.
+
+To send the forms locally, set Google's published reCAPTCHA test keys (or your own) in `RECAPTCHA_SITE_KEY` and `RECAPTCHA_SECRET_KEY`.
 
 ## Apache virtual host
 In `C:\xampp\apache\conf\extra\httpd-vhosts.conf`:

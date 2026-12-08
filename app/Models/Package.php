@@ -18,6 +18,7 @@ class Package extends Model
     {
         return [
             'route' => 'array',
+            'gallery' => 'array',
             'price' => 'decimal:2',
             'original_price' => 'decimal:2',
             'discount_verified_at' => 'datetime',
@@ -63,6 +64,16 @@ class Package extends Model
     public function verifiedOriginalPrice(): ?string
     {
         return $this->discount_verified_at && $this->original_price > $this->price ? $this->original_price : null;
+    }
+
+    /** "What's included", without round-the-clock support promises until the support figure is verified. */
+    public function publicIncludes(): ?string
+    {
+        if (! $this->includes || Claim::visible()->where('key', 'support_days')->exists()) {
+            return $this->includes;
+        }
+
+        return preg_replace('#<(li|p)>(?:(?!</\1>).)*?24\s*/\s*7(?:(?!</\1>).)*</\1>#is', '', $this->includes);
     }
 
     public function verifiedReviewCount(): ?int

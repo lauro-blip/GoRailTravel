@@ -8,6 +8,7 @@ use App\Models\Package;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Region;
+use App\Models\Setting;
 use App\Models\Term;
 use App\Models\UrlPath;
 use Illuminate\Database\Eloquent\Model;
@@ -78,6 +79,8 @@ class CatalogueSeeder extends Seeder
             $this->seedPages($pages, $maps);
             $this->seedPackages($this->data('packages'), $maps);
             $this->seedPosts($this->data('posts'));
+            $this->seedPageContent($this->data('page_content'));
+            $this->seedListings($this->data('listings'));
         });
     }
 
@@ -256,11 +259,17 @@ class CatalogueSeeder extends Seeder
                 'seo_title' => $row['seo_title'],
                 'meta_description' => $row['meta_description'],
                 'social_image' => $row['social_image'],
+                'gallery' => $row['gallery'] ?? [],
             ]);
 
             $this->url($package, $row['path']);
 
             if (! $package->wasRecentlyCreated) {
+                // Galleries were added after the first import.
+                if ($package->gallery === null) {
+                    $package->update(['gallery' => $row['gallery'] ?? []]);
+                }
+
                 continue;
             }
 
@@ -283,6 +292,34 @@ class CatalogueSeeder extends Seeder
             $package->cities()->sync($ids('cities'));
             $package->terms()->sync(array_merge(...array_map($ids, array_keys(self::TERM_TYPES))));
         }
+    }
+
+    /** Page blocks copied from the previous site; edits made in the admin are kept. */
+    private function seedPageContent(array $content): void
+    {
+        foreach ($content as $path => $blocks) {
+            UrlPath::where('path', $path)->whereNull('sections')->get()->each->update(['sections' => $blocks]);
+        }
+    }
+
+    /**
+     * Adds the tours each page actually listed, which is more than the category tags give.
+     * Runs once per record, so tours later removed in the admin stay removed.
+     */
+    private function seedListings(array $listings): void
+    {
+        if (Setting::get('listings_imported')) {
+            return;
+        }
+        $packages = UrlPath::where('routable_type', (new Package)->getMorphClass())->pluck('routable_id', 'path');
+
+        foreach (UrlPath::with('routable')->whereIn('path', array_keys($listings))->get() as $row) {
+            if ($row->routable && method_exists($row->routable, 'packages')) {
+                $ids = collect($listings[$row->path])->map(fn ($path) => $packages[$path] ?? null)->filter()->all();
+                $row->routable->packages()->syncWithoutDetaching($ids);
+            }
+        }
+        Setting::create(['key' => 'listings_imported', 'value' => now()->toDateString()]);
     }
 
     private function seedPosts(array $posts): void

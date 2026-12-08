@@ -29,6 +29,8 @@
         <!-- Never let tests reach the live CRM. -->
         <env name="GHL_API_TOKEN" value="" force="true"/>
         <env name="GHL_LOCATION_ID" value="" force="true"/>
+        <env name="RECAPTCHA_SITE_KEY" value="test-site-key" force="true"/>
+        <env name="RECAPTCHA_SECRET_KEY" value="test-secret" force="true"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>

@@ -16,7 +16,7 @@
                         @endforeach
                     </ul>
                     <button type="button" @click="$dispatch('open-quote')" class="btn-primary mt-4 w-full font-sans text-lg">Get Quote</button>
-                    <button type="button" @click="$dispatch('open-quote')" class="btn-outline mt-1.5 w-full font-sans text-lg">Ask Us A Question</button>
+                    <button type="button" @click="$dispatch('open-quote', { kind: 'question' })" class="btn-outline mt-1.5 w-full font-sans text-lg">Ask Us A Question</button>
                 </div>
             </li>
         @endforeach

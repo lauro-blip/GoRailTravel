@@ -36,6 +36,12 @@ return [
     ],
 
 
+    // With either key blank the forms are shown but cannot be sent.
+    'recaptcha' => [
+        'site_key' => env('RECAPTCHA_SITE_KEY'),
+        'secret' => env('RECAPTCHA_SECRET_KEY'),
+    ],
+
     // Optional: with either value blank the CRM sync is skipped and enquiries are still saved.
     'ghl' => [
         'token' => env('GHL_API_TOKEN'),

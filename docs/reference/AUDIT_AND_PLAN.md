@@ -1,6 +1,6 @@
 # Go Rail Travel: reference audit and build plan
 
-Audit of https://gorailtravel.com/ on 8 December 2026. **Status: awaiting answers and approval. No application code has been written.**
+Audit of https://gorailtravel.com/ on 8 December 2026. This records the site as audited before the build. For current status see the README.
 
 Screenshots are in `audit-screenshots/` (about 120 MB, keep out of Git).
 
