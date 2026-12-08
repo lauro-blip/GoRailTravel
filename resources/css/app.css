@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Design tokens measured from the previous site. Change the look here. */
+@theme {
+    --color-navy: #051e34;
+    --color-orange: #ff8921;
+    --color-blue: #0c589d;
+    --color-amber: #ff9e0d;
+    --color-ink: #333333;
+    --color-muted: #5a6f89;
+
+    /* URW DIN is a commercial font: its files are added only once the web licence is confirmed. */
+    --font-display: 'URW DIN', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --radius-button: 3px;
+    --radius-card: 8px;
+    --shadow-card: 0 4px 24px rgb(0 0 0 / 0.08);
+}

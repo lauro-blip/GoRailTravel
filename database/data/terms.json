@@ -1,0 +1,2092 @@
+{
+ "region": [
+  {
+   "wp_id": 255,
+   "name": "Central Europe",
+   "slug": "central-europe",
+   "path": "/region/central-europe/",
+   "description": null
+  },
+  {
+   "wp_id": 254,
+   "name": "Iberian Peninsula",
+   "slug": "iberian-peninsula",
+   "path": "/region/iberian-peninsula/",
+   "description": null
+  },
+  {
+   "wp_id": 253,
+   "name": "Mediteranian",
+   "slug": "mediteranian",
+   "path": "/region/mediteranian/",
+   "description": null
+  },
+  {
+   "wp_id": 256,
+   "name": "Scandinavia",
+   "slug": "scandinavia",
+   "path": "/region/scandinavia/",
+   "description": null
+  },
+  {
+   "wp_id": 251,
+   "name": "The Alps",
+   "slug": "the-alps",
+   "path": "/region/the-alps/",
+   "description": null
+  },
+  {
+   "wp_id": 257,
+   "name": "The Balkans",
+   "slug": "the-balkans",
+   "path": "/region/the-balkans/",
+   "description": null
+  },
+  {
+   "wp_id": 252,
+   "name": "Western Europe",
+   "slug": "western-europe",
+   "path": "/region/western-europe/",
+   "description": null
+  }
+ ],
+ "country": [
+  {
+   "wp_id": 385,
+   "name": "Austria",
+   "slug": "austria",
+   "path": "/country/austria/",
+   "description": null
+  },
+  {
+   "wp_id": 472,
+   "name": "Belgium",
+   "slug": "belgium",
+   "path": "/country/belgium/",
+   "description": null
+  },
+  {
+   "wp_id": 390,
+   "name": "England",
+   "slug": "england",
+   "path": "/country/england/",
+   "description": null
+  },
+  {
+   "wp_id": 392,
+   "name": "France",
+   "slug": "france",
+   "path": "/country/france/",
+   "description": null
+  },
+  {
+   "wp_id": 395,
+   "name": "Greece",
+   "slug": "greece",
+   "path": "/country/greece/",
+   "description": null
+  },
+  {
+   "wp_id": 388,
+   "name": "Ireland",
+   "slug": "ireland",
+   "path": "/country/ireland/",
+   "description": null
+  },
+  {
+   "wp_id": 393,
+   "name": "Italy",
+   "slug": "italy",
+   "path": "/country/italy/",
+   "description": null
+  },
+  {
+   "wp_id": 394,
+   "name": "Norway",
+   "slug": "norway",
+   "path": "/country/norway/",
+   "description": null
+  },
+  {
+   "wp_id": 387,
+   "name": "Portugal",
+   "slug": "portugal",
+   "path": "/country/portugal/",
+   "description": null
+  },
+  {
+   "wp_id": 389,
+   "name": "Scotland",
+   "slug": "scotland",
+   "path": "/country/scotland/",
+   "description": null
+  },
+  {
+   "wp_id": 386,
+   "name": "Spain",
+   "slug": "spain",
+   "path": "/country/spain/",
+   "description": null
+  },
+  {
+   "wp_id": 384,
+   "name": "Switzerland",
+   "slug": "switzerland",
+   "path": "/country/switzerland/",
+   "description": null
+  },
+  {
+   "wp_id": 391,
+   "name": "Wales",
+   "slug": "wales",
+   "path": "/country/wales/",
+   "description": null
+  }
+ ],
+ "cities": [
+  {
+   "wp_id": 312,
+   "name": "Aberdeen",
+   "slug": "aberdeen",
+   "path": "/cities/aberdeen/",
+   "description": null
+  },
+  {
+   "wp_id": 275,
+   "name": "Aix-en-Provence",
+   "slug": "aix-en-provence",
+   "path": "/cities/aix-en-provence/",
+   "description": null
+  },
+  {
+   "wp_id": 352,
+   "name": "Albufeira",
+   "slug": "albufeira",
+   "path": "/cities/albufeira/",
+   "description": null
+  },
+  {
+   "wp_id": 374,
+   "name": "Ålesund",
+   "slug": "alesund",
+   "path": "/cities/alesund/",
+   "description": null
+  },
+  {
+   "wp_id": 153,
+   "name": "Amalfi",
+   "slug": "amalfi",
+   "path": "/cities/amalfi/",
+   "description": null
+  },
+  {
+   "wp_id": 261,
+   "name": "Antwerp",
+   "slug": "antwerp",
+   "path": "/cities/antwerp/",
+   "description": null
+  },
+  {
+   "wp_id": 331,
+   "name": "Athens",
+   "slug": "athens",
+   "path": "/cities/athens/",
+   "description": null
+  },
+  {
+   "wp_id": 154,
+   "name": "Aveiro",
+   "slug": "aveiro",
+   "path": "/cities/aveiro/",
+   "description": null
+  },
+  {
+   "wp_id": 276,
+   "name": "Avignon",
+   "slug": "avignon",
+   "path": "/cities/avignon/",
+   "description": null
+  },
+  {
+   "wp_id": 277,
+   "name": "Axat",
+   "slug": "axat",
+   "path": "/cities/axat/",
+   "description": null
+  },
+  {
+   "wp_id": 155,
+   "name": "Bad Ischl",
+   "slug": "bad-ischl",
+   "path": "/cities/bad-ischl/",
+   "description": null
+  },
+  {
+   "wp_id": 156,
+   "name": "Barcelona",
+   "slug": "barcelona",
+   "path": "/cities/barcelona/",
+   "description": null
+  },
+  {
+   "wp_id": 157,
+   "name": "Basel",
+   "slug": "basel",
+   "path": "/cities/basel/",
+   "description": null
+  },
+  {
+   "wp_id": 299,
+   "name": "Bath",
+   "slug": "bath",
+   "path": "/cities/bath/",
+   "description": null
+  },
+  {
+   "wp_id": 382,
+   "name": "Bayeux",
+   "slug": "bayeux",
+   "path": "/cities/bayeux/",
+   "description": null
+  },
+  {
+   "wp_id": 278,
+   "name": "Beaune",
+   "slug": "beaune",
+   "path": "/cities/beaune/",
+   "description": null
+  },
+  {
+   "wp_id": 295,
+   "name": "Belfast",
+   "slug": "belfast",
+   "path": "/cities/belfast/",
+   "description": null
+  },
+  {
+   "wp_id": 158,
+   "name": "Bergen",
+   "slug": "bergen",
+   "path": "/cities/bergen/",
+   "description": null
+  },
+  {
+   "wp_id": 159,
+   "name": "Bern",
+   "slug": "bern",
+   "path": "/cities/bern/",
+   "description": null
+  },
+  {
+   "wp_id": 328,
+   "name": "Besalú",
+   "slug": "besalu",
+   "path": "/cities/besalu/",
+   "description": null
+  },
+  {
+   "wp_id": 160,
+   "name": "Bilbao",
+   "slug": "bilbao",
+   "path": "/cities/bilbao/",
+   "description": null
+  },
+  {
+   "wp_id": 321,
+   "name": "Birmingham",
+   "slug": "birmingham",
+   "path": "/cities/birmingham/",
+   "description": null
+  },
+  {
+   "wp_id": 362,
+   "name": "Bodø",
+   "slug": "bodo",
+   "path": "/cities/bodo/",
+   "description": null
+  },
+  {
+   "wp_id": 161,
+   "name": "Bologna",
+   "slug": "bologna",
+   "path": "/cities/bologna/",
+   "description": null
+  },
+  {
+   "wp_id": 279,
+   "name": "Bordeaux",
+   "slug": "bordeaux",
+   "path": "/cities/bordeaux/",
+   "description": null
+  },
+  {
+   "wp_id": 162,
+   "name": "Braga",
+   "slug": "braga",
+   "path": "/cities/braga/",
+   "description": null
+  },
+  {
+   "wp_id": 163,
+   "name": "Bregenz",
+   "slug": "bregenz",
+   "path": "/cities/bregenz/",
+   "description": null
+  },
+  {
+   "wp_id": 338,
+   "name": "Brig",
+   "slug": "brig",
+   "path": "/cities/brig/",
+   "description": null
+  },
+  {
+   "wp_id": 300,
+   "name": "Brighton",
+   "slug": "brighton",
+   "path": "/cities/brighton/",
+   "description": null
+  },
+  {
+   "wp_id": 280,
+   "name": "Brive-la-Gaillarde",
+   "slug": "brive-la-gaillarde",
+   "path": "/cities/brive-la-gaillarde/",
+   "description": null
+  },
+  {
+   "wp_id": 370,
+   "name": "Brønnøysund",
+   "slug": "bronnoysund",
+   "path": "/cities/bronnoysund/",
+   "description": null
+  },
+  {
+   "wp_id": 262,
+   "name": "Bruges",
+   "slug": "bruges",
+   "path": "/cities/bruges/",
+   "description": null
+  },
+  {
+   "wp_id": 263,
+   "name": "Brussels",
+   "slug": "brussels",
+   "path": "/cities/brussels/",
+   "description": null
+  },
+  {
+   "wp_id": 376,
+   "name": "Buchs",
+   "slug": "buchs",
+   "path": "/cities/buchs/",
+   "description": null
+  },
+  {
+   "wp_id": 322,
+   "name": "Cambridge",
+   "slug": "cambridge",
+   "path": "/cities/cambridge/",
+   "description": null
+  },
+  {
+   "wp_id": 281,
+   "name": "Cannes",
+   "slug": "cannes",
+   "path": "/cities/cannes/",
+   "description": null
+  },
+  {
+   "wp_id": 301,
+   "name": "Canterbury",
+   "slug": "canterbury",
+   "path": "/cities/canterbury/",
+   "description": null
+  },
+  {
+   "wp_id": 282,
+   "name": "Carcassonne",
+   "slug": "carcassonne",
+   "path": "/cities/carcassonne/",
+   "description": null
+  },
+  {
+   "wp_id": 316,
+   "name": "Cardiff",
+   "slug": "cardiff",
+   "path": "/cities/cardiff/",
+   "description": null
+  },
+  {
+   "wp_id": 273,
+   "name": "Český Krumlov",
+   "slug": "cesky-krumlov",
+   "path": "/cities/cesky-krumlov/",
+   "description": null
+  },
+  {
+   "wp_id": 378,
+   "name": "Chamonix-Mont-Blanc",
+   "slug": "chamonix-mont-blanc",
+   "path": "/cities/chamonix-mont-blanc/",
+   "description": null
+  },
+  {
+   "wp_id": 302,
+   "name": "Chester",
+   "slug": "chester",
+   "path": "/cities/chester/",
+   "description": null
+  },
+  {
+   "wp_id": 264,
+   "name": "Chimay",
+   "slug": "chimay",
+   "path": "/cities/chimay/",
+   "description": null
+  },
+  {
+   "wp_id": 164,
+   "name": "Coimbra",
+   "slug": "coimbra",
+   "path": "/cities/coimbra/",
+   "description": null
+  },
+  {
+   "wp_id": 381,
+   "name": "Colleville-sur-Mer",
+   "slug": "colleville-sur-mer",
+   "path": "/cities/colleville-sur-mer/",
+   "description": null
+  },
+  {
+   "wp_id": 283,
+   "name": "Colmar",
+   "slug": "colmar",
+   "path": "/cities/colmar/",
+   "description": null
+  },
+  {
+   "wp_id": 165,
+   "name": "Córdoba",
+   "slug": "cordoba",
+   "path": "/cities/cordoba/",
+   "description": null
+  },
+  {
+   "wp_id": 336,
+   "name": "Corinth",
+   "slug": "corinth",
+   "path": "/cities/corinth/",
+   "description": null
+  },
+  {
+   "wp_id": 296,
+   "name": "Cork",
+   "slug": "cork",
+   "path": "/cities/cork/",
+   "description": null
+  },
+  {
+   "wp_id": 265,
+   "name": "Couvin",
+   "slug": "couvin",
+   "path": "/cities/couvin/",
+   "description": null
+  },
+  {
+   "wp_id": 166,
+   "name": "Davos",
+   "slug": "davos",
+   "path": "/cities/davos/",
+   "description": null
+  },
+  {
+   "wp_id": 167,
+   "name": "Delft",
+   "slug": "delft",
+   "path": "/cities/delft/",
+   "description": null
+  },
+  {
+   "wp_id": 266,
+   "name": "Dinant",
+   "slug": "dinant",
+   "path": "/cities/dinant/",
+   "description": null
+  },
+  {
+   "wp_id": 317,
+   "name": "Dublin",
+   "slug": "dublin",
+   "path": "/cities/dublin/",
+   "description": null
+  },
+  {
+   "wp_id": 313,
+   "name": "Edinburgh",
+   "slug": "edinburgh",
+   "path": "/cities/edinburgh/",
+   "description": null
+  },
+  {
+   "wp_id": 358,
+   "name": "Entroncamento",
+   "slug": "entroncamento",
+   "path": "/cities/entroncamento/",
+   "description": null
+  },
+  {
+   "wp_id": 360,
+   "name": "Évora",
+   "slug": "evora",
+   "path": "/cities/evora/",
+   "description": null
+  },
+  {
+   "wp_id": 168,
+   "name": "Faro and the Algarve",
+   "slug": "faro-and-the-algarve",
+   "path": "/cities/faro-and-the-algarve/",
+   "description": null
+  },
+  {
+   "wp_id": 329,
+   "name": "Figueres",
+   "slug": "figueres",
+   "path": "/cities/figueres/",
+   "description": null
+  },
+  {
+   "wp_id": 169,
+   "name": "Florence",
+   "slug": "florence",
+   "path": "/cities/florence/",
+   "description": null
+  },
+  {
+   "wp_id": 297,
+   "name": "Galway",
+   "slug": "galway",
+   "path": "/cities/galway/",
+   "description": null
+  },
+  {
+   "wp_id": 170,
+   "name": "Gdańsk",
+   "slug": "gdansk",
+   "path": "/cities/gdansk/",
+   "description": null
+  },
+  {
+   "wp_id": 171,
+   "name": "Geneva",
+   "slug": "geneva",
+   "path": "/cities/geneva/",
+   "description": null
+  },
+  {
+   "wp_id": 172,
+   "name": "Genoa",
+   "slug": "genoa",
+   "path": "/cities/genoa/",
+   "description": null
+  },
+  {
+   "wp_id": 267,
+   "name": "Ghent",
+   "slug": "ghent",
+   "path": "/cities/ghent/",
+   "description": null
+  },
+  {
+   "wp_id": 173,
+   "name": "Giethoorn",
+   "slug": "giethoorn",
+   "path": "/cities/giethoorn/",
+   "description": null
+  },
+  {
+   "wp_id": 325,
+   "name": "Girona",
+   "slug": "girona",
+   "path": "/cities/girona/",
+   "description": null
+  },
+  {
+   "wp_id": 314,
+   "name": "Glasgow",
+   "slug": "glasgow",
+   "path": "/cities/glasgow/",
+   "description": null
+  },
+  {
+   "wp_id": 174,
+   "name": "Gothenburg",
+   "slug": "gothenburg",
+   "path": "/cities/gothenburg/",
+   "description": null
+  },
+  {
+   "wp_id": 175,
+   "name": "Granada",
+   "slug": "granada",
+   "path": "/cities/granada/",
+   "description": null
+  },
+  {
+   "wp_id": 176,
+   "name": "Graz",
+   "slug": "graz",
+   "path": "/cities/graz/",
+   "description": null
+  },
+  {
+   "wp_id": 357,
+   "name": "Guimarães",
+   "slug": "guimaraes",
+   "path": "/cities/guimaraes/",
+   "description": null
+  },
+  {
+   "wp_id": 179,
+   "name": "Haarlem",
+   "slug": "haarlem",
+   "path": "/cities/haarlem/",
+   "description": null
+  },
+  {
+   "wp_id": 258,
+   "name": "Hall in Tirol",
+   "slug": "hall-in-tirol",
+   "path": "/cities/hall-in-tirol/",
+   "description": null
+  },
+  {
+   "wp_id": 177,
+   "name": "Hallstatt",
+   "slug": "hallstatt",
+   "path": "/cities/hallstatt/",
+   "description": null
+  },
+  {
+   "wp_id": 178,
+   "name": "Halmstad",
+   "slug": "halmstad",
+   "path": "/cities/halmstad/",
+   "description": null
+  },
+  {
+   "wp_id": 181,
+   "name": "Hämeenlinna",
+   "slug": "hameenlinna",
+   "path": "/cities/hameenlinna/",
+   "description": null
+  },
+  {
+   "wp_id": 365,
+   "name": "Hammerfest",
+   "slug": "hammerfest",
+   "path": "/cities/hammerfest/",
+   "description": null
+  },
+  {
+   "wp_id": 366,
+   "name": "Harstad",
+   "slug": "harstad",
+   "path": "/cities/harstad/",
+   "description": null
+  },
+  {
+   "wp_id": 180,
+   "name": "Helsinki",
+   "slug": "helsinki",
+   "path": "/cities/helsinki/",
+   "description": null
+  },
+  {
+   "wp_id": 268,
+   "name": "Houffalize",
+   "slug": "houffalize",
+   "path": "/cities/houffalize/",
+   "description": null
+  },
+  {
+   "wp_id": 182,
+   "name": "Innsbruck",
+   "slug": "innsbruck",
+   "path": "/cities/innsbruck/",
+   "description": null
+  },
+  {
+   "wp_id": 183,
+   "name": "Interlaken",
+   "slug": "interlaken",
+   "path": "/cities/interlaken/",
+   "description": null
+  },
+  {
+   "wp_id": 315,
+   "name": "Inverness",
+   "slug": "inverness",
+   "path": "/cities/inverness/",
+   "description": null
+  },
+  {
+   "wp_id": 383,
+   "name": "Jenbach",
+   "slug": "jenbach",
+   "path": "/cities/jenbach/",
+   "description": null
+  },
+  {
+   "wp_id": 184,
+   "name": "Joensuu",
+   "slug": "joensuu",
+   "path": "/cities/joensuu/",
+   "description": null
+  },
+  {
+   "wp_id": 185,
+   "name": "Jyväskylä",
+   "slug": "jyvaskyla",
+   "path": "/cities/jyvaskyla/",
+   "description": null
+  },
+  {
+   "wp_id": 186,
+   "name": "Karlstad",
+   "slug": "karlstad",
+   "path": "/cities/karlstad/",
+   "description": null
+  },
+  {
+   "wp_id": 187,
+   "name": "Kinderdijk",
+   "slug": "kinderdijk",
+   "path": "/cities/kinderdijk/",
+   "description": null
+  },
+  {
+   "wp_id": 363,
+   "name": "Kirkenes",
+   "slug": "kirkenes",
+   "path": "/cities/kirkenes/",
+   "description": null
+  },
+  {
+   "wp_id": 188,
+   "name": "Kitzbühel",
+   "slug": "kitzbuhel",
+   "path": "/cities/kitzbuhel/",
+   "description": null
+  },
+  {
+   "wp_id": 189,
+   "name": "Klagenfurt",
+   "slug": "klagenfurt",
+   "path": "/cities/klagenfurt/",
+   "description": null
+  },
+  {
+   "wp_id": 190,
+   "name": "Kouvola",
+   "slug": "kouvola",
+   "path": "/cities/kouvola/",
+   "description": null
+  },
+  {
+   "wp_id": 191,
+   "name": "Kraków",
+   "slug": "krakow",
+   "path": "/cities/krakow/",
+   "description": null
+  },
+  {
+   "wp_id": 343,
+   "name": "Kriens",
+   "slug": "kriens",
+   "path": "/cities/kriens/",
+   "description": null
+  },
+  {
+   "wp_id": 371,
+   "name": "Kristiansund",
+   "slug": "kristiansund",
+   "path": "/cities/kristiansund/",
+   "description": null
+  },
+  {
+   "wp_id": 259,
+   "name": "Kufstein",
+   "slug": "kufstein",
+   "path": "/cities/kufstein/",
+   "description": null
+  },
+  {
+   "wp_id": 192,
+   "name": "Kuopio",
+   "slug": "kuopio",
+   "path": "/cities/kuopio/",
+   "description": null
+  },
+  {
+   "wp_id": 347,
+   "name": "Lagos",
+   "slug": "lagos",
+   "path": "/cities/lagos/",
+   "description": null
+  },
+  {
+   "wp_id": 193,
+   "name": "Lahti",
+   "slug": "lahti",
+   "path": "/cities/lahti/",
+   "description": null
+  },
+  {
+   "wp_id": 194,
+   "name": "Lausanne",
+   "slug": "lausanne",
+   "path": "/cities/lausanne/",
+   "description": null
+  },
+  {
+   "wp_id": 333,
+   "name": "Levadia",
+   "slug": "levadia",
+   "path": "/cities/levadia/",
+   "description": null
+  },
+  {
+   "wp_id": 199,
+   "name": "Lienz",
+   "slug": "lienz",
+   "path": "/cities/lienz/",
+   "description": null
+  },
+  {
+   "wp_id": 195,
+   "name": "Lillehammer",
+   "slug": "lillehammer",
+   "path": "/cities/lillehammer/",
+   "description": null
+  },
+  {
+   "wp_id": 298,
+   "name": "Limerick",
+   "slug": "limerick",
+   "path": "/cities/limerick/",
+   "description": null
+  },
+  {
+   "wp_id": 197,
+   "name": "Linköping",
+   "slug": "linkoping",
+   "path": "/cities/linkoping/",
+   "description": null
+  },
+  {
+   "wp_id": 196,
+   "name": "Linz",
+   "slug": "linz",
+   "path": "/cities/linz/",
+   "description": null
+  },
+  {
+   "wp_id": 198,
+   "name": "Lisbon",
+   "slug": "lisbon",
+   "path": "/cities/lisbon/",
+   "description": null
+  },
+  {
+   "wp_id": 303,
+   "name": "Liverpool",
+   "slug": "liverpool",
+   "path": "/cities/liverpool/",
+   "description": null
+  },
+  {
+   "wp_id": 311,
+   "name": "London",
+   "slug": "london",
+   "path": "/cities/london/",
+   "description": null
+  },
+  {
+   "wp_id": 351,
+   "name": "Loulé",
+   "slug": "loule",
+   "path": "/cities/loule/",
+   "description": null
+  },
+  {
+   "wp_id": 356,
+   "name": "Lousado",
+   "slug": "lousado",
+   "path": "/cities/lousado/",
+   "description": null
+  },
+  {
+   "wp_id": 200,
+   "name": "Lucerne",
+   "slug": "lucerne",
+   "path": "/cities/lucerne/",
+   "description": null
+  },
+  {
+   "wp_id": 201,
+   "name": "Lugano",
+   "slug": "lugano",
+   "path": "/cities/lugano/",
+   "description": null
+  },
+  {
+   "wp_id": 202,
+   "name": "Lund",
+   "slug": "lund",
+   "path": "/cities/lund/",
+   "description": null
+  },
+  {
+   "wp_id": 284,
+   "name": "Lyon",
+   "slug": "lyon",
+   "path": "/cities/lyon/",
+   "description": null
+  },
+  {
+   "wp_id": 204,
+   "name": "Maastricht",
+   "slug": "maastricht",
+   "path": "/cities/maastricht/",
+   "description": null
+  },
+  {
+   "wp_id": 203,
+   "name": "Madrid",
+   "slug": "madrid",
+   "path": "/cities/madrid/",
+   "description": null
+  },
+  {
+   "wp_id": 324,
+   "name": "Málaga",
+   "slug": "malaga",
+   "path": "/cities/malaga/",
+   "description": null
+  },
+  {
+   "wp_id": 205,
+   "name": "Malbork",
+   "slug": "malbork",
+   "path": "/cities/malbork/",
+   "description": null
+  },
+  {
+   "wp_id": 206,
+   "name": "Malmö",
+   "slug": "malmo",
+   "path": "/cities/malmo/",
+   "description": null
+  },
+  {
+   "wp_id": 304,
+   "name": "Manchester",
+   "slug": "manchester",
+   "path": "/cities/manchester/",
+   "description": null
+  },
+  {
+   "wp_id": 269,
+   "name": "Marche-en-Famenne",
+   "slug": "marche-en-famenne",
+   "path": "/cities/marche-en-famenne/",
+   "description": null
+  },
+  {
+   "wp_id": 285,
+   "name": "Marseille",
+   "slug": "marseille",
+   "path": "/cities/marseille/",
+   "description": null
+  },
+  {
+   "wp_id": 270,
+   "name": "Mechelen",
+   "slug": "mechelen",
+   "path": "/cities/mechelen/",
+   "description": null
+  },
+  {
+   "wp_id": 207,
+   "name": "Mikkeli",
+   "slug": "mikkeli",
+   "path": "/cities/mikkeli/",
+   "description": null
+  },
+  {
+   "wp_id": 208,
+   "name": "Milan",
+   "slug": "milan",
+   "path": "/cities/milan/",
+   "description": null
+  },
+  {
+   "wp_id": 373,
+   "name": "Mo i Rana",
+   "slug": "mo-i-rana",
+   "path": "/cities/mo-i-rana/",
+   "description": null
+  },
+  {
+   "wp_id": 372,
+   "name": "Molde",
+   "slug": "molde",
+   "path": "/cities/molde/",
+   "description": null
+  },
+  {
+   "wp_id": 318,
+   "name": "Monaco",
+   "slug": "monaco",
+   "path": "/cities/monaco/",
+   "description": null
+  },
+  {
+   "wp_id": 271,
+   "name": "Mons",
+   "slug": "mons",
+   "path": "/cities/mons/",
+   "description": null
+  },
+  {
+   "wp_id": 209,
+   "name": "Montreux",
+   "slug": "montreux",
+   "path": "/cities/montreux/",
+   "description": null
+  },
+  {
+   "wp_id": 342,
+   "name": "Munich",
+   "slug": "munich",
+   "path": "/cities/munich/",
+   "description": null
+  },
+  {
+   "wp_id": 330,
+   "name": "Nafplio",
+   "slug": "nafplio",
+   "path": "/cities/nafplio/",
+   "description": null
+  },
+  {
+   "wp_id": 272,
+   "name": "Namur",
+   "slug": "namur",
+   "path": "/cities/namur/",
+   "description": null
+  },
+  {
+   "wp_id": 210,
+   "name": "Naples",
+   "slug": "naples",
+   "path": "/cities/naples/",
+   "description": null
+  },
+  {
+   "wp_id": 286,
+   "name": "Narbonne",
+   "slug": "narbonne",
+   "path": "/cities/narbonne/",
+   "description": null
+  },
+  {
+   "wp_id": 337,
+   "name": "Naupactus",
+   "slug": "naupactus",
+   "path": "/cities/naupactus/",
+   "description": null
+  },
+  {
+   "wp_id": 287,
+   "name": "Nice",
+   "slug": "nice",
+   "path": "/cities/nice/",
+   "description": null
+  },
+  {
+   "wp_id": 377,
+   "name": "Nuremberg",
+   "slug": "nuremberg",
+   "path": "/cities/nuremberg/",
+   "description": null
+  },
+  {
+   "wp_id": 379,
+   "name": "Oberammergau",
+   "slug": "oberammergau",
+   "path": "/cities/oberammergau/",
+   "description": null
+  },
+  {
+   "wp_id": 346,
+   "name": "Olhão",
+   "slug": "olhao",
+   "path": "/cities/olhao/",
+   "description": null
+  },
+  {
+   "wp_id": 211,
+   "name": "Oppdal",
+   "slug": "oppdal",
+   "path": "/cities/oppdal/",
+   "description": null
+  },
+  {
+   "wp_id": 250,
+   "name": "Örebro",
+   "slug": "orebro",
+   "path": "/cities/orebro/",
+   "description": null
+  },
+  {
+   "wp_id": 212,
+   "name": "Oslo",
+   "slug": "oslo",
+   "path": "/cities/oslo/",
+   "description": null
+  },
+  {
+   "wp_id": 213,
+   "name": "Oulu",
+   "slug": "oulu",
+   "path": "/cities/oulu/",
+   "description": null
+  },
+  {
+   "wp_id": 305,
+   "name": "Oxford",
+   "slug": "oxford",
+   "path": "/cities/oxford/",
+   "description": null
+  },
+  {
+   "wp_id": 288,
+   "name": "Paris",
+   "slug": "paris",
+   "path": "/cities/paris/",
+   "description": null
+  },
+  {
+   "wp_id": 289,
+   "name": "Périgueux",
+   "slug": "perigueux",
+   "path": "/cities/perigueux/",
+   "description": null
+  },
+  {
+   "wp_id": 290,
+   "name": "Perpignan",
+   "slug": "perpignan",
+   "path": "/cities/perpignan/",
+   "description": null
+  },
+  {
+   "wp_id": 349,
+   "name": "Pinhão",
+   "slug": "pinhao",
+   "path": "/cities/pinhao/",
+   "description": null
+  },
+  {
+   "wp_id": 214,
+   "name": "Pisa",
+   "slug": "pisa",
+   "path": "/cities/pisa/",
+   "description": null
+  },
+  {
+   "wp_id": 306,
+   "name": "Plymouth",
+   "slug": "plymouth",
+   "path": "/cities/plymouth/",
+   "description": null
+  },
+  {
+   "wp_id": 319,
+   "name": "Pompeii",
+   "slug": "pompeii",
+   "path": "/cities/pompeii/",
+   "description": null
+  },
+  {
+   "wp_id": 348,
+   "name": "Portimão",
+   "slug": "portimao",
+   "path": "/cities/portimao/",
+   "description": null
+  },
+  {
+   "wp_id": 215,
+   "name": "Porto",
+   "slug": "porto",
+   "path": "/cities/porto/",
+   "description": null
+  },
+  {
+   "wp_id": 307,
+   "name": "Portsmouth",
+   "slug": "portsmouth",
+   "path": "/cities/portsmouth/",
+   "description": null
+  },
+  {
+   "wp_id": 217,
+   "name": "Positano",
+   "slug": "positano",
+   "path": "/cities/positano/",
+   "description": null
+  },
+  {
+   "wp_id": 216,
+   "name": "Poznań",
+   "slug": "poznan",
+   "path": "/cities/poznan/",
+   "description": null
+  },
+  {
+   "wp_id": 274,
+   "name": "Prague",
+   "slug": "prague",
+   "path": "/cities/prague/",
+   "description": null
+  },
+  {
+   "wp_id": 350,
+   "name": "Régua",
+   "slug": "regua",
+   "path": "/cities/regua/",
+   "description": null
+  },
+  {
+   "wp_id": 327,
+   "name": "Ribes de Freser",
+   "slug": "ribes-de-freser",
+   "path": "/cities/ribes-de-freser/",
+   "description": null
+  },
+  {
+   "wp_id": 291,
+   "name": "Rivesaltes",
+   "slug": "rivesaltes",
+   "path": "/cities/rivesaltes/",
+   "description": null
+  },
+  {
+   "wp_id": 339,
+   "name": "Romanshorn",
+   "slug": "romanshorn",
+   "path": "/cities/romanshorn/",
+   "description": null
+  },
+  {
+   "wp_id": 218,
+   "name": "Rome",
+   "slug": "rome",
+   "path": "/cities/rome/",
+   "description": null
+  },
+  {
+   "wp_id": 326,
+   "name": "Roses",
+   "slug": "roses",
+   "path": "/cities/roses/",
+   "description": null
+  },
+  {
+   "wp_id": 220,
+   "name": "Rotterdam",
+   "slug": "rotterdam",
+   "path": "/cities/rotterdam/",
+   "description": null
+  },
+  {
+   "wp_id": 219,
+   "name": "Rovaniemi",
+   "slug": "rovaniemi",
+   "path": "/cities/rovaniemi/",
+   "description": null
+  },
+  {
+   "wp_id": 323,
+   "name": "Salisbury",
+   "slug": "salisbury",
+   "path": "/cities/salisbury/",
+   "description": null
+  },
+  {
+   "wp_id": 221,
+   "name": "Salzburg",
+   "slug": "salzburg",
+   "path": "/cities/salzburg/",
+   "description": null
+  },
+  {
+   "wp_id": 222,
+   "name": "San Sebastián",
+   "slug": "san-sebastian",
+   "path": "/cities/san-sebastian/",
+   "description": null
+  },
+  {
+   "wp_id": 340,
+   "name": "Schaffhausen",
+   "slug": "schaffhausen",
+   "path": "/cities/schaffhausen/",
+   "description": null
+  },
+  {
+   "wp_id": 223,
+   "name": "Seville",
+   "slug": "seville",
+   "path": "/cities/seville/",
+   "description": null
+  },
+  {
+   "wp_id": 224,
+   "name": "Sicily",
+   "slug": "sicily",
+   "path": "/cities/sicily/",
+   "description": null
+  },
+  {
+   "wp_id": 320,
+   "name": "Siena",
+   "slug": "siena",
+   "path": "/cities/siena/",
+   "description": null
+  },
+  {
+   "wp_id": 225,
+   "name": "Sintra",
+   "slug": "sintra",
+   "path": "/cities/sintra/",
+   "description": null
+  },
+  {
+   "wp_id": 226,
+   "name": "Sorrento",
+   "slug": "sorrento",
+   "path": "/cities/sorrento/",
+   "description": null
+  },
+  {
+   "wp_id": 367,
+   "name": "Sortland",
+   "slug": "sortland",
+   "path": "/cities/sortland/",
+   "description": null
+  },
+  {
+   "wp_id": 308,
+   "name": "Southampton",
+   "slug": "southampton",
+   "path": "/cities/southampton/",
+   "description": null
+  },
+  {
+   "wp_id": 332,
+   "name": "Sparta",
+   "slug": "sparta",
+   "path": "/cities/sparta/",
+   "description": null
+  },
+  {
+   "wp_id": 341,
+   "name": "St. Gallen",
+   "slug": "st-gallen",
+   "path": "/cities/st-gallen/",
+   "description": null
+  },
+  {
+   "wp_id": 227,
+   "name": "St. Moritz",
+   "slug": "st-moritz",
+   "path": "/cities/st-moritz/",
+   "description": null
+  },
+  {
+   "wp_id": 228,
+   "name": "St. Pölten",
+   "slug": "st-polten",
+   "path": "/cities/st-polten/",
+   "description": null
+  },
+  {
+   "wp_id": 309,
+   "name": "Stirling",
+   "slug": "stirling",
+   "path": "/cities/stirling/",
+   "description": null
+  },
+  {
+   "wp_id": 229,
+   "name": "Stockholm",
+   "slug": "stockholm",
+   "path": "/cities/stockholm/",
+   "description": null
+  },
+  {
+   "wp_id": 368,
+   "name": "Stokmarknes",
+   "slug": "stokmarknes",
+   "path": "/cities/stokmarknes/",
+   "description": null
+  },
+  {
+   "wp_id": 292,
+   "name": "Strasbourg",
+   "slug": "strasbourg",
+   "path": "/cities/strasbourg/",
+   "description": null
+  },
+  {
+   "wp_id": 375,
+   "name": "Stuttgart",
+   "slug": "stuttgart",
+   "path": "/cities/stuttgart/",
+   "description": null
+  },
+  {
+   "wp_id": 369,
+   "name": "Svolvær",
+   "slug": "svolvaer",
+   "path": "/cities/svolvaer/",
+   "description": null
+  },
+  {
+   "wp_id": 230,
+   "name": "Tampere",
+   "slug": "tampere",
+   "path": "/cities/tampere/",
+   "description": null
+  },
+  {
+   "wp_id": 345,
+   "name": "Tavira",
+   "slug": "tavira",
+   "path": "/cities/tavira/",
+   "description": null
+  },
+  {
+   "wp_id": 231,
+   "name": "The Hague",
+   "slug": "the-hague",
+   "path": "/cities/the-hague/",
+   "description": null
+  },
+  {
+   "wp_id": 335,
+   "name": "Thessaloniki",
+   "slug": "thessaloniki",
+   "path": "/cities/thessaloniki/",
+   "description": null
+  },
+  {
+   "wp_id": 380,
+   "name": "Tirano",
+   "slug": "tirano",
+   "path": "/cities/tirano/",
+   "description": null
+  },
+  {
+   "wp_id": 232,
+   "name": "Toledo",
+   "slug": "toledo",
+   "path": "/cities/toledo/",
+   "description": null
+  },
+  {
+   "wp_id": 359,
+   "name": "Tomar",
+   "slug": "tomar",
+   "path": "/cities/tomar/",
+   "description": null
+  },
+  {
+   "wp_id": 233,
+   "name": "Toruń",
+   "slug": "torun",
+   "path": "/cities/torun/",
+   "description": null
+  },
+  {
+   "wp_id": 293,
+   "name": "Toulouse",
+   "slug": "toulouse",
+   "path": "/cities/toulouse/",
+   "description": null
+  },
+  {
+   "wp_id": 294,
+   "name": "Tours",
+   "slug": "tours",
+   "path": "/cities/tours/",
+   "description": null
+  },
+  {
+   "wp_id": 234,
+   "name": "Trondheim",
+   "slug": "trondheim",
+   "path": "/cities/trondheim/",
+   "description": null
+  },
+  {
+   "wp_id": 235,
+   "name": "Turin",
+   "slug": "turin",
+   "path": "/cities/turin/",
+   "description": null
+  },
+  {
+   "wp_id": 236,
+   "name": "Turku",
+   "slug": "turku",
+   "path": "/cities/turku/",
+   "description": null
+  },
+  {
+   "wp_id": 237,
+   "name": "Uppsala",
+   "slug": "uppsala",
+   "path": "/cities/uppsala/",
+   "description": null
+  },
+  {
+   "wp_id": 238,
+   "name": "Utrecht",
+   "slug": "utrecht",
+   "path": "/cities/utrecht/",
+   "description": null
+  },
+  {
+   "wp_id": 239,
+   "name": "Valencia",
+   "slug": "valencia",
+   "path": "/cities/valencia/",
+   "description": null
+  },
+  {
+   "wp_id": 364,
+   "name": "Vardø",
+   "slug": "vardo",
+   "path": "/cities/vardo/",
+   "description": null
+  },
+  {
+   "wp_id": 240,
+   "name": "Venice",
+   "slug": "venice",
+   "path": "/cities/venice/",
+   "description": null
+  },
+  {
+   "wp_id": 241,
+   "name": "Verona",
+   "slug": "verona",
+   "path": "/cities/verona/",
+   "description": null
+  },
+  {
+   "wp_id": 355,
+   "name": "Viana do Castelo",
+   "slug": "viana-do-castelo",
+   "path": "/cities/viana-do-castelo/",
+   "description": null
+  },
+  {
+   "wp_id": 242,
+   "name": "Vienna",
+   "slug": "vienna",
+   "path": "/cities/vienna/",
+   "description": null
+  },
+  {
+   "wp_id": 344,
+   "name": "Vila Nova de Gaia",
+   "slug": "vila-nova-de-gaia",
+   "path": "/cities/vila-nova-de-gaia/",
+   "description": null
+  },
+  {
+   "wp_id": 361,
+   "name": "Vila Real de Santo António",
+   "slug": "vila-real-de-santo-antonio",
+   "path": "/cities/vila-real-de-santo-antonio/",
+   "description": null
+  },
+  {
+   "wp_id": 243,
+   "name": "Villach",
+   "slug": "villach",
+   "path": "/cities/villach/",
+   "description": null
+  },
+  {
+   "wp_id": 334,
+   "name": "Volos",
+   "slug": "volos",
+   "path": "/cities/volos/",
+   "description": null
+  },
+  {
+   "wp_id": 244,
+   "name": "Voss",
+   "slug": "voss",
+   "path": "/cities/voss/",
+   "description": null
+  },
+  {
+   "wp_id": 245,
+   "name": "Warsaw",
+   "slug": "warsaw",
+   "path": "/cities/warsaw/",
+   "description": null
+  },
+  {
+   "wp_id": 260,
+   "name": "Wörgl",
+   "slug": "worgl",
+   "path": "/cities/worgl/",
+   "description": null
+  },
+  {
+   "wp_id": 310,
+   "name": "York",
+   "slug": "york",
+   "path": "/cities/york/",
+   "description": null
+  },
+  {
+   "wp_id": 247,
+   "name": "Zakopane",
+   "slug": "zakopane",
+   "path": "/cities/zakopane/",
+   "description": null
+  },
+  {
+   "wp_id": 246,
+   "name": "Zell am See",
+   "slug": "zell-am-see",
+   "path": "/cities/zell-am-see/",
+   "description": null
+  },
+  {
+   "wp_id": 248,
+   "name": "Zermatt",
+   "slug": "zermatt",
+   "path": "/cities/zermatt/",
+   "description": null
+  },
+  {
+   "wp_id": 249,
+   "name": "Zurich",
+   "slug": "zurich",
+   "path": "/cities/zurich/",
+   "description": null
+  }
+ ],
+ "travel-style-package": [
+  {
+   "wp_id": 466,
+   "name": "Adventure Travel Style",
+   "slug": "adventure-travel-style",
+   "path": "/travel-style-package/adventure-travel-style/",
+   "description": null
+  },
+  {
+   "wp_id": 468,
+   "name": "Cultural & Heritage Travel Style",
+   "slug": "cultural-heritage-travel-style",
+   "path": "/travel-style-package/cultural-heritage-travel-style/",
+   "description": null
+  },
+  {
+   "wp_id": 469,
+   "name": "Food & Wine Travel Style",
+   "slug": "food-wine-travel-style",
+   "path": "/travel-style-package/food-wine-travel-style/",
+   "description": null
+  },
+  {
+   "wp_id": 464,
+   "name": "Luxury Travel Style",
+   "slug": "luxury-travel-style",
+   "path": "/travel-style-package/luxury-travel-style/",
+   "description": null
+  },
+  {
+   "wp_id": 470,
+   "name": "Photography Travel Style",
+   "slug": "photography-travel-style",
+   "path": "/travel-style-package/photography-travel-style/",
+   "description": null
+  },
+  {
+   "wp_id": 465,
+   "name": "Scenic Travel Style",
+   "slug": "scenic-travel-style",
+   "path": "/travel-style-package/scenic-travel-style/",
+   "description": null
+  },
+  {
+   "wp_id": 467,
+   "name": "Slow Travel Style",
+   "slug": "slow-travel-style",
+   "path": "/travel-style-package/slow-travel-style/",
+   "description": null
+  },
+  {
+   "wp_id": 471,
+   "name": "Wellness Travel Style",
+   "slug": "wellness-travel-style",
+   "path": "/travel-style-package/wellness-travel-style/",
+   "description": null
+  }
+ ],
+ "by-traveler-types": [
+  {
+   "wp_id": 429,
+   "name": "Family Traveler",
+   "slug": "family-traveler-lists",
+   "path": "/by-traveler-types/family-traveler-lists/",
+   "description": null
+  },
+  {
+   "wp_id": 427,
+   "name": "First Time Traveler",
+   "slug": "first-time-traveler-lists",
+   "path": "/by-traveler-types/first-time-traveler-lists/",
+   "description": null
+  },
+  {
+   "wp_id": 430,
+   "name": "Honeymoon Traveler",
+   "slug": "honeymoon-traveler-lists",
+   "path": "/by-traveler-types/honeymoon-traveler-lists/",
+   "description": null
+  },
+  {
+   "wp_id": 428,
+   "name": "Senior Traveler",
+   "slug": "senior-traveler-lists",
+   "path": "/by-traveler-types/senior-traveler-lists/",
+   "description": null
+  },
+  {
+   "wp_id": 431,
+   "name": "Solo Traveler",
+   "slug": "solo-travel-lists",
+   "path": "/by-traveler-types/solo-travel-lists/",
+   "description": null
+  }
+ ],
+ "journey-type-list": [
+  {
+   "wp_id": 436,
+   "name": "Heritage & Steam",
+   "slug": "heritage-steam-journey",
+   "path": "/journey-type-list/heritage-steam-journey/",
+   "description": null
+  },
+  {
+   "wp_id": 434,
+   "name": "Luxury Rail",
+   "slug": "luxury-rail-journey",
+   "path": "/journey-type-list/luxury-rail-journey/",
+   "description": null
+  },
+  {
+   "wp_id": 432,
+   "name": "Multi Country",
+   "slug": "multi-country-journey",
+   "path": "/journey-type-list/multi-country-journey/",
+   "description": null
+  },
+  {
+   "wp_id": 433,
+   "name": "Scenic Routes",
+   "slug": "scenic-routes-journey",
+   "path": "/journey-type-list/scenic-routes-journey/",
+   "description": null
+  },
+  {
+   "wp_id": 435,
+   "name": "Sleeper Trains",
+   "slug": "sleeper-trains-journey",
+   "path": "/journey-type-list/sleeper-trains-journey/",
+   "description": null
+  }
+ ],
+ "signature-collection-train-lists": [
+  {
+   "wp_id": 440,
+   "name": "Bucket List Collection",
+   "slug": "bucket-list-collection",
+   "path": "/signature-collection-train-lists/bucket-list-collection/",
+   "description": null
+  },
+  {
+   "wp_id": 437,
+   "name": "Luxury Collection",
+   "slug": "luxury-signature-collections",
+   "path": "/signature-collection-train-lists/luxury-signature-collections/",
+   "description": null
+  },
+  {
+   "wp_id": 439,
+   "name": "Multi-Country Collection",
+   "slug": "multi-country-collection",
+   "path": "/signature-collection-train-lists/multi-country-collection/",
+   "description": null
+  },
+  {
+   "wp_id": 438,
+   "name": "Scenic Collection",
+   "slug": "scenic-collections",
+   "path": "/signature-collection-train-lists/scenic-collections/",
+   "description": null
+  },
+  {
+   "wp_id": 441,
+   "name": "Small Group Collection",
+   "slug": "small-group-collection",
+   "path": "/signature-collection-train-lists/small-group-collection/",
+   "description": null
+  }
+ ],
+ "train-experience-list-types": [
+  {
+   "wp_id": 443,
+   "name": "Bernina Express",
+   "slug": "bernina-express-experiences",
+   "path": "/train-experience-list-types/bernina-express-experiences/",
+   "description": null
+  },
+  {
+   "wp_id": 449,
+   "name": "Cinque Terre Express",
+   "slug": "cinque-terre-express-experience",
+   "path": "/train-experience-list-types/cinque-terre-express-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 473,
+   "name": "Flam Railway",
+   "slug": "flam-railway",
+   "path": "/train-experience-list-types/flam-railway/",
+   "description": null
+  },
+  {
+   "wp_id": 442,
+   "name": "Glacier Express",
+   "slug": "glacier-express-experience",
+   "path": "/train-experience-list-types/glacier-express-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 444,
+   "name": "GoldenPass Express",
+   "slug": "goldenpass-express-experience",
+   "path": "/train-experience-list-types/goldenpass-express-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 453,
+   "name": "Inlandsbanan",
+   "slug": "inlandsbanan-experience",
+   "path": "/train-experience-list-types/inlandsbanan-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 445,
+   "name": "Jacobite Steam Train",
+   "slug": "jacobite-steam-train-experience",
+   "path": "/train-experience-list-types/jacobite-steam-train-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 454,
+   "name": "Little Yellow Train",
+   "slug": "little-yellow-train-experience",
+   "path": "/train-experience-list-types/little-yellow-train-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 450,
+   "name": "Rheingold",
+   "slug": "rheingold-experience",
+   "path": "/train-experience-list-types/rheingold-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 452,
+   "name": "Royal Scotsman",
+   "slug": "royal-scotsman-experience",
+   "path": "/train-experience-list-types/royal-scotsman-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 448,
+   "name": "Semmering Railway",
+   "slug": "semmering-railway-experience",
+   "path": "/train-experience-list-types/semmering-railway-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 451,
+   "name": "Transcantábrico Gran Lujo",
+   "slug": "transcantabrico-gran-lujo-experience",
+   "path": "/train-experience-list-types/transcantabrico-gran-lujo-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 446,
+   "name": "Venice Simplon-Orient-Express",
+   "slug": "venice-simplon-orient-express-experience",
+   "path": "/train-experience-list-types/venice-simplon-orient-express-experience/",
+   "description": null
+  },
+  {
+   "wp_id": 455,
+   "name": "West Highland Line",
+   "slug": "west-highland-line-experience",
+   "path": "/train-experience-list-types/west-highland-line-experience/",
+   "description": null
+  }
+ ],
+ "tour-type": [
+  {
+   "wp_id": 124,
+   "name": "Austria",
+   "slug": "austria",
+   "path": "/tour-type/austria/",
+   "description": null
+  },
+  {
+   "wp_id": 121,
+   "name": "Belgium",
+   "slug": "belgium",
+   "path": "/tour-type/belgium/",
+   "description": null
+  },
+  {
+   "wp_id": 110,
+   "name": "England",
+   "slug": "england",
+   "path": "/tour-type/england/",
+   "description": null
+  },
+  {
+   "wp_id": 125,
+   "name": "France",
+   "slug": "france",
+   "path": "/tour-type/france/",
+   "description": null
+  },
+  {
+   "wp_id": 122,
+   "name": "Germany",
+   "slug": "germany",
+   "path": "/tour-type/germany/",
+   "description": null
+  },
+  {
+   "wp_id": 135,
+   "name": "Greece",
+   "slug": "greece",
+   "path": "/tour-type/greece/",
+   "description": null
+  },
+  {
+   "wp_id": 107,
+   "name": "Ireland",
+   "slug": "ireland",
+   "path": "/tour-type/ireland/",
+   "description": null
+  },
+  {
+   "wp_id": 126,
+   "name": "Italy",
+   "slug": "italy",
+   "path": "/tour-type/italy/",
+   "description": null
+  },
+  {
+   "wp_id": 150,
+   "name": "Multi Country",
+   "slug": "multi-country",
+   "path": "/tour-type/multi-country/",
+   "description": null
+  },
+  {
+   "wp_id": 123,
+   "name": "Norway",
+   "slug": "norway",
+   "path": "/tour-type/norway/",
+   "description": null
+  },
+  {
+   "wp_id": 118,
+   "name": "Portugal",
+   "slug": "portugal",
+   "path": "/tour-type/portugal/",
+   "description": null
+  },
+  {
+   "wp_id": 104,
+   "name": "Rail Travel",
+   "slug": "rail-tour",
+   "path": "/tour-type/rail-tour/",
+   "description": null
+  },
+  {
+   "wp_id": 105,
+   "name": "Scotland",
+   "slug": "scotland",
+   "path": "/tour-type/scotland/",
+   "description": null
+  },
+  {
+   "wp_id": 119,
+   "name": "Spain",
+   "slug": "spain",
+   "path": "/tour-type/spain/",
+   "description": null
+  },
+  {
+   "wp_id": 120,
+   "name": "Switzerland",
+   "slug": "switzerland",
+   "path": "/tour-type/switzerland/",
+   "description": null
+  },
+  {
+   "wp_id": 115,
+   "name": "Test",
+   "slug": "test",
+   "path": "/tour-type/test/",
+   "description": null
+  },
+  {
+   "wp_id": 111,
+   "name": "Wales",
+   "slug": "wales",
+   "path": "/tour-type/wales/",
+   "description": null
+  }
+ ]
+}
