@@ -2,7 +2,8 @@
 <section class="relative isolate bg-navy px-4 py-20 text-center text-white">
     <x-img :src="$content['adventure']['image']" class="absolute inset-0 -z-10 size-full object-cover opacity-60" />
     <x-icon name="clock" class="mx-auto size-28 !stroke-1" />
-    <h2 class="mt-7 font-display text-3xl font-bold leading-snug md:text-[42px]">
+    <p class="eyebrow mt-6">Start Planning</p>
+    <h2 class="mt-3 font-display text-3xl font-bold leading-snug md:text-[42px]">
         @foreach ($content['adventure']['title'] as $line)<span class="block">{{ $line }}</span>@endforeach
     </h2>
     @if ($counters->isNotEmpty())

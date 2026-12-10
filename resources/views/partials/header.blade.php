@@ -1,28 +1,43 @@
 @php
     $items = $menus->get('primary', collect());
     $current = rtrim(request()->getPathInfo(), '/').'/';
+    // The home page lays a clear header over its photo; every other page has a contact bar and a white one.
+    $light = ! $overlay;
+    $ink = $light ? 'text-navy' : 'text-white';
+    $logo = $light ? '/images/site/logo-dark.webp' : ($settings['logo'] ?? '/images/site/logo.webp');
+    $phone = $settings['phone'] ?? null;
+    $email = $settings['email'] ?? null;
 @endphp
+@if ($light)
+    <div class="hidden bg-navy text-sm text-white md:block">
+        <div class="mx-auto flex max-w-[1320px] items-center gap-8 px-4 py-2">
+            @if ($phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}" class="flex items-center gap-2 font-bold text-orange"><x-icon name="phone" class="size-4" />{{ $phone }}</a>@endif
+            @if ($email)<a href="mailto:{{ $email }}" class="flex items-center gap-2 font-semibold hover:text-orange"><x-icon name="mail" class="size-4" />{{ $email }}</a>@endif
+            <button type="button" @click="$dispatch('open-quote')" class="ml-auto rounded-full bg-orange px-5 py-1.5 font-semibold hover:bg-white hover:text-navy">Contact Tour Advisor</button>
+        </div>
+    </div>
+@endif
 <header x-data="{ solid: {{ $overlay ? 'false' : 'true' }}, open: null, mobile: false }"
         @if ($overlay) x-init="solid = window.scrollY > 40" @scroll.window.passive="solid = window.scrollY > 40" @endif
         @keydown.escape.window="open = null; mobile = false" @mouseleave="open = null"
         class="{{ $overlay ? 'fixed' : 'sticky' }} inset-x-0 top-0 z-40 transition-colors duration-300"
-        :class="solid || open !== null ? 'bg-navy shadow-lg' : '{{ $overlay ? 'bg-transparent' : 'bg-navy' }}'">
-    <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 xl:h-[90px]">
+        @if ($overlay) :class="solid || open !== null ? 'bg-navy shadow-lg' : 'bg-transparent'" @else :class="'bg-white shadow-md'" @endif>
+    <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 {{ $light ? 'xl:h-[72px]' : 'xl:h-[90px]' }}">
         <a href="/" class="shrink-0">
-            <x-img :src="$settings['logo'] ?? '/images/site/logo.webp'" :alt="$settings['brand_name'] ?? 'Go Rail Travel'" eager class="h-auto w-36 xl:w-48" />
+            <x-img :src="$logo" :alt="$settings['brand_name'] ?? 'Go Rail Travel'" eager class="h-auto w-36 xl:w-48" />
         </a>
 
         <nav aria-label="Main" class="hidden xl:block">
-            <ul class="flex items-center gap-1 pt-4">
+            <ul class="flex items-center gap-1 {{ $light ? '' : 'pt-4' }}">
                 @foreach ($items as $i => $item)
                     @php($has = $item->kids->isNotEmpty())
                     <li @pointerenter="if ($event.pointerType === 'mouse') open = {{ $has ? $i : 'null' }}">
                         <div class="flex items-center">
                             <a href="{{ $item->url ?? '#' }}" @if (! $item->url) @click.prevent="open = {{ $i }}" @endif
                                class="py-3 pl-2.5 text-[15px] font-semibold uppercase hover:text-orange {{ $has ? 'pr-1' : 'pr-2.5' }}"
-                               :class="open === {{ $i }} || {{ $item->url === $current ? 'true' : 'false' }} ? 'text-orange' : 'text-white'">{{ $item->label }}</a>
+                               :class="open === {{ $i }} || {{ $item->url === $current ? 'true' : 'false' }} ? 'text-orange' : '{{ $ink }}'">{{ $item->label }}</a>
                             @if ($has)
-                                <button type="button" class="py-3 pr-2.5 text-white" aria-label="Show {{ $item->label }} menu"
+                                <button type="button" class="py-3 pr-2.5 {{ $ink }}" aria-label="Show {{ $item->label }} menu"
                                         :aria-expanded="open === {{ $i }}" @click="open = $event.pointerType !== 'mouse' && open === {{ $i }} ? null : {{ $i }}">
                                     <x-icon name="chevron-down" class="size-4" />
                                 </button>
@@ -33,7 +48,7 @@
             </ul>
         </nav>
 
-        <button type="button" class="rounded border border-white/60 p-2 text-white xl:hidden" @click="mobile = true" aria-label="Open menu" :aria-expanded="mobile">
+        <button type="button" class="rounded border border-current p-2 {{ $ink }} xl:hidden" @click="mobile = true" aria-label="Open menu" :aria-expanded="mobile">
             <x-icon name="menu" class="size-6" />
         </button>
     </div>

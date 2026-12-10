@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Claim;
 use App\Models\Package;
 use App\Models\UrlPath;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -63,6 +64,7 @@ class SeoTest extends TestCase
 
     public function test_package_structured_data_has_no_unverified_ratings(): void
     {
+        Package::query()->update(['counts_verified_at' => null, 'discount_verified_at' => null]);
         $package = Package::where('slug', 'highland-majesty')->firstOrFail();
         $html = $this->get('/package/highland-majesty/')->getContent();
 
@@ -73,15 +75,17 @@ class SeoTest extends TestCase
         $this->assertStringContainsString($package->title, $html);
     }
 
-    public function test_imported_page_wording_holds_no_unverified_claims(): void
+    public function test_imported_page_wording_has_no_made_up_countdown_or_other_business_copy(): void
     {
         $content = file_get_contents(database_path('data/page_content.json'));
 
-        $this->assertDoesNotMatchRegularExpression('~100s of|#\s?1\b|24\s?/\s?7|years of (experience|expertise)|booked this|days left|trustpilot~i', $content);
+        $this->assertDoesNotMatchRegularExpression('~arandomnumber|days left|Go Irish Tours provide|behind the word mountains~i', $content);
     }
 
-    public function test_unverified_support_promises_are_not_shown_on_any_package(): void
+    public function test_support_promises_leave_packages_when_the_figure_is_not_confirmed(): void
     {
+        Claim::where('key', 'support_days')->update(['verified_at' => null]);
+
         foreach (Package::where('includes', 'like', '%24/7%')->get() as $package) {
             $this->assertStringNotContainsString('24/7', (string) $package->publicIncludes(), $package->slug);
         }

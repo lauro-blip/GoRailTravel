@@ -96,7 +96,7 @@ The brief also asks for Terms and Privacy links, an "Instant Quote" flow and fil
 | Blue | `#0C589D` |
 | Amber | `#FF9E0D` |
 | Body text / muted | `#333333` / `#5A6F89` |
-| Headings and body | URW DIN (Regular, Medium, Demi, Bold, Condensed): **commercial font** |
+| Headings and body | Original: URW DIN (commercial, not licensed to the owner). Rebuild uses Barlow (SIL OFL) |
 | UI and secondary | Inter, JetBrains Mono; also Fraunces, Playfair, Jost, Raleway in places |
 | Radius | 3px buttons, 8px cards |
 | Common shadow | `0 4px 24px rgba(0,0,0,.08)` |
@@ -164,7 +164,7 @@ Dashboard; Enquiries; Packages (with itinerary editor); Destinations; Taxonomies
 
 1. **Content migration.** The public API does not expose prices or itineraries. Without an export, they must be scraped from rendered pages, which is slow and error-prone.
 2. **SEO and ads.** Replacing a site with 400+ URLs needs identical URLs or 301 redirects, including Google Ads landing pages.
-3. **Font licence.** Using URW DIN without a licence is not acceptable; a substitute would visibly change the design.
+3. **Font licence.** Resolved: the owner has no URW DIN licence, so the rebuild uses Barlow.
 4. **SMS consent.** The requested text is one required box that also says consent is not a condition of purchase. SMS carrier registration (A2P 10DLC) generally expects a separate, optional SMS box. The requested wording also drops "Message frequency may vary", which the live site has. Needs a decision or legal review.
 5. **No-JavaScript fallback.** reCAPTCHA v2 needs JavaScript, so a fail-closed form cannot accept submissions without it. Proposal: show phone and email instead.
 6. **Lighthouse 90+.** Carousels, large photography and GTM tags make mobile performance the hardest target.

@@ -37,9 +37,15 @@ Alpine.data('quoteModal', (reopen) => ({
         this.quote = true;
         this.$nextTick(() => {
             document.querySelectorAll('form[data-modal-form]').forEach((form) => {
-                if (options.package) form.querySelector('[data-context="package_id"]').value = options.package;
-                const season = form.querySelector('select[name="season"]');
-                if (season && options.season) season.value = options.season;
+                const field = (name) => form.querySelector(`[name="${name}"]`);
+                // Only a tour card pre-fills the form; any other button gives a blank one.
+                const set = (name, value) => { const el = field(name); if (el) el.value = value ?? el.defaultValue ?? ''; };
+                form.querySelector('[data-context="package_id"]').value = options.package || '';
+                set('message', options.title ? `I would like a quote for ${options.title}.` : null);
+                set('nights', options.nights ? String(options.nights) : null);
+                set('countries', options.country || null);
+                const season = field('season');
+                if (season) season.value = options.season || season.defaultValue || '';
             });
             document.querySelector(`#modal-${this.kind} input[name="first_name"]`)?.focus();
         });

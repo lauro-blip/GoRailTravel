@@ -1,6 +1,7 @@
-<section class="px-4 py-12 md:py-16" id="packages">
-    <div class="mx-auto max-w-[1300px] text-navy">
+<section class="px-4 py-14 md:py-20" id="packages">
+    <div class="mx-auto max-w-[1400px] text-navy">
         @include('pages.blocks.heading', ['block' => $packageHeading])
+        @if (($packageHeading['html'] ?? null) && ! isset($packageHeading['cards']))<div class="prose-site mx-auto mb-6 max-w-4xl text-center text-ink">{!! \App\Support\Img::html($packageHeading['html']) !!}</div>@endif
         <form method="get" action="{{ $path }}#packages" class="mb-5 flex flex-wrap items-end gap-3 text-sm">
             @foreach (['days' => ['Duration', ['' => 'Any length', 'short' => 'Up to 7 days', 'medium' => '8 to 11 days', 'long' => '12 days or more']],
                        'budget' => ['Price per person', ['' => 'Any price', '2000' => 'Up to $2,000', '4000' => 'Up to $4,000', '6000' => 'Up to $6,000']],

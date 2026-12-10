@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="bg-navy px-4 py-16 text-center text-white"><h1 class="font-display text-5xl font-bold">Frequently Asked Questions</h1></section>
+    <section class="bg-navy px-4 py-20 text-center text-white md:py-28"><h1 class="font-display text-5xl font-bold">Frequently Asked Questions</h1></section>
     <div class="mx-auto max-w-3xl space-y-3 px-4 py-14">
         @forelse ($faqs as $faq)
             <details class="rounded-card border border-black/10">

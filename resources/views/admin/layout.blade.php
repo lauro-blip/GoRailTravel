@@ -17,6 +17,7 @@
                     <a href="{{ route('admin.resource.index', $key) }}" class="hover:text-orange">{{ $item['label'] }}</a>
                 @endforeach
                 <a href="{{ route('admin.media.index') }}" class="hover:text-orange">Media</a>
+                <a href="{{ route('admin.subscribers.index') }}" class="hover:text-orange">Newsletter</a>
                 <a href="{{ route('admin.settings.edit') }}" class="hover:text-orange">Settings</a>
                 <a href="/" target="_blank" class="ml-auto hover:text-orange">View site</a>
                 <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="hover:text-orange">Sign out</button></form>

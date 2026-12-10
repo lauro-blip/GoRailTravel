@@ -15,24 +15,15 @@
         </ul>
     @endif
 
-    <h1 class="px-3 font-display text-3xl font-bold uppercase leading-tight md:text-[46px]">
+    <h1 class="px-3 font-display text-3xl font-bold uppercase leading-tight md:text-[52px]">
         {{ $hero['title'] }}
-        <span class="mx-auto mt-3 block w-fit rounded-md bg-orange px-4 py-1">{{ $hero['badge'] }}</span>
+        <span class="mx-auto mt-2 block w-fit border-b-2 border-amber px-1 pb-1 font-bold italic text-amber">{{ $hero['badge'] }}</span>
     </h1>
-    <p class="mt-4 px-4 font-display text-base font-bold leading-snug md:text-[22px]">
+    <p class="mt-5 px-4 font-display text-base font-normal leading-snug md:text-[22px]">
         @foreach ($hero['subtitle'] as $line)<span class="md:block">{{ $line }} </span>@endforeach
     </p>
 
-    <div class="mt-4 w-[calc(100%-2rem)] max-w-[680px] rounded-[5px] border-y-[10px] border-orange bg-white px-4 pb-8 pt-6 text-ink md:px-12 md:pb-14">
-        <p class="text-lg">{{ $hero['survey_question'] }}</p>
-        <div class="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            @foreach (['Spring', 'Summer', 'Autumn', 'Winter'] as $season)
-                <button type="button" @click="$dispatch('open-quote', { season: '{{ $season }}' })" class="flex flex-col items-center gap-2 rounded border border-black/20 py-4 text-lg font-light hover:border-orange">
-                    <x-icon :name="strtolower($season)" class="size-12" />{{ $season }}
-                </button>
-            @endforeach
-        </div>
-    </div>
+    @include('partials.season-survey', ['class' => 'mt-4 w-[calc(100%-2rem)] max-w-[680px]', 'question' => $hero['survey_question'], 'wide' => true])
 
     {{-- A count of deals is a claim: shown only once a verified "deals" figure exists. --}}
     @if ($claims->has('deals'))<p class="mt-8 font-condensed text-3xl font-semibold md:text-4xl">{{ $hero['deals'] }}</p>@endif
@@ -41,7 +32,8 @@
     @if ($badges->isNotEmpty())
         <ul class="mt-4 flex flex-wrap justify-center gap-4 px-4">
             @foreach ($badges as $badge)
-                <li class="rounded-md border border-white/50 bg-white/20 px-6 py-3 text-xs font-bold">{{ $badge->label }} <span class="text-amber">{{ $badge->value }}</span></li>
+                @php($parts = match ($badge->key) { 'travellers' => ['Trusted by', 'Luxury Travelers'], 'google_rating' => ['Rated', 'on Google'], default => [$badge->label, ''] })
+                <li class="rounded-md border border-white/50 bg-white/20 px-6 py-3 text-xs font-bold">{{ $parts[0] }} <span class="text-amber">{{ $badge->value }}</span> {{ $parts[1] }}</li>
             @endforeach
         </ul>
     @endif

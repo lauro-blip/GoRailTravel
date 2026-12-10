@@ -1,10 +1,11 @@
 <section class="px-4 py-16 text-center md:py-24">
-    <h2 class="font-display text-[32px] font-bold text-navy-soft md:text-[56px]">Explore Our Articles</h2>
-    <div class="relative mx-auto mt-12 max-w-[1260px] text-left" x-data="carousel">
-        <button type="button" class="arrow left-0 min-[1340px]:-left-8" @click="move(-1)" aria-label="Previous articles"><x-icon name="chevron-left" /></button>
-        <div class="track p-2.5" x-ref="track">
+    <p class="eyebrow">From the Blog</p>
+    <h2 class="mt-2 font-display text-[32px] font-bold text-navy-soft md:text-[56px]">Explore Our <span class="headline-accent">Articles</span></h2>
+    <p class="eyebrow-sub">Ideas and guides to help you plan your rail journey.</p>
+    <div class="mx-auto mt-12 max-w-[1260px] text-left">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($posts as $post)
-                <article class="slide flex flex-col bg-white p-2.5 shadow-card">
+                <article class="flex flex-col bg-white p-2.5 shadow-card">
                     @if ($src = \App\Support\Img::url($post->image))<x-img :src="$src" :alt="$post->title" class="h-[250px] w-full object-cover" />@endif
                     <div class="flex flex-1 flex-col items-start p-5">
                         <h3 class="mt-4 text-2xl font-bold leading-tight text-navy">{{ $post->title }}</h3>
@@ -14,6 +15,5 @@
                 </article>
             @endforeach
         </div>
-        <button type="button" class="arrow right-0 min-[1340px]:-right-8" @click="move(1)" aria-label="Next articles"><x-icon name="chevron-right" /></button>
     </div>
 </section>

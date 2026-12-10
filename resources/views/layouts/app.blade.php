@@ -14,6 +14,7 @@
     @include('partials.header', ['overlay' => trim($__env->yieldContent('header')) === 'overlay'])
     <main id="main">
         @yield('content')
+        @if ($newsletter ?? false) @include('partials.newsletter') @endif
     </main>
     @include('partials.footer')
     @include('partials.bottom-bar')

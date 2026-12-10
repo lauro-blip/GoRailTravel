@@ -17,13 +17,22 @@ class HomeController extends Controller
 {
     public function __invoke(Page $page): View
     {
+        // Trending tours first, then the rest, six to a page. Page links work without JavaScript; with it they load in place.
+        $trending = Package::published()->with(['urlPaths', 'countries'])
+            ->orderByDesc('is_trending')->orderBy('sort_order')->orderBy('id')
+            ->paginate(6, ['*'], 'trending_page')->withPath('/');
+
+        if (request()->boolean('fragment')) {
+            return view('home.trending-list', ['trending' => $trending]);
+        }
+
         return view('home.index', [
             'page' => $page,
             'content' => $page->sections ?? [],
             'claims' => Claim::visible()->get()->toBase()->keyBy('key'),
             'countries' => Country::published()->where('is_featured', true)->orderBy('sort_order')->with('urlPaths')->get(),
             'offer' => Offer::visible()->latest()->first(),
-            'trending' => Package::published()->where('is_trending', true)->orderBy('sort_order')->with('urlPaths')->take(9)->get(),
+            'trending' => $trending,
             'testimonials' => Testimonial::visible()->orderBy('sort_order')->get(),
             'partners' => Partner::published()->orderBy('sort_order')->get(),
             'gallery' => GalleryItem::published()->orderBy('sort_order')->get(),

@@ -27,18 +27,18 @@ class Enquiries
     public const FIELDS = [
         'departure_date' => ['Proposed travel date', 'date'],
         'flexible_dates' => ['My dates are flexible', 'checkbox'],
-        'travellers' => ['Approx. group size', ['1', '2', '3-4', '5-8', '9+']],
-        'nights' => ['Number of nights', ['1-4', '5-7', '8-10', '11-14', '15+']],
+        'travellers' => ['Approx. group size', ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21+']],
+        'nights' => ['Number of nights', ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21+']],
         'countries' => ['Which countries would you like to visit?', 'text'],
         'destinations' => ['Places you would like to see', 'text'],
         'travel_style' => ['Travel style', 'styles'],
         'rail_experience' => ['Rail experience', ['First rail holiday', 'Travelled by rail before', 'Frequent rail traveller']],
-        'budget' => ['Budget per person', ['1k per person', '2k per person', '3k+ per person']],
+        'budget' => ['Budget per person', ['1k pp', '2k pp', '3k pp']],
         'accommodation' => ['Accommodation level', ['3 star', '4 star', '5 star', 'Mix']],
         'season' => ['Season', ['Spring', 'Summer', 'Autumn', 'Winter']],
-        'flights_booked' => ['Have you booked flights?', ['Yes', 'No', 'Not yet, but soon']],
-        'booking_likelihood' => ['How likely are you to book?', ['Ready to book', 'Likely', 'Just researching']],
-        'age_range' => ['Age range', ['18-34', '35-49', '50-64', '65+']],
+        'flights_booked' => ['Have you booked flights?', ['Yes', 'No']],
+        'booking_likelihood' => ['How likely are you to book?', ['I’m 80% sure that I’m going.', 'I’m 50/50 on going.', 'Unsure just researching']],
+        'age_range' => ['Age range', ['Under 30', '30–40', '40–50', '50–60+']],
         'message' => ['Any special requests?', 'textarea'],
     ];
 
@@ -48,7 +48,8 @@ class Enquiries
         $trip = ['countries', 'travellers', 'departure_date', 'flexible_dates', 'nights'];
 
         return match ($form) {
-            'question', 'contact' => ['message'],
+            'question' => ['message'],
+            'contact' => ['countries', 'message'],
             'instant' => ['season', 'travellers', 'nights', 'flights_booked', 'budget', 'booking_likelihood', 'age_range', 'departure_date', 'flexible_dates', 'message'],
             'butler' => [...$trip, 'destinations', 'travel_style', 'rail_experience', 'budget', 'accommodation', 'message'],
             'style' => [...$trip, 'travel_style', 'budget', 'message'],

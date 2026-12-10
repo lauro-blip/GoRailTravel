@@ -52,6 +52,12 @@ class EnquiryRequest extends FormRequest
             $rules['message'] = ['required', 'string', 'max:3000'];
         }
 
+        // The hero quiz asked for these two as well.
+        if ($this->input('form_id') === 'quiz') {
+            $rules['departure_date'] = ['required', 'date_format:Y-m-d', 'after_or_equal:today'];
+            $rules['message'] = ['required', 'string', 'max:3000'];
+        }
+
         return $rules;
     }
 

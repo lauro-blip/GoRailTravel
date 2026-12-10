@@ -12,7 +12,7 @@ Tokens are in `resources/css/app.css`.
 | `muted` | #5A6F89 | Secondary text |
 | Radius | 3px buttons, 8px cards | |
 
-**Fonts:** the previous site uses URW DIN (commercial). Barlow and Barlow Condensed stand in until the web licence is confirmed. Inter and JetBrains Mono match the original. All are self-hosted.
+**Fonts:** the previous site uses URW DIN (commercial). The owner has no licence for it, so Barlow and Barlow Condensed (SIL Open Font License) are used. Inter and JetBrains Mono match the original. All are self-hosted.
 
 **Shared pieces:** `layouts/app`, `partials/` (header, menus, footer, bottom bar, quote popup), `components/` (`img`, `icon`, `package-card`), CSS classes `btn-primary`, `btn-outline`, `section-title`, `track`/`slide`/`arrow` (carousels).
 

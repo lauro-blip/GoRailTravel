@@ -1,10 +1,12 @@
-/* Barlow stands in for URW DIN until the web licence is confirmed. */
+/* Barlow (SIL Open Font License), self-hosted through fontsource. */
 @import '@fontsource/barlow/latin-400.css';
 @import '@fontsource/barlow/latin-500.css';
 @import '@fontsource/barlow/latin-600.css';
 @import '@fontsource/barlow/latin-700.css';
 @import '@fontsource/barlow/latin-ext-400.css';
 @import '@fontsource/barlow/latin-ext-700.css';
+@import '@fontsource/barlow/latin-ext-500.css';
+@import '@fontsource/barlow/latin-ext-600.css';
 @import '@fontsource/barlow-condensed/latin-600.css';
 @import '@fontsource-variable/inter/index.css';
 @import '@fontsource/jetbrains-mono/latin-700.css';
@@ -23,10 +25,10 @@
     --color-ink: #333333;
     --color-muted: #5a6f89;
 
-    /* URW DIN is a commercial font: its files are added only once the web licence is confirmed. */
-    --font-display: 'URW DIN', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow', ui-sans-serif, system-ui, sans-serif;
     --font-condensed: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
-    --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --font-ui: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     --radius-button: 3px;
@@ -41,25 +43,39 @@
 }
 
 @layer components {
-    .btn-primary { @apply inline-flex items-center justify-center rounded-button border border-orange bg-orange px-6 py-2.5 font-semibold text-white transition-colors hover:border-navy hover:bg-navy; }
-    .btn-outline { @apply inline-flex items-center justify-center rounded-button border border-orange px-6 py-2.5 font-semibold text-orange transition-colors hover:bg-orange hover:text-white; }
+    .btn-primary { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange bg-orange px-6 py-2.5 font-semibold text-white transition-colors hover:border-navy hover:bg-navy; }
+    .btn-outline { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange px-6 py-2.5 font-semibold text-orange transition-colors hover:bg-orange hover:text-white; }
     .section-title { @apply font-display text-[32px] font-bold leading-tight text-navy md:text-[56px]; }
     .section-text { @apply mx-auto mt-3 max-w-[1050px] font-display text-base leading-8 text-navy md:text-xl; }
-    .eyebrow { @apply font-condensed text-sm font-semibold uppercase tracking-[0.2em] text-orange; }
+    .eyebrow { @apply inline-flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-[0.22em] text-orange; }
+    .eyebrow::before, .text-center .eyebrow::after { content: ''; @apply h-0.5 w-8 rounded-full bg-orange; }
+    .eyebrow-sub { @apply mx-auto mt-4 max-w-3xl font-display text-lg leading-relaxed text-ink; }
+    .on-dark .eyebrow-sub, .bg-navy .eyebrow-sub { @apply text-white/85; }
+    .headline-accent { @apply border-b-[3px] border-orange pb-0.5 font-bold italic text-orange; }
 
     /* Horizontal, swipeable card rows driven by the "carousel" script. */
     .track { @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth; scrollbar-width: none; }
     .track::-webkit-scrollbar { display: none; }
+
+    .marquee-track { animation: marquee 40s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+    /* Inner-page section headings. */
+    .block-title { @apply font-display text-3xl font-bold leading-tight text-navy-soft md:text-[44px]; }
+    .on-dark .block-title { @apply text-white; }
     .slide { @apply w-[85%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]; }
     .arrow { @apply absolute top-1/2 z-10 hidden -translate-y-1/2 rounded-[4px] bg-blue p-2.5 text-white hover:bg-navy md:block; }
 }
 
+.partner-track { animation: ticker var(--partner-time, 40s) linear infinite; will-change: transform; }
+.partner-strip:hover .partner-track { animation-play-state: paused; }
 .ticker { animation: ticker 60s linear infinite; }
 .ticker:hover { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-    .ticker { animation: none; }
+    .ticker, .partner-track { animation: none; }
     .track { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

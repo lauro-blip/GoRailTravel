@@ -40,7 +40,7 @@ class CatalogueSeeder extends Seeder
 
     /** The twelve homepage destination cards, in order: slug => [tagline, cities shown]. */
     private const HOME_COUNTRIES = [
-        'ireland' => ['The Emerald Isle', ['Dublin', 'Cork', 'Killarney', 'Galway', 'Limerick']],
+        'ireland' => ['The Emerald Isle', ['Dublin', 'Cork', 'Ring of Kerry', 'Killarney', 'Galway', 'Limerick']],
         'scotland' => ['Land of Legends', ['Edinburgh', 'Glasgow', 'Inverness', 'Stirling', 'Fort William', 'Skye']],
         'england' => ['Classic & Cultural', ['London', 'Bath', 'York', 'Oxford', 'Cambridge', 'Liverpool']],
         'wales' => ['Wild & Wondrous', ['Cardiff', 'Snowdonia', 'Llandudno', 'Conwy', 'Tenby', 'Brecon Beacons']],
@@ -88,6 +88,7 @@ class CatalogueSeeder extends Seeder
             $this->seedPosts($this->data('posts'));
             $this->seedPageContent($this->data('page_content'));
             $this->seedListings($this->data('listings'));
+            $this->seedListingOrder($this->data('listings'));
         });
     }
 
@@ -268,6 +269,7 @@ class CatalogueSeeder extends Seeder
                 // some live pages say "From $0": treat as no price
                 'price' => ($row['price'] ?? null) ?: null,
                 'original_price' => ($row['original_price'] ?? null) ?: null,
+                'description' => $row['description'] ?? null,
                 'highlights' => $row['highlights'] ?? null,
                 'overnights' => $row['overnights'] ?? null,
                 'map' => $row['map'] ?? null,
@@ -284,9 +286,12 @@ class CatalogueSeeder extends Seeder
             $this->url($package, $row['path']);
 
             if (! $package->wasRecentlyCreated) {
-                // Galleries were added after the first import.
+                // Galleries and introductions were added after the first import.
                 if ($package->gallery === null) {
                     $package->update(['gallery' => $row['gallery'] ?? []]);
+                }
+                if ($package->description === null && ($row['description'] ?? null)) {
+                    $package->update(['description' => $row['description']]);
                 }
 
                 continue;
@@ -339,6 +344,19 @@ class CatalogueSeeder extends Seeder
             }
         }
         Setting::create(['key' => 'listings_imported', 'value' => now()->toDateString()]);
+    }
+
+    /** Remembers which tours each page showed, in what order. */
+    private function seedListingOrder(array $listings): void
+    {
+        $packages = UrlPath::where('routable_type', (new Package)->getMorphClass())->pluck('routable_id', 'path');
+
+        foreach (UrlPath::whereNull('listing')->whereIn('path', array_keys($listings))->get() as $row) {
+            $ids = collect($listings[$row->path])->map(fn ($path) => $packages[$path] ?? null)->filter()->unique()->values();
+            if ($ids->isNotEmpty()) {
+                $row->update(['listing' => $ids->all()]);
+            }
+        }
     }
 
     private function seedPosts(array $posts): void

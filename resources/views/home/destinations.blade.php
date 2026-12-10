@@ -1,5 +1,6 @@
 <section class="px-4 py-16 text-center md:py-24">
-    <h2 class="section-title">{{ $content['destinations']['title'] }}</h2>
+    <p class="eyebrow">Where to Go</p>
+    <h2 class="section-title mt-2">{!! \App\Support\Headline::html($content['destinations']['title']) !!}</h2>
     <p class="section-text">{{ $content['destinations']['text'] }}</p>
 
     <div class="relative mx-auto mt-12 max-w-[1260px] text-left md:mt-24" x-data="carousel">
@@ -28,5 +29,4 @@
         </ul>
         <button type="button" class="arrow right-0 min-[1340px]:-right-8" @click="move(1)" aria-label="Next destinations"><x-icon name="chevron-right" /></button>
     </div>
-    <a href="/all-destinations/" class="btn-primary mt-8">View All Destinations</a>
 </section>

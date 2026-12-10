@@ -48,6 +48,26 @@ class EnquiryTest extends TestCase
         $response->assertRedirect(url('/thank-you').'/');
     }
 
+    public function test_the_hero_quiz_keeps_every_answer(): void
+    {
+        $this->get('/')->assertOk()->assertSee('How many people are in your group?')->assertSee('Are your flights all set?')
+            ->assertSee('id="quiz"', false);
+
+        $this->captcha();
+        $answers = ['season' => 'Autumn', 'travellers' => '4', 'nights' => '12', 'flights_booked' => 'No', 'budget' => '2k pp',
+            'booking_likelihood' => 'Unsure just researching', 'age_range' => '40–50',
+            'departure_date' => now()->addMonths(3)->toDateString(), 'message' => 'A window seat'];
+
+        $this->post('/enquiry', $this->payload(['form' => 'instant', 'form_id' => 'quiz'] + $answers))->assertSessionHasNoErrors();
+        $saved = Enquiry::latest('id')->firstOrFail()->answers;
+        foreach (['season', 'travellers', 'nights', 'budget', 'age_range', 'message'] as $key) {
+            $this->assertSame($answers[$key], $saved[$key]);
+        }
+
+        $this->post('/enquiry', $this->payload(['form' => 'instant', 'form_id' => 'quiz']))
+            ->assertSessionHasErrors(['departure_date', 'message']);
+    }
+
     public function test_an_enquiry_without_consent_is_rejected(): void
     {
         $this->captcha();

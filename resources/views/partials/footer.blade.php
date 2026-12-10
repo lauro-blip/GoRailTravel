@@ -23,8 +23,15 @@
         @endforeach
         <div><x-img :src="$settings['logo'] ?? '/images/site/logo.webp'" :alt="$settings['brand_name'] ?? 'Go Rail Travel'" class="h-auto w-56" /></div>
     </div>
-    <div class="flex items-center justify-center gap-4 bg-white px-4 py-4 pb-24 text-sm text-navy lg:pb-24">
-        <span>&copy; {{ date('Y') }} {{ $settings['legal_name'] ?? null ?: 'GoRailTravel' }}</span>
-        @if ($settings['facebook_url'] ?? null)<a href="{{ $settings['facebook_url'] }}" rel="noopener" target="_blank" class="font-semibold text-blue">Facebook</a>@endif
+    {{-- Bottom bar: copyright and legal links. The extra bottom padding keeps it clear of the fixed quote bar. --}}
+    <div class="border-t border-white/15 bg-[#031526] px-4 pb-28 pt-6 text-sm text-white/80 sm:pb-24">
+        <div class="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+            <p>&copy; {{ date('Y') }} {{ $settings['legal_name'] ?? null ?: 'GoRailTravel' }}. All rights reserved.</p>
+            <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-medium">
+                <li><a href="/terms-and-conditions/" class="hover:text-orange">Terms and Conditions</a></li>
+                <li><a href="/privacy-policy/" class="hover:text-orange">Privacy Policy</a></li>
+                @if ($settings['facebook_url'] ?? null)<li><a href="{{ $settings['facebook_url'] }}" rel="noopener" target="_blank" class="hover:text-orange">Facebook<span class="sr-only"> (opens in a new tab)</span></a></li>@endif
+            </ul>
+        </div>
     </div>
 </footer>

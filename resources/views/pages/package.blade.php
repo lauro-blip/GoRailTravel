@@ -10,10 +10,16 @@
 @endphp
 
 @section('content')
-    <div class="mx-auto grid max-w-[1400px] items-center gap-5 px-4 py-6 lg:grid-cols-[1fr_1.8fr]">
-        <h1 class="border-y-[3px] border-orange py-4 font-display text-3xl font-bold text-navy md:text-4xl">{{ $package->title }}</h1>
+    <div class="mx-auto grid max-w-[1400px] items-center gap-8 px-4 py-10 md:py-14 lg:grid-cols-[1fr_1.8fr] lg:gap-10">
+        <div>
+            @if ($country = $package->countries->first())
+                <p class="inline-block border-b-[3px] border-orange pb-3 font-display text-4xl font-bold text-navy md:text-5xl">{{ $country->name }}</p>
+            @endif
+            <h1 class="mt-4 w-fit border-b-[3px] border-orange pb-3 font-display text-2xl font-bold text-navy md:text-3xl">{{ $package->title }}</h1>
+            @if ($package->summary)<p class="mt-4 leading-7">{{ $package->summary }}</p>@endif
+        </div>
         @if ($gallery)
-            <div x-data="{ current: 0 }">
+            <div x-data="{ current: 0 }" class="min-w-0">
                 <img src="{{ $gallery[0] }}" :src="@js($gallery)[current]" alt="{{ $package->title }}" fetchpriority="high" class="aspect-[16/9] w-full rounded-card object-cover">
                 @if (count($gallery) > 1)
                     <div class="mt-2 flex gap-2 overflow-x-auto">
@@ -30,7 +36,8 @@
 
     <div class="space-y-5 bg-navy px-3 py-6 md:px-4">
         <section class="mx-auto max-w-[1300px] rounded-card bg-white p-6 text-center text-navy md:p-10">
-            <h2 class="font-display text-3xl font-bold">Package Details</h2>
+            <p class="eyebrow mb-2">Your Journey</p>
+                <h2 class="font-display text-3xl font-bold">Package Details</h2>
             @if ($package->duration_days)<p class="mt-4 font-display text-xl"><strong>Duration:</strong> {{ $package->duration_days }} Days</p>@endif
             @if ($package->route)
                 <ol class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-muted">
@@ -44,18 +51,27 @@
             <a href="#enquire" class="mt-5 inline-block rounded-button bg-blue px-8 py-3 text-lg font-semibold text-white hover:bg-navy">Check Availability</a>
         </section>
 
-        @if ($package->description)
-            <section class="mx-auto max-w-[1300px] rounded-card bg-white p-6 md:p-10"><div class="prose-site">{!! Img::html($package->description) !!}</div></section>
-        @endif
-
         @if ($days->isNotEmpty())
             <section class="mx-auto max-w-[1300px] rounded-card bg-white p-4 md:p-10">
+                <div class="text-center"><p class="eyebrow mb-2">Day by Day</p></div>
                 <h2 class="text-center font-display text-3xl font-bold text-navy">Detailed Itinerary</h2>
-                <div class="mt-6 space-y-3">
+                @if ($package->description)<div class="prose-site mx-auto mt-3 max-w-3xl text-center">{!! Img::html($package->description) !!}</div>@endif
+                @if ($cover = $gallery[0] ?? null)<x-img :src="$cover" :alt="$package->title" class="mt-5 max-h-[620px] w-full rounded-card object-cover" />@endif
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-b border-black/20 pb-4 text-navy">
+                    <div class="flex items-center gap-3">
+                        <x-icon name="pin" class="size-9 text-orange" />
+                        <p class="font-display text-2xl font-bold leading-tight">{{ $package->title }}@if ($package->duration_days)<span class="block text-base">{{ $package->duration_days }} Day Tour</span>@endif</p>
+                    </div>
+                    @if ($package->price)<p class="ml-auto text-right font-display font-bold leading-tight">From<span class="block text-3xl">${{ number_format($package->price) }}</span></p>@endif
+                </div>
+                <div class="mt-5 space-y-3">
                     @foreach ($days as $day)
-                        <details class="rounded-card border border-black/10" @if ($loop->first) open @endif>
-                            <summary class="cursor-pointer p-4 font-display text-lg font-semibold text-navy"><span class="text-orange">Day {{ $day->day_number }}</span> · {{ $day->title }}</summary>
-                            <div class="px-4 pb-4">
+                        <details class="group rounded-[3px] bg-[#dff0ff]">
+                            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-condensed text-lg font-semibold uppercase text-navy [&::-webkit-details-marker]:hidden">
+                                <span>Day {{ $day->day_number }}: {{ $day->title }}</span>
+                                <span class="grid size-7 place-items-center rounded-full bg-blue text-white transition-transform group-open:rotate-90"><x-icon name="chevron-right" class="size-4" /></span>
+                            </summary>
+                            <div class="bg-white px-4 py-4">
                                 {{-- Most day descriptions already carry the picture. --}}
                                 @if (! str_contains((string) $day->body, '<img') && ($image = Img::url($day->images[0] ?? null)))<x-img :src="$image" alt="" class="mb-4 max-h-[420px] w-full rounded-card object-cover" />@endif
                                 <div class="prose-site">{!! Img::html($day->body) !!}</div>
@@ -85,6 +101,7 @@
 
         <section class="mx-auto max-w-[1300px] rounded-card bg-white p-5 md:p-10" id="enquire">
             <div class="mx-auto max-w-2xl">
+                <div class="text-center"><p class="eyebrow mb-2">Get a Quote</p></div>
                 <h2 class="text-center font-display text-3xl font-bold text-navy">Enquire Now!</h2>
                 <p class="mb-6 text-center">Check availability and start your booking…</p>
                 <x-enquiry-form form="package" id="page-form" :context="$context" />
@@ -103,7 +120,8 @@
 
     @if ($testimonials->isNotEmpty())
         <section class="px-4 py-14 text-center">
-            <h2 class="section-title">What Our Customers Are Saying</h2>
+            <div class="text-center"><p class="eyebrow">Testimonials</p></div>
+        <h2 class="section-title mt-2">What Our Customers Are Saying</h2>
             <div class="mx-auto mt-8 grid max-w-[1300px] gap-5 md:grid-cols-3">
                 @foreach ($testimonials as $item)<figure class="rounded-card p-6 shadow-card"><blockquote>“{{ $item->body }}”</blockquote><figcaption class="mt-3 font-bold">{{ $item->author }}</figcaption></figure>@endforeach
             </div>
@@ -111,6 +129,7 @@
     @endif
 
     <section class="px-4 py-14 text-center">
+        <p class="eyebrow mb-2">Tour Features</p>
         <h2 class="font-display text-3xl font-bold text-navy">Our Special Tour Features</h2>
         <ul class="mx-auto mt-8 grid max-w-[1300px] grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
             @foreach ($features as $icon => $text)<li class="flex flex-col items-center gap-3 bg-navy p-5 font-display font-bold text-white"><x-icon :name="$icon" class="size-10 text-orange" />{{ $text }}</li>@endforeach
@@ -119,6 +138,7 @@
 
     @if ($related->isNotEmpty())
         <section class="px-4 pb-16">
+            <div class="text-center"><p class="eyebrow mb-2">More Journeys</p></div>
             <h2 class="section-title text-center">You Might Also Love These Tour Packages</h2>
             <div class="mx-auto mt-8 grid max-w-[1300px] gap-4 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($related as $other)<x-package-card :package="$other" />@endforeach

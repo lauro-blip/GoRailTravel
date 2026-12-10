@@ -1,0 +1,480 @@
+{
+ "/package/a-14-day-scenic-rail-adventure/": {
+  "reviews": 103,
+  "booked": 91
+ },
+ "/package/a-portuguese-escape-lisbon-coimbra-porto/": {
+  "reviews": 118,
+  "booked": 142
+ },
+ "/package/across-england/": {
+  "reviews": 78,
+  "booked": 81
+ },
+ "/package/alpine-christmas-munich-salzburg-vienna/": {
+  "reviews": 164,
+  "booked": 97
+ },
+ "/package/alpine-express-paris-to-swiss-lakes/": {
+  "reviews": 191,
+  "booked": 99
+ },
+ "/package/ancient-wonders-of-greece-athens-delphi-and-olympia/": {
+  "reviews": 92,
+  "booked": 115
+ },
+ "/package/austria-france-alpine-escapes-and-timeless-villages/": {
+  "reviews": 192,
+  "booked": 151
+ },
+ "/package/austrias-cultural-treasures-by-train-vienna-to-innsbruck/": {
+  "reviews": 135,
+  "booked": 74
+ },
+ "/package/bavaria-to-vienna-alpine-first-class/": {
+  "reviews": 154,
+  "booked": 109
+ },
+ "/package/best-of-england/": {
+  "reviews": 87,
+  "booked": 76
+ },
+ "/package/best-of-tyrol-by-train-alpine-landscapes-historic-towns-lakes/": {
+  "reviews": 103,
+  "booked": 91
+ },
+ "/package/catalonia-the-pyrenees-scenic-rails-hidden-valleys/": {
+  "reviews": 146,
+  "booked": 99
+ },
+ "/package/classic-capitals-of-western-europe/": {
+  "reviews": 129,
+  "booked": 91
+ },
+ "/package/classic-france-by-rail/": {
+  "reviews": 124,
+  "booked": 105
+ },
+ "/package/classic-irish-rail-explorer/": {
+  "reviews": 83,
+  "booked": 88
+ },
+ "/package/classic-round-scotland-by-train/": {
+  "reviews": 46,
+  "booked": 75
+ },
+ "/package/classic-scotland-loop/": {
+  "reviews": 155,
+  "booked": 88
+ },
+ "/package/classic-spain/": {
+  "reviews": 138,
+  "booked": 134
+ },
+ "/package/complete-austria-rail-journey-cities-lakes-mountain-landscapes/": {
+  "reviews": 197,
+  "booked": 99
+ },
+ "/package/discover-england/": {
+  "reviews": 78,
+  "booked": 72
+ },
+ "/package/discover-italy/": {
+  "reviews": 142,
+  "booked": 123
+ },
+ "/package/discover-portugal-by-train-coast-culture-vineyards/": {
+  "reviews": 112,
+  "booked": 122
+ },
+ "/package/discover-wales/": {
+  "reviews": 92,
+  "booked": 89
+ },
+ "/package/dublin-dingle-peninsula-coastal-rail-escape/": {
+  "reviews": 81
+ },
+ "/package/echoes-of-history-paris-and-normandy/": {
+  "reviews": 87,
+  "booked": 109
+ },
+ "/package/echoes-of-history-paris-normandy-britains-timeless-treasures/": {
+  "reviews": 244,
+  "booked": 188
+ },
+ "/package/enchanting-austria-by-rail-vienna-salzburg-the-alps/": {
+  "reviews": 135,
+  "booked": 97
+ },
+ "/package/explore-portugals-finest-cities/": {
+  "reviews": 134
+ },
+ "/package/france-from-capital-to-coast/": {
+  "reviews": 118,
+  "booked": 96
+ },
+ "/package/frances-icons-by-train/": {
+  "reviews": 141,
+  "booked": 133
+ },
+ "/package/from-dublins-heart-to-the-wild-atlantic-edge/": {
+  "reviews": 80,
+  "booked": 76
+ },
+ "/package/from-palaces-to-peaks-austrias-cities-alps-by-train/": {
+  "reviews": 127,
+  "booked": 91
+ },
+ "/package/from-royal-madrid-to-modern-barcelona/": {
+  "reviews": 116,
+  "booked": 135
+ },
+ "/package/from-vienna-to-innsbruck-austrias-cultural-rails/": {
+  "reviews": 122,
+  "booked": 144
+ },
+ "/package/full-loop-ireland/": {
+  "reviews": 204,
+  "booked": 89
+ },
+ "/package/geneva-to-rome-alpine-jewels-express/": {
+  "reviews": 166,
+  "booked": 109
+ },
+ "/package/ghent-and-brussels-art-history-and-streets-to-stroll/": {
+  "reviews": 78,
+  "booked": 99
+ },
+ "/package/grand-alpine-paris-rail-journey/": {
+  "reviews": 162,
+  "booked": 143
+ },
+ "/package/grand-capitals/": {
+  "reviews": 78,
+  "booked": 72
+ },
+ "/package/grand-rail-tour-of-ireland/": {
+  "reviews": 80,
+  "booked": 81
+ },
+ "/package/grand-swiss-panorama-iconic-trains-alpine-adventures/": {
+  "reviews": 104,
+  "booked": 107
+ },
+ "/package/grand-tour-of-spain/": {
+  "reviews": 114,
+  "booked": 136
+ },
+ "/package/grossglockner-zell-salzburg-austria-by-rail/": {
+  "reviews": 131,
+  "booked": 182
+ },
+ "/package/hallstatt-the-alps-austria-by-rail/": {
+  "reviews": 164,
+  "booked": 154
+ },
+ "/package/heart-of-dordogne-by-train/": {
+  "reviews": 166,
+  "booked": 146
+ },
+ "/package/hidden-treasures-of-wallonia/": {
+  "reviews": 98,
+  "booked": 87
+ },
+ "/package/highland-skye-via-rail/": {
+  "reviews": 51,
+  "booked": 57
+ },
+ "/package/highlands-castles-coastal-wonders/": {
+  "reviews": 44,
+  "booked": 59
+ },
+ "/package/highlights-of-england/": {
+  "reviews": 80,
+  "booked": 81
+ },
+ "/package/historic-cities-of-spain/": {
+  "reviews": 86,
+  "booked": 96
+ },
+ "/package/historic-england/": {
+  "reviews": 78,
+  "booked": 72
+ },
+ "/package/iconic-spain/": {
+  "reviews": 124,
+  "booked": 108
+ },
+ "/package/ireland-in-a-week/": {
+  "reviews": 86,
+  "booked": 85
+ },
+ "/package/italy-unveiled-rome-naples/": {
+  "reviews": 94,
+  "booked": 131
+ },
+ "/package/journey-across-austria-cities-lakes-mountains/": {
+  "reviews": 132,
+  "booked": 88
+ },
+ "/package/journey-through-northern-england/": {
+  "reviews": 89,
+  "booked": 77
+ },
+ "/package/journey-through-wales/": {
+  "reviews": 97,
+  "booked": 88
+ },
+ "/package/journey-to-italy/": {
+  "reviews": 139,
+  "booked": 135
+ },
+ "/package/london-to-the-lakes/": {
+  "reviews": 73,
+  "booked": 77
+ },
+ "/package/mediterranean-spain/": {
+  "reviews": 147,
+  "booked": 132
+ },
+ "/package/milan-to-venice/": {
+  "reviews": 107,
+  "booked": 127
+ },
+ "/package/munich-alps-paris-express/": {
+  "reviews": 144,
+  "booked": 102
+ },
+ "/package/munich-to-zurich-christmas-markets/": {
+  "reviews": 155,
+  "booked": 97
+ },
+ "/package/north-east-scotland/": {
+  "reviews": 53,
+  "booked": 59
+ },
+ "/package/northern-charms-western-wonders-by-rail/": {
+  "reviews": 76,
+  "booked": 77
+ },
+ "/package/northern-rail-journey-arctic-coast-to-capital/": {
+  "reviews": 177,
+  "booked": 137
+ },
+ "/package/norway-by-rail-arctic-circle-aurora/": {
+  "reviews": 119,
+  "booked": 117
+ },
+ "/package/norway-by-rail-fjords-heritage-city-highlights/": {
+  "reviews": 122,
+  "booked": 99
+ },
+ "/package/norway-by-rail-oslo-flam-bergen-scenic-journey/": {
+  "reviews": 102,
+  "booked": 143
+ },
+ "/package/norway-by-rail-scenic-routes-from-fjords-to-the-arctic-coast/": {
+  "reviews": 161,
+  "booked": 87
+ },
+ "/package/norway-by-train-oslo-mountain-scenery-bergen/": {
+  "reviews": 141,
+  "booked": 135
+ },
+ "/package/norways-railways-coastal-voyage-a-scenic-journey/": {
+  "reviews": 156,
+  "booked": 112
+ },
+ "/package/paris-normandy-d-day-beaches-by-train/": {
+  "reviews": 152,
+  "booked": 133
+ },
+ "/package/paris-to-rome-by-rail/": {
+  "reviews": 88,
+  "booked": 102
+ },
+ "/package/paris-to-zurich-alps-adventure/": {
+  "reviews": 172,
+  "booked": 132
+ },
+ "/package/portugal-a-classic-discovery/": {
+  "reviews": 143,
+  "booked": 99
+ },
+ "/package/portugal-by-rail-historic-cities-wine-country-the-algarve/": {
+  "reviews": 101,
+  "booked": 93
+ },
+ "/package/portugal-by-rail-historic-lines-railway-museums-coastal-cities/": {
+  "reviews": 191,
+  "booked": 87
+ },
+ "/package/portugal-by-rail-porto-lisbon-the-algarve/": {
+  "reviews": 107,
+  "booked": 92
+ },
+ "/package/portugal-scenic-rail-journey-historic-cities-coastal-escapes/": {
+  "reviews": 163,
+  "booked": 122
+ },
+ "/package/rail-journey-through-frances-finest-cities/": {
+  "reviews": 125,
+  "booked": 143
+ },
+ "/package/rails-across-scotland/": {
+  "reviews": 68,
+  "booked": 52
+ },
+ "/package/rails-through-the-heart-of-france/": {
+  "reviews": 144,
+  "booked": 154
+ },
+ "/package/rails-through-timeless-france/": {
+  "reviews": 108,
+  "booked": 97
+ },
+ "/package/railways-lochs-skye-an-8-day-scottish-journey/": {
+  "reviews": 48,
+  "booked": 59
+ },
+ "/package/rome-to-paris-heritage-alpine-rails/": {
+  "reviews": 167,
+  "booked": 117
+ },
+ "/package/royal-france-paris-to-the-loire/": {
+  "reviews": 112,
+  "booked": 126
+ },
+ "/package/scenic-rails-of-england-wales/": {
+  "reviews": 88,
+  "booked": 81
+ },
+ "/package/scenic-rails-of-ireland/": {
+  "reviews": 92,
+  "booked": 99
+ },
+ "/package/scenic-scotland-rail-journey/": {
+  "reviews": 93,
+  "booked": 88
+ },
+ "/package/scenic-switzerland-glacier-bernina-express-adventure/": {
+  "reviews": 118,
+  "booked": 93
+ },
+ "/package/scottish-highlands-by-rail/": {
+  "reviews": 80,
+  "booked": 75
+ },
+ "/package/southern-and-northen-ireland-by-rail/": {
+  "reviews": 83,
+  "booked": 78
+ },
+ "/package/southern-loop-ireland/": {
+  "reviews": 265,
+  "booked": 91
+ },
+ "/package/southern-splendor-andalucia-unveiled/": {
+  "reviews": 163,
+  "booked": 116
+ },
+ "/package/spain-portugal-signature-journey/": {
+  "reviews": 177,
+  "booked": 98
+ },
+ "/package/swiss-alpine-discovery-scenic-rail-mountain-highlights/": {
+  "reviews": 99,
+  "booked": 85
+ },
+ "/package/swiss-alpine-rail-odyssey-jungfrau-beyond/": {
+  "reviews": 84,
+  "booked": 98
+ },
+ "/package/swiss-panoramic-rail-journey-glacier-express-experience/": {
+  "reviews": 134,
+  "booked": 97
+ },
+ "/package/swiss-peaks-villages-railways/": {
+  "reviews": 143,
+  "booked": 89
+ },
+ "/package/switzerland-in-style-legendary-rail-journeys-alpine-wonders/": {
+  "reviews": 115,
+  "booked": 134
+ },
+ "/package/the-belgian-beer-trail-cities-brewies-and-culture/": {
+  "reviews": 136,
+  "booked": 125
+ },
+ "/package/the-classic-italian-triangle-rome-florence-venice-or-discovering-iconic-italy-by-rail/": {
+  "reviews": 106,
+  "booked": 92
+ },
+ "/package/the-emerald-highland-experience/": {
+  "reviews": 243,
+  "booked": 88
+ },
+ "/package/the-grand-swiss-lakes-rail-experience/": {
+  "reviews": 132,
+  "booked": 85
+ },
+ "/package/the-grand-swiss-panorama-journey/": {
+  "reviews": 87,
+  "booked": 79
+ },
+ "/package/the-grand-swiss-rail-experience/": {
+  "reviews": 124,
+  "booked": 121
+ },
+ "/package/the-great-irish-rail-adventure/": {
+  "reviews": 95,
+  "booked": 92
+ },
+ "/package/the-hidden-treasures-of-italy-by-train/": {
+  "reviews": 111,
+  "booked": 81
+ },
+ "/package/the-italian-cultural-capitals-route-rome-florence-venice/": {
+  "reviews": 98,
+  "booked": 116
+ },
+ "/package/the-ultimate-french-rail-journey/": {
+  "reviews": 152,
+  "booked": 114
+ },
+ "/package/the-ultimate-greek-rail-experience/": {
+  "reviews": 101,
+  "booked": 84
+ },
+ "/package/the-ultimate-switzerland-austria-rail-adventure/": {
+  "reviews": 112,
+  "booked": 169
+ },
+ "/package/the-ultimate-switzerland-france-rail-adventure/": {
+  "reviews": 171,
+  "booked": 101
+ },
+ "/package/three-cities-one-portugal/": {
+  "reviews": 116,
+  "booked": 88
+ },
+ "/package/timeless-austria-imperial-cities-lakes-alpine-beauty-by-rail/": {
+  "reviews": 136,
+  "booked": 91
+ },
+ "/package/timeless-england/": {
+  "reviews": 82,
+  "booked": 75
+ },
+ "/package/timeless-fortresses-of-southern-france/": {
+  "reviews": 136,
+  "booked": 84
+ },
+ "/package/ultimate-train-tour-of-scotland/": {
+  "reviews": 47,
+  "booked": 62
+ },
+ "/package/venice-cinque-terre-and-rome/": {
+  "reviews": 87,
+  "booked": 115
+ }
+}

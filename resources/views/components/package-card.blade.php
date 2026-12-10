@@ -25,7 +25,7 @@
             @endif
         </div>
         <div class="mt-8 flex items-center justify-between gap-3 px-2 pb-3 font-condensed font-semibold uppercase tracking-widest">
-            <button type="button" @click="$dispatch('open-quote', { package: {{ $package->id }} })" class="btn-primary uppercase tracking-widest">Get a quote</button>
+            <button type="button" @click="$dispatch('open-quote', { package: {{ $package->id }}, title: @js($package->title), nights: {{ (int) ($package->nights ?: max(0, (int) $package->duration_days - 1)) }}, country: @js($package->relationLoaded('countries') && $package->countries->count() === 1 ? $package->countries->first()->name : null) })" class="btn-primary uppercase tracking-widest">Get a quote</button>
             @if ($package->path())<a href="{{ $package->path() }}" class="underline hover:text-orange">More info<span class="sr-only"> about {{ $package->title }}</span></a>@endif
         </div>
     </div>

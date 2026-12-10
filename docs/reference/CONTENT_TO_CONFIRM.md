@@ -4,11 +4,21 @@
 - [ ] Legal company name
 - [ ] Registered address (seeded from the old footer)
 - [ ] Phone numbers (seeded +1 866-217-8104 and +1 773-232-1992; the brief gave 1-800-686-5645)
-- [ ] URW DIN web font licence
+- [x] Font: the owner has no URW DIN licence, so the site uses Barlow (open licence) instead
 - [ ] Rights to all photography
 - [ ] Support hours versus the "24/7 Support" wording
 
-## Hidden until verified
+## Confirmed by the owner on 9 December 2026 (now shown)
+Statistics, trust badges, testimonials, review and booking counts, crossed-out prices, "certified guides", "24/7 support" and the special offer. Each can be switched off again in the admin.
+
+Worth re-checking, because the copied wording was broader than the summary given when confirming:
+- [ ] Years of experience differ between pages ("15", "30+", "since 2010")
+- [ ] "Award-winning", "#1 scenic steam railway", "456 reviews", "587+ reviews", "100% stress-free"
+- [ ] The offer names Summer 2026 and "book by December 27": update or switch off
+
+Still never copied: the random "Days Left" countdown, and a paragraph about Go Irish Tours.
+
+## Hidden until verified (list before 9 December 2026)
 - [ ] Statistics: locations, tours, guides, support days, traveller count, Google rating, "since 2010"
 - [ ] Strike-through prices and discounts
 - [ ] Review and booking counts, countdowns

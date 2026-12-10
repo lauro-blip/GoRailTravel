@@ -35,8 +35,11 @@ class ContentController extends Controller
         'faqs' => 'pages.faqs',
     ];
 
-    /** Pages that are for reading, without an enquiry form underneath. */
-    private const NO_FORM = ['terms-and-condition', 'terms-and-conditions', 'privacy-policy'];
+    /** Pages that are for reading: no hero picture or season question. */
+    private const TEXT_ONLY = ['terms-and-condition', 'terms-and-conditions', 'privacy-policy'];
+
+    /** Pages that ended with a newsletter sign-up on the previous site. */
+    private const NEWSLETTER = ['about-us', 'blogs', 'contact-us', 'destinations', 'testimonial', 'thank-you'];
 
     /** Resolves any public URL to its record. */
     public function __invoke(Request $request): Response
@@ -67,7 +70,7 @@ class ContentController extends Controller
         return match (true) {
             $record instanceof Package => $this->package($record, $data),
             $record instanceof Post => response()->view('pages.article', $data + ['post' => $record]),
-            default => $this->landing($request, $record, $blocks, $data),
+            default => $this->landing($request, $record, $blocks, $row->listing ?: ($record->urlPaths->first(fn ($p) => filled($p->listing))?->listing ?? []), $data),
         };
     }
 
@@ -98,7 +101,7 @@ class ContentController extends Controller
         ]);
     }
 
-    private function landing(Request $request, Model $record, array $blocks, array $data): Response
+    private function landing(Request $request, Model $record, array $blocks, array $listing, array $data): Response
     {
         $slug = $record instanceof Page ? $record->slug : null;
         $name = $record->title ?? $record->name;
@@ -115,23 +118,34 @@ class ContentController extends Controller
                 $record instanceof Page => 'quote',
                 default => 'destination',
             },
-            'showForm' => ! in_array($slug, self::NO_FORM, true),
-            'packages' => $this->packages($request, $record, $data['path']),
+            'survey' => ! in_array($slug, self::TEXT_ONLY, true),
+            'packages' => $this->packages($request, $record, $data['path'], $listing,
+                // Country pages showed every tour; other grids kept their own page size.
+                collect($blocks)->contains('widget', 'tours') ? 100 : (int) (collect($blocks)->firstWhere('widget', 'packages')['per'] ?? 6)),
             'children' => $blocks && collect($blocks)->pluck('cards')->filter()->isNotEmpty() ? collect() : $this->children($record),
         ];
 
-        // Legal and other text-only pages have no hero picture: everything belongs in the body.
-        if (in_array($slug, self::NO_FORM, true)) {
-            $data['blocks'] = $blocks;
-            $data['hero'] = ['title' => $name];
+        $data['splitHero'] = $slug === 'destinations';
+
+        // Legal pages: the title picture is the hero and everything else is body text.
+        if (in_array($slug, self::TEXT_ONLY, true)) {
+            // A leading block that is only a title picture would repeat the heading.
+            $data['blocks'] = array_values(array_filter($blocks, fn ($b) => array_intersect_key($b, array_flip(['html', 'cards', 'faqs', 'bullets', 'widget']))));
+            $banner = array_diff_key($blocks[0] ?? [], array_flip(['title', 'eyebrow', 'subtitle', 'bg', 'images'])) ? [] : ($blocks[0] ?? []);
+            // The version line sits under the title, so it is passed as text rather than a subtitle.
+            $data['hero'] = array_filter(['title' => $name, 'bg' => $banner['bg'] ?? null,
+                'html' => isset($banner['subtitle']) ? '<p>'.e($banner['subtitle']).'</p>' : null]);
         }
+
+        $data['newsletter'] = in_array($slug, self::NEWSLETTER, true);
 
         if ($slug === 'thank-you') {
             $data['seo']['noindex'] = true;
         }
 
         $data += match (self::SPECIAL[$slug] ?? null) {
-            'pages.blogs' => ['posts' => Post::published()->with('urlPaths')->latest('published_at')->get()],
+            // The previous index listed only the articles that have a summary.
+            'pages.blogs' => ['posts' => Post::published()->where('excerpt', '!=', '')->with('urlPaths')->latest('published_at')->orderBy('id')->get()],
             'pages.testimonials' => ['testimonials' => Testimonial::visible()->orderBy('sort_order')->get()],
             'pages.faqs' => ['faqs' => Faq::published()->whereNull('faqable_id')->orderBy('sort_order')->get()],
             default => [],
@@ -140,13 +154,20 @@ class ContentController extends Controller
         return response()->view(self::SPECIAL[$slug] ?? 'pages.landing', $data);
     }
 
-    private function packages(Request $request, Model $record, string $path): ?LengthAwarePaginator
+    /** @param list<int> $listing the tours the previous page showed, in its order */
+    private function packages(Request $request, Model $record, string $path, array $listing, int $perPage): ?LengthAwarePaginator
     {
         if (! method_exists($record, 'packages') || ! $record->packages()->published()->exists()) {
             return null;
         }
 
-        $query = $record->packages()->published()->with('urlPaths');
+        $query = $record->packages()->published()->with(['urlPaths', 'countries']);
+        $order = null;
+        // An imported page keeps its own selection; tours added since in the admin join the end.
+        if ($listing && (clone $query)->whereKey($listing)->exists()) {
+            $query->where(fn ($q) => $q->whereIn('packages.id', $listing)->orWhereNull('packages.wp_id'));
+            $order = implode(',', array_map('intval', $listing));
+        }
 
         match ($request->query('days')) {
             'short' => $query->where('duration_days', '<=', 7),
@@ -161,10 +182,12 @@ class ContentController extends Controller
             'price' => $query->orderByRaw('price is null')->orderBy('price'),
             'price-desc' => $query->orderByDesc('price'),
             'duration' => $query->orderByRaw('duration_days is null')->orderBy('duration_days'),
-            default => $query->orderByDesc('is_featured')->orderBy('sort_order'),
+            default => $query->orderByDesc('is_featured')
+                ->when($order, fn ($q) => $q->orderByRaw("field(packages.id, {$order}) = 0")->orderByRaw("field(packages.id, {$order})"))
+                ->orderBy('sort_order'),
         };
 
-        return $query->paginate(6, ['packages.*'], 'pg')
+        return $query->paginate(max(1, $perPage), ['packages.*'], 'pg')
             ->withPath($path)
             ->appends(array_filter($request->only('days', 'budget', 'sort'), 'is_string'));
     }

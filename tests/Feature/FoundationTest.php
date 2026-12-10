@@ -56,6 +56,9 @@ class FoundationTest extends TestCase
 
     public function test_unverified_claims_are_hidden(): void
     {
+        // The seeders mark the owner-confirmed claims as verified; switching that off must hide them again.
+        Claim::query()->update(['verified_at' => null]);
+        Package::query()->update(['discount_verified_at' => null]);
         $this->assertSame(0, Claim::visible()->count());
 
         $package = Package::whereNotNull('original_price')->whereColumn('original_price', '>', 'price')->firstOrFail();
