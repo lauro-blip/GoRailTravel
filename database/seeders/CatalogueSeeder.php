@@ -340,7 +340,15 @@ class CatalogueSeeder extends Seeder
         foreach (UrlPath::with('routable')->whereIn('path', array_keys($listings))->get() as $row) {
             if ($row->routable && method_exists($row->routable, 'packages')) {
                 $ids = collect($listings[$row->path])->map(fn ($path) => $packages[$path] ?? null)->filter()->all();
-                $row->routable->packages()->syncWithoutDetaching($ids);
+                $relation = $row->routable->packages();
+                if ($row->routable instanceof Country) {
+                    // Listed here, but not tagged with this country.
+                    $new = array_diff($ids, $relation->pluck('packages.id')->all());
+                    $relation->syncWithoutDetaching(array_fill_keys($new, ['listed_only' => true]));
+
+                    continue;
+                }
+                $relation->syncWithoutDetaching($ids);
             }
         }
         Setting::create(['key' => 'listings_imported', 'value' => now()->toDateString()]);

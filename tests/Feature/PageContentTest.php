@@ -72,4 +72,12 @@ class PageContentTest extends TestCase
         $this->get('/blogs/')->assertOk()->assertSee('Top 7 Rail Journeys')->assertDontSee('Wales Top Deals Highlights');
         $this->get('/thank-you/')->assertOk()->assertSee('Thank You!')->assertSee('id="downloadables"', false);
     }
+
+    public function test_a_tour_shows_only_the_countries_it_is_tagged_with(): void
+    {
+        $package = \App\Models\Package::where('slug', 'full-loop-ireland')->firstOrFail();
+
+        $this->assertSame(['Ireland'], $package->countries->pluck('name')->all());
+        $this->assertGreaterThan(1, \DB::table('country_package')->where('package_id', $package->id)->count());
+    }
 }

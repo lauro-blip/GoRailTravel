@@ -30,9 +30,10 @@ class Package extends Model
         ];
     }
 
+    /** The countries the tour is tagged with, not the ones whose pages merely list it. */
     public function countries(): BelongsToMany
     {
-        return $this->belongsToMany(Country::class);
+        return $this->belongsToMany(Country::class)->wherePivot('listed_only', false);
     }
 
     public function cities(): BelongsToMany
