@@ -20,6 +20,7 @@
     --color-navy: #051e34;
     --color-navy-soft: #03396a;
     --color-orange: #ff8921;
+    --color-orange-ink: #b34700; /* orange darkened for text on light backgrounds (WCAG AA) */
     --color-blue: #0c589d;
     --color-amber: #ff9e0d;
     --color-ink: #333333;
@@ -43,15 +44,16 @@
 }
 
 @layer components {
-    .btn-primary { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange bg-orange px-6 py-2.5 font-semibold text-white transition-colors hover:border-navy hover:bg-navy; }
-    .btn-outline { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange px-6 py-2.5 font-semibold text-orange transition-colors hover:bg-orange hover:text-white; }
+    .btn-primary { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange bg-orange px-6 py-2.5 font-semibold text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white; }
+    .btn-outline { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange px-6 py-2.5 font-semibold text-orange-ink transition-colors hover:bg-orange hover:text-navy; }
     .section-title { @apply font-display text-[32px] font-bold leading-tight text-navy md:text-[56px]; }
     .section-text { @apply mx-auto mt-3 max-w-[1050px] font-display text-base leading-8 text-navy md:text-xl; }
-    .eyebrow { @apply inline-flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-[0.22em] text-orange; }
+    .eyebrow { @apply inline-flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-[0.22em] text-orange-ink; }
     .eyebrow::before, .text-center .eyebrow::after { content: ''; @apply h-0.5 w-8 rounded-full bg-orange; }
     .eyebrow-sub { @apply mx-auto mt-4 max-w-3xl font-display text-lg leading-relaxed text-ink; }
     .on-dark .eyebrow-sub, .bg-navy .eyebrow-sub { @apply text-white/85; }
-    .headline-accent { @apply border-b-[3px] border-orange pb-0.5 font-bold italic text-orange; }
+    .headline-accent { @apply border-b-[3px] border-orange pb-0.5 font-bold italic text-orange-ink; }
+    .bg-navy .eyebrow, .on-dark .eyebrow, .bg-navy .headline-accent, .on-dark .headline-accent { @apply text-orange; }
 
     /* Horizontal, swipeable card rows driven by the "carousel" script. */
     .track { @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth; scrollbar-width: none; }
@@ -103,4 +105,10 @@
     .adm-btn-light { @apply inline-flex items-center rounded border border-black/20 bg-white px-3 py-1.5 text-sm text-navy hover:border-navy; }
     .adm-table { @apply w-full text-left text-sm; }
     .adm-table :where(th, td) { @apply border-b border-black/10 px-3 py-2 align-top; }
+}
+
+/* Skip rendering of below-the-fold home sections until they near the viewport. */
+#main > section:nth-of-type(n+2) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
 }

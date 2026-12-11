@@ -22,7 +22,7 @@
             @if ($packages->hasPages())
                 <nav class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Package pages">
                     @for ($n = 1; $n <= $packages->lastPage(); $n++)
-                        <a href="{{ $packages->url($n) }}#packages" class="grid size-10 place-items-center rounded-button border {{ $n === $packages->currentPage() ? 'border-orange bg-orange text-white' : 'border-black/15' }}" @if ($n === $packages->currentPage()) aria-current="page" @endif>{{ $n }}</a>
+                        <a href="{{ $packages->url($n) }}#packages" class="grid size-10 place-items-center rounded-button border {{ $n === $packages->currentPage() ? 'border-orange bg-orange text-navy' : 'border-black/15' }}" @if ($n === $packages->currentPage()) aria-current="page" @endif>{{ $n }}</a>
                     @endfor
                 </nav>
             @endif

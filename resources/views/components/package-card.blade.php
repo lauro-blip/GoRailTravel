@@ -4,7 +4,7 @@
         @php($image = \App\Support\Img::url($package->gallery[0] ?? null) ?? \App\Support\Img::url($package->social_image))
         @if ($image)<x-img :src="$image" :alt="$package->title" class="h-[275px] w-full object-cover" />@endif
         @if ($package->verifiedReviewCount())
-            <p class="absolute right-0 top-5 bg-amber px-2.5 py-1.5 font-mono text-xs font-bold uppercase">&#9733; {{ $package->verifiedReviewCount() }} reviews</p>
+            <p class="absolute right-0 top-5 bg-amber text-navy px-2.5 py-1.5 font-mono text-xs font-bold uppercase">&#9733; {{ $package->verifiedReviewCount() }} reviews</p>
         @endif
     </div>
     <div class="flex flex-1 flex-col p-5">

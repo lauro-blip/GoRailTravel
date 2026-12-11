@@ -8,7 +8,7 @@
             @if ($offer->image)<x-img :src="$offer->image" alt="" class="absolute inset-0 size-full object-cover object-left md:[clip-path:ellipse(98%_100%_at_0%_50%)]" />@endif
             <span class="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent md:bg-gradient-to-r md:from-transparent md:to-navy/30"></span>
             @if ($offer->discount_label)
-                <p class="absolute -bottom-0 right-5 grid size-32 -rotate-6 place-content-center rounded-full bg-orange text-center font-display text-xl font-bold leading-tight shadow-xl ring-4 ring-white max-md:bottom-5 md:right-2 md:top-1/2 md:size-40 md:-translate-y-1/2 md:text-2xl">
+                <p class="absolute -bottom-0 right-5 grid size-32 -rotate-6 place-content-center rounded-full bg-orange text-center font-display text-xl font-bold leading-tight text-navy shadow-xl ring-4 ring-white max-md:bottom-5 md:right-2 md:top-1/2 md:size-40 md:-translate-y-1/2 md:text-2xl">
                     <span class="text-sm font-semibold uppercase tracking-wider">Get</span>
                     <span class="text-3xl md:text-4xl">{{ $offer->discount_label }}</span>
                     <span class="text-sm font-semibold uppercase tracking-wider">Off</span>

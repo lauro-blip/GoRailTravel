@@ -21,7 +21,7 @@
         @foreach ($pages as $n)
             @if (! $loop->first && $n - $pages[$loop->index - 1] > 1)<span class="px-1 text-navy/60" aria-hidden="true">&hellip;</span>@endif
             @if ($n === $current)
-                <span class="{{ $item }} border-orange bg-orange text-white" aria-current="page"><span class="sr-only">Page </span>{{ $n }}</span>
+                <span class="{{ $item }} border-orange bg-orange text-navy" aria-current="page"><span class="sr-only">Page </span>{{ $n }}</span>
             @else
                 <a href="{{ $trending->url($n) }}" data-page class="{{ $item }} border-black/15 bg-white text-navy hover:border-blue hover:text-blue" aria-label="Page {{ $n }}">{{ $n }}</a>
             @endif

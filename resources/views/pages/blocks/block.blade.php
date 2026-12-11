@@ -63,7 +63,7 @@
     </div>
 </section>
 @elseif (! $empty)
-<section class="px-4 py-14 md:py-20 {{ $dark ? 'on-dark bg-navy text-white' : 'text-navy' }}" @if ($shade && preg_match('/^#[0-9A-F]{6}$/', $shade)) style="background-color: {{ $shade }}" @endif>
+<section class="px-4 py-14 md:py-20 {{ $dark ? 'on-dark bg-navy text-white' : 'text-navy' }}" @if ($shade && (! $dark || $shaded) && preg_match('/^#[0-9A-F]{6}$/', $shade)) style="background-color: {{ $shade }}" @endif>
     <div class="mx-auto max-w-[1400px]">
         @if ($split)
             <div class="grid items-center gap-8 md:grid-cols-2 md:gap-14">
@@ -136,7 +136,7 @@
                                 <h3 class="font-display text-2xl font-bold">{{ $card['title'] }}</h3>
                                 <p class="mt-2 text-sm leading-6 text-ink">{{ $card['text'] }}</p>
                                 @if (str_starts_with((string) ($card['url'] ?? ''), '/'))
-                                    <a href="{{ $card['url'] }}" class="mt-4 w-fit rounded-button bg-orange px-6 py-2 text-sm font-semibold text-white after:absolute after:inset-0">{{ ($card['button'] ?? null) ?: 'Explore Now' }}<span class="sr-only">: {{ $card['title'] }}</span></a>
+                                    <a href="{{ $card['url'] }}" class="mt-4 w-fit rounded-button bg-orange px-6 py-2 text-sm font-semibold text-navy after:absolute after:inset-0">{{ ($card['button'] ?? null) ?: 'Explore Now' }}<span class="sr-only">: {{ $card['title'] }}</span></a>
                                 @endif
                             </div>
                         </li>
@@ -172,9 +172,9 @@
                             </div>
                             @if ($numbered && ! $named)
                                 @if ($link)
-                                    <a href="{{ $link }}" class="flex justify-between bg-orange px-5 py-3 text-sm font-semibold after:absolute after:inset-0">{{ ($card['button'] ?? null) ?: 'Explore Now' }}<span class="sr-only">: {{ $card['title'] }}</span><span aria-hidden="true">→</span></a>
+                                    <a href="{{ $link }}" class="flex justify-between bg-orange text-navy px-5 py-3 text-sm font-semibold after:absolute after:inset-0">{{ ($card['button'] ?? null) ?: 'Explore Now' }}<span class="sr-only">: {{ $card['title'] }}</span><span aria-hidden="true">→</span></a>
                                 @else
-                                    <button type="button" @click="$dispatch('open-quote')" class="flex justify-between bg-orange px-5 py-3 text-sm font-semibold after:absolute after:inset-0">{{ ($card['button'] ?? null) ?: 'Explore Now' }}<span class="sr-only">: {{ $card['title'] }}</span><span aria-hidden="true">→</span></button>
+                                    <button type="button" @click="$dispatch('open-quote')" class="flex justify-between bg-orange text-navy px-5 py-3 text-sm font-semibold after:absolute after:inset-0">{{ ($card['button'] ?? null) ?: 'Explore Now' }}<span class="sr-only">: {{ $card['title'] }}</span><span aria-hidden="true">→</span></button>
                                 @endif
                             @endif
                         </li>

@@ -14,7 +14,7 @@
                     </p>
                     <p class="mt-3 flex items-baseline gap-4 font-display">
                         @if ($package->verifiedOriginalPrice())<s class="text-lg text-muted">${{ number_format($package->verifiedOriginalPrice()) }}</s>@endif
-                        @if ($package->price)<span class="text-2xl font-bold">From ${{ number_format($package->price) }}<small>pp</small></span>@else<span class="text-xl">Price on request</span>@endif
+                        @if ($package->price)<span class="text-2xl font-bold">From ${{ number_format($package->price) }}<small class="text-sm font-medium">pp</small></span>@else<span class="text-xl">Price on request</span>@endif
                     </p>
                     @if ($package->route)
                         <ul class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink">

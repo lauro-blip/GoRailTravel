@@ -22,7 +22,7 @@
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 to-navy/30"></div>
     <div class="mx-auto grid w-full max-w-[1300px] items-center gap-10 px-4 pt-16 lg:gap-16 md:pt-24 {{ $ticker ? 'pb-32 md:pb-40' : 'pb-16 md:pb-24' }} {{ $centred ? 'justify-items-center text-center' : (($survey ?? false) ? 'lg:grid-cols-2' : '') }}">
         <div class="{{ $centred ? 'max-w-4xl' : 'max-w-2xl' }}">
-            @if ($badge)<p class="mb-5 inline-block rounded-button bg-orange px-3 py-1.5 text-xs font-bold uppercase tracking-widest">{{ $badge }}</p>@endif
+            @if ($badge)<p class="mb-5 inline-block rounded-button bg-orange text-navy px-3 py-1.5 text-xs font-bold uppercase tracking-widest">{{ $badge }}</p>@endif
             <h1 class="font-display text-4xl font-bold leading-[1.15] md:text-[52px]">{{ $heading }}</h1>
             @if (! $swap && $sub)<p class="mt-5 font-display text-xl leading-relaxed">{{ $sub }}</p>@endif
             @if ($hero['html'] ?? null)<div class="mt-6 space-y-3 text-lg leading-8">{!! \App\Support\Img::html($hero['html']) !!}</div>@endif
