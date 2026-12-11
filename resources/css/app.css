@@ -20,6 +20,7 @@
     --color-navy: #051e34;
     --color-navy-soft: #03396a;
     --color-orange: #ff8921;
+    --color-orange-light: #ffb76b; /* hover on dark backgrounds */
     --color-orange-ink: #b34700; /* orange darkened for text on light backgrounds (WCAG AA) */
     --color-blue: #0c589d;
     --color-amber: #ff9e0d;
@@ -44,12 +45,32 @@
 }
 
 @layer components {
-    .btn-primary { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange bg-orange px-6 py-2.5 font-semibold text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white; }
-    .btn-outline { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange px-6 py-2.5 font-semibold text-orange-ink transition-colors hover:bg-orange hover:text-navy; }
+    .btn-primary { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange bg-orange px-6 py-2.5 font-semibold text-navy transition-colors hover:border-blue hover:bg-blue hover:text-white; }
+    .btn-outline { @apply font-ui inline-flex items-center justify-center rounded-button border border-orange px-6 py-2.5 font-semibold text-orange-ink transition-colors hover:border-blue hover:bg-blue hover:text-white; }
+    /* On dark backgrounds the hover goes lighter instead */
+    :is(.bg-navy, .bg-navy-soft, .on-dark) .btn-primary:hover { @apply border-orange-light bg-orange-light text-navy; }
+    :is(.bg-navy, .bg-navy-soft, .on-dark) .btn-outline { @apply border-white/50 text-white; }
+    :is(.bg-navy, .bg-navy-soft, .on-dark) .btn-outline:hover { @apply border-orange-light bg-orange-light text-navy; }
     .section-title { @apply font-display text-[32px] font-bold leading-tight text-navy md:text-[56px]; }
     .section-text { @apply mx-auto mt-3 max-w-[1050px] font-display text-base leading-8 text-navy md:text-xl; }
     .eyebrow { @apply inline-flex items-center gap-3 font-condensed text-sm font-semibold uppercase tracking-[0.22em] text-orange-ink; }
-    .eyebrow::before, .text-center .eyebrow::after { content: ''; @apply h-0.5 w-8 rounded-full bg-orange; }
+    /* A short stretch of railway track: two rails over evenly spaced sleepers, fading away from the words. */
+    .eyebrow::before, .text-center .eyebrow::after {
+        content: ''; flex: none; width: 3.25rem; height: 0.75rem;
+        background:
+            linear-gradient(var(--color-orange), var(--color-orange)) 0 0.1875rem / 100% 2px no-repeat,
+            linear-gradient(var(--color-orange), var(--color-orange)) 0 calc(100% - 0.1875rem) / 100% 2px no-repeat,
+            repeating-linear-gradient(90deg, var(--color-orange) 0 2px, transparent 2px 7px);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+        mask-image: linear-gradient(90deg, transparent, #000 45%);
+    }
+    .text-center .eyebrow::after { -webkit-mask-image: linear-gradient(270deg, transparent, #000 45%); mask-image: linear-gradient(270deg, transparent, #000 45%); }
+    .rail-strip {
+        background:
+            linear-gradient(var(--color-orange), var(--color-orange)) 0 2px / 100% 2px no-repeat,
+            linear-gradient(var(--color-orange), var(--color-orange)) 0 calc(100% - 2px) / 100% 2px no-repeat,
+            repeating-linear-gradient(90deg, var(--color-orange) 0 2px, transparent 2px 9px);
+    }
     .eyebrow-sub { @apply mx-auto mt-4 max-w-3xl font-display text-lg leading-relaxed text-ink; }
     .on-dark .eyebrow-sub, .bg-navy .eyebrow-sub { @apply text-white/85; }
     .headline-accent { @apply border-b-[3px] border-orange pb-0.5 font-bold italic text-orange-ink; }

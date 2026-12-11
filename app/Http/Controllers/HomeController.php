@@ -30,7 +30,7 @@ class HomeController extends Controller
             'page' => $page,
             'content' => $page->sections ?? [],
             'claims' => Claim::visible()->get()->toBase()->keyBy('key'),
-            'countries' => Country::published()->where('is_featured', true)->orderBy('sort_order')->with('urlPaths')->get(),
+            'countries' => Country::published()->where('is_featured', true)->orderBy('sort_order')->with(['urlPaths', 'regions'])->get(),
             'offer' => Offer::visible()->latest()->first(),
             'trending' => $trending,
             'testimonials' => Testimonial::visible()->orderBy('sort_order')->get(),

@@ -22,6 +22,9 @@
     $shade = $block['color'] ?? null;
     $shaded = $shade && array_sum(array_map('hexdec', str_split(substr($shade, 1), 2))) < 330;
     $dark = ($cards && ! $tiles && ($block['bg'] ?? null)) || $stops || $shaded;
+    // Short, linked, photo-backed cards (the regions grid) get the larger "region" treatment.
+    $regionTiles = $tiles && ! ($block['carousel'] ?? false) && count($cards) >= 3 && collect($cards)->every(fn ($c) => filled($c['text'] ?? null) && mb_strlen($c['text']) <= 80 && filled($c['button'] ?? null)
+        && str_starts_with((string) ($c['url'] ?? ''), '/') && ! ctype_digit((string) ($c['label'] ?? '')) && \App\Support\Img::url($c['image'] ?? null));
     $ticket = collect($cards)->contains(fn ($c) => filled($c['label'] ?? null)) && ! $tiles;
     $banner = ! $cards && ! $faqs && ! $bullets && ! $html && ! $stops && ! $table && ! ($block['images'] ?? [])
         && ($block['title'] ?? null) ? \App\Support\Img::url($block['bg'] ?? null) : null;
@@ -139,6 +142,26 @@
                                     <a href="{{ $card['url'] }}" class="mt-4 w-fit rounded-button bg-orange px-6 py-2 text-sm font-semibold text-navy after:absolute after:inset-0">{{ ($card['button'] ?? null) ?: 'Explore Now' }}<span class="sr-only">: {{ $card['title'] }}</span></a>
                                 @endif
                             </div>
+                        </li>
+                    @endforeach
+                </ul>
+            @elseif ($regionTiles)
+                @php($n = count($cards))
+                <ul class="mt-8 grid gap-4 sm:grid-cols-2 {{ $n === 7 ? 'lg:grid-cols-4 lg:auto-rows-[minmax(300px,auto)]' : 'lg:grid-cols-3' }}">
+                    @foreach ($cards as $i => $card)
+                        @php($wide = $n === 7 && $i >= 5)
+                        <li class="group/region relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-card bg-navy p-6 text-left text-white shadow-card {{ $n === 7 && $i === 0 ? 'sm:col-span-2 lg:row-span-2' : '' }} {{ $wide ? 'lg:col-span-2' : '' }}">
+                            <x-img :src="\App\Support\Img::url($card['image'])" alt="" class="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover/region:scale-105" />
+                            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-navy via-navy/45 to-navy/5"></span>
+                            <span class="absolute left-5 top-5 flex size-9 items-center justify-center rounded-full bg-white/95 text-orange-ink shadow"><x-icon name="train" class="size-5" /></span>
+                            <h3 class="font-display font-bold uppercase leading-none {{ $n === 7 && $i === 0 ? 'text-4xl md:text-5xl' : 'text-3xl' }}">{{ $card['title'] }}</h3>
+                            @php($names = preg_match('/\b(of|and|the|republic|kingdom)\b/i', $card['text']) ? [$card['text']] : preg_split('/\s+/', trim($card['text'])))
+                            <p class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-condensed text-sm font-semibold uppercase tracking-[0.16em] text-white/90">
+                                <x-icon name="pin" class="size-4 text-orange" />
+                                @foreach ($names as $name)<span>{{ $name }}</span>@if (! $loop->last)<span class="text-orange" aria-hidden="true">·</span>@endif @endforeach
+                            </p>
+                            <a href="{{ $card['url'] }}" class="mt-5 inline-flex w-fit items-center gap-2 font-condensed text-base font-semibold uppercase tracking-widest after:absolute after:inset-0 group-hover/region:text-orange">{{ $card['button'] }}<x-icon name="arrow-right" class="size-5 transition-transform group-hover/region:translate-x-1.5" /><span class="sr-only">: {{ $card['title'] }}</span></a>
+                            <span class="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-orange transition-transform duration-500 group-hover/region:scale-x-100"></span>
                         </li>
                     @endforeach
                 </ul>
