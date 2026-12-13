@@ -4,8 +4,10 @@ namespace App\Services;
 
 use App\Http\Middleware\CaptureAttribution;
 use App\Jobs\SyncEnquiryToGhl;
+use App\Jobs\SyncEnquiryToSheet;
 use App\Models\Enquiry;
 use App\Models\Setting;
+use App\Support\Activity;
 use App\Support\Enquiries;
 use App\Support\Phone;
 use Illuminate\Http\Request;
@@ -46,8 +48,10 @@ class EnquiryService
             'latest_touch' => CaptureAttribution::read($request, CaptureAttribution::LATEST),
         ]);
 
+        Activity::log('website', 'received', 'New enquiry #'.$enquiry->id.' from '.$enquiry->first_name.' '.$enquiry->last_name.' ('.(Enquiries::FORMS[$enquiry->form] ?? $enquiry->form).')', '#'.$enquiry->id.' '.$enquiry->first_name.' '.$enquiry->last_name, route('admin.enquiries.show', $enquiry));
         $this->notify($enquiry);
         SyncEnquiryToGhl::queueFor($enquiry);
+        SyncEnquiryToSheet::queueFor($enquiry);
 
         return $enquiry;
     }

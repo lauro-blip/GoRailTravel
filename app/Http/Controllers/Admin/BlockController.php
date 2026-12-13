@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\UrlPath;
+use App\Support\Activity;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -44,6 +45,7 @@ class BlockController extends Controller
         }
 
         $urlPath->update(['sections' => $blocks]);
+        Activity::log('content', 'updated', 'Edited the page content of '.$urlPath->path.' ('.count($old).' → '.count($blocks).' blocks)', $urlPath->path, route('admin.blocks.edit', $urlPath));
 
         return back()->with('status', 'Page content saved.');
     }

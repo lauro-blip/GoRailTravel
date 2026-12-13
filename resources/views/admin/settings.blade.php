@@ -1,7 +1,6 @@
 @extends('admin.layout')
 @section('title', 'Settings')
 @section('content')
-    <h1 class="mb-4 text-2xl font-bold text-navy">Settings</h1>
     <form method="post" action="{{ route('admin.settings.update') }}" class="adm-card max-w-2xl space-y-3">
         @csrf @method('put')
         @foreach ($fields as $key => [$label])
@@ -18,4 +17,21 @@
         <label class="adm-label">Repeat new password<input class="adm-input" type="password" name="password_confirmation" autocomplete="new-password" required></label>
         <button class="adm-btn">Change password</button>
     </form>
+    @php($tfUser = auth('admin')->user())
+    <section class="adm-card mt-6 max-w-2xl space-y-3" aria-labelledby="tf-h">
+        <h2 id="tf-h" class="font-bold text-navy">Two-factor sign-in</h2>
+        @if ($tfUser->hasTwoFactor())
+            <p class="text-sm"><span class="adm-pill bg-green-100 text-green-900">On</span> A code from your authenticator app is needed at every sign-in. {{ count($tfUser->two_factor_recovery_codes ?? []) }} recovery codes left.</p>
+            <form method="post" action="{{ route('admin.two-factor.regenerate') }}" class="flex flex-wrap items-end gap-3">
+                @csrf
+                <label class="adm-label">Current password<input class="adm-input" type="password" name="current_password" autocomplete="current-password" required></label>
+                <button class="adm-btn-light">Make new recovery codes</button>
+                <button class="adm-btn-light text-red-700" formaction="{{ route('admin.two-factor.disable') }}" name="_method" value="DELETE" onclick="return confirm('Turn two-factor sign-in off?')">Turn off</button>
+            </form>
+        @else
+            <p class="text-sm text-muted">Add a second step at sign-in: a 6-digit code from an authenticator app on your phone. Strongly recommended, because this area holds customer details.</p>
+            <a class="adm-btn" href="{{ route('admin.two-factor.setup') }}">Set up</a>
+        @endif
+        @if ($tfUser->last_login_at)<p class="text-xs text-muted">Last sign-in: {{ $tfUser->last_login_at->format('j M Y H:i') }}@if ($tfUser->last_login_ip) from {{ $tfUser->last_login_ip }}@endif</p>@endif
+    </section>
 @endsection

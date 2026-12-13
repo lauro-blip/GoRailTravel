@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title', 'Enquiry #'.$enquiry->id)
+@section('heading', $enquiry->first_name.' '.$enquiry->last_name.' #'.$enquiry->id)
 @section('content')
-    <h1 class="mb-4 text-2xl font-bold text-navy">{{ $enquiry->first_name }} {{ $enquiry->last_name }} <span class="text-base font-normal text-muted">#{{ $enquiry->id }}</span></h1>
     <div class="grid gap-4 lg:grid-cols-[2fr_1fr]">
         <div class="space-y-4">
             @php

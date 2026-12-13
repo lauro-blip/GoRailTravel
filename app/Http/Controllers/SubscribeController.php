@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Subscriber;
+use App\Support\Activity;
 use App\Services\Recaptcha;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,10 +32,13 @@ class SubscribeController extends Controller
         }
 
         // The same answer whether or not the address was already on the list.
-        Subscriber::firstOrCreate(
+        $subscriber = Subscriber::firstOrCreate(
             ['email' => mb_strtolower($request->string('newsletter_email')->trim())],
             ['page_url' => mb_substr((string) url()->previous(), 0, 2000), 'ip_address' => $request->ip()],
         );
+        if ($subscriber->wasRecentlyCreated) {
+            Activity::log('website', 'received', 'New newsletter sign-up: '.$subscriber->email, $subscriber->email, route('admin.subscribers.index'));
+        }
 
         return $done();
     }

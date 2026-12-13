@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Subscriber;
+use App\Support\Activity;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -18,8 +20,18 @@ class SubscriberController extends Controller
     public function destroy(Subscriber $subscriber): RedirectResponse
     {
         $subscriber->delete();
+        Activity::log('website', 'deleted', 'Removed newsletter address '.$subscriber->email, $subscriber->email);
 
         return back()->with('status', 'Removed.');
+    }
+
+    public function bulk(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['ids' => ['required', 'array', 'min:1', 'max:500'], 'ids.*' => ['integer'], 'action' => ['required', 'in:delete']]);
+        $count = Subscriber::whereKey($data['ids'])->delete();
+        Activity::log('website', 'deleted', 'Bulk: removed '.$count.' newsletter addresses');
+
+        return back()->with('status', $count.' removed.');
     }
 
     public function export(): StreamedResponse

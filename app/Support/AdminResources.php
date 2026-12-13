@@ -32,6 +32,13 @@ class AdminResources
                 'model' => Models\Package::class, 'label' => 'Packages', 'title' => 'title', 'url' => '/package/',
                 'columns' => ['duration_days' => 'Days', 'price' => 'Price'],
                 'toggles' => ['is_published' => 'Published', 'is_featured' => 'Featured', 'is_trending' => 'Trending', 'is_special_offer' => 'Offer'],
+                'groups' => [
+                    'Overview' => ['title', 'slug', 'summary', 'description'],
+                    'Trip facts' => ['duration_days', 'nights', 'start_city', 'end_city', 'route', 'train_class', 'meals'],
+                    'Pricing and proof' => ['price', 'original_price', 'currency', 'discount_verified_at', 'review_count', 'booked_count', 'counts_verified_at'],
+                    'Tour content' => ['highlights', 'overnights', 'includes', 'excludes', 'train_details', 'map'],
+                    'Gallery' => ['gallery'],
+                ],
                 'fields' => [
                     'title' => ['text', 'Title', 'required'],
                     'slug' => ['text', 'Slug', 'required'],

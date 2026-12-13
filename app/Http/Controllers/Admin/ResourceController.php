@@ -7,6 +7,7 @@ use App\Models\Package;
 use App\Models\Redirect;
 use App\Models\UrlPath;
 use App\Services\ImageStore;
+use App\Support\Activity;
 use App\Support\AdminResources;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
@@ -65,7 +66,7 @@ class ResourceController extends Controller
         $config = AdminResources::get($resource);
         $record = $this->save($request, $config, new $config['model']);
 
-        return redirect()->route('admin.resource.edit', [$resource, $record->getKey()])->with('status', 'Created.');
+        return redirect()->route('admin.resource.edit', [$resource, $record->getKey()])->with('status', $this->saidWhat($request, $config, 'Created.'));
     }
 
     public function update(Request $request, string $resource, int $id): RedirectResponse
@@ -73,7 +74,69 @@ class ResourceController extends Controller
         $config = AdminResources::get($resource);
         $this->save($request, $config, $this->query($config)->findOrFail($id));
 
-        return redirect()->route('admin.resource.edit', [$resource, $id])->with('status', 'Saved.');
+        return redirect()->route('admin.resource.edit', [$resource, $id])->with('status', $this->saidWhat($request, $config, 'Saved.'));
+    }
+
+    /** The field that makes a record public, if it has one. */
+    private function publishField(array $config): ?string
+    {
+        return collect(['is_published', 'is_active'])->first(fn ($key) => isset($config['fields'][$key]));
+    }
+
+    private function saidWhat(Request $request, array $config, string $default): string
+    {
+        if (! $this->publishField($config)) {
+            return $default;
+        }
+
+        return match ($request->input('intent')) {
+            'draft' => 'Saved as a draft. It is not visible on the website.',
+            'publish' => 'Saved and published.',
+            default => $default,
+        };
+    }
+
+    /**
+     * Shows the public page as it would look with the form's current, unsaved values.
+     * The change is made inside a transaction that is always rolled back, so nothing is kept.
+     */
+    public function preview(Request $request, string $resource, ?int $id = null)
+    {
+        $config = AdminResources::get($resource);
+        abort_unless(isset($config['url']), 404);
+
+        $original = app('request');
+        DB::beginTransaction();
+        try {
+            $record = $id ? $this->query($config)->findOrFail($id) : new $config['model'];
+            $record = $this->save($request, $config, $record);
+            if ($field = $this->publishField($config)) {
+                $record->forceFill([$field => true])->save();
+            }
+            $path = $record->fresh()->load('urlPaths')->path();
+            abort_unless($path, 404);
+
+            $sub = Request::create($path, 'GET');
+            $sub->setLaravelSession($original->session());
+            app()->instance('request', $sub);
+            $page = app(\App\Http\Controllers\ContentController::class)($sub);
+            $html = $page instanceof \Symfony\Component\HttpFoundation\Response ? (string) $page->getContent() : (string) $page;
+        } catch (ValidationException $e) {
+            DB::rollBack();
+            app()->instance('request', $original);
+
+            return response()->view('admin.preview-error', ['errors' => collect($e->errors())->flatten()], 422);
+        } finally {
+            if (DB::transactionLevel() > 0) {
+                DB::rollBack();
+            }
+            app()->instance('request', $original);
+        }
+
+        $banner = '<div style="position:fixed;z-index:99999;left:0;right:0;bottom:0;background:#051e34;color:#fff;font:600 14px/1.3 system-ui,sans-serif;padding:10px 16px;text-align:center;border-top:3px solid #ff8921">Preview of your unsaved changes. Nothing has been saved or published. Close this tab to go back to editing.</div>';
+        $html = preg_replace('#</body>#i', $banner.'</body>', $html, 1) ?: $html.$banner;
+
+        return response($html)->withHeaders(['X-Robots-Tag' => 'noindex, nofollow', 'Cache-Control' => 'no-store, private']);
     }
 
     private function save(Request $request, array $config, Model $record): Model
@@ -139,10 +202,18 @@ class ResourceController extends Controller
             }
             $values[$name] = $value;
         }
+        if (($field = $this->publishField($config)) && in_array($request->input('intent'), ['draft', 'publish'], true)) {
+            $values[$field] = $request->input('intent') === 'publish';
+        } elseif ($field && ! $request->has($field)) {
+            // Pressing Enter in a field must not publish or hide anything.
+            $values[$field] = $record->exists ? (bool) $record->{$field} : false;
+        }
 
         return DB::transaction(function () use ($record, $values, $relations, $config, $request) {
             $isNew = ! $record->exists;
-            $record->forceFill($values)->save();
+            $record->forceFill($values);
+            $changes = $isNew ? [] : Activity::diff($record);
+            $record->save();
 
             foreach ($relations as $name => $ids) {
                 $record->{$name}()->sync($ids);
@@ -153,9 +224,19 @@ class ResourceController extends Controller
             if ($record instanceof Package && $request->has('days')) {
                 $this->saveItinerary($request, $record);
             }
+            $this->record($request->route('resource'), $config, $record, $isNew ? 'created' : 'updated', $changes);
 
             return $record;
         });
+    }
+
+    private function record(string $resource, array $config, Model $record, string $action, array $changes = []): void
+    {
+        $title = (string) ($record->{$config['title']} ?? '#'.$record->getKey());
+        $what = Str::singular($config['label']);
+        Activity::log('content', $action, ($action === 'created' ? 'Added ' : ($action === 'deleted' ? 'Deleted ' : 'Edited ')).Str::lower($what).' "'.Str::limit($title, 80).'"'
+            .($changes ? ' ('.implode(', ', array_slice(array_keys($changes), 0, 6)).')' : ''), $title,
+            $action === 'deleted' ? null : route('admin.resource.edit', [$resource, $record->getKey()]), $changes);
     }
 
     private function upload(Request $request, string $name): ?string
@@ -238,6 +319,9 @@ class ResourceController extends Controller
         abort_unless(isset($config['toggles'][$field]), 404);
         $record = $this->query($config)->findOrFail($id);
         $record->forceFill([$field => ! $record->{$field}])->save();
+        $title = (string) ($record->{$config['title']} ?? '#'.$id);
+        Activity::log('content', 'updated', 'Switched '.$config['toggles'][$field].' '.($record->{$field} ? 'on' : 'off').' for "'.Str::limit($title, 80).'"', $title,
+            route('admin.resource.edit', [$resource, $id]), [$field => ['from' => $record->{$field} ? 'No' : 'Yes', 'to' => $record->{$field} ? 'Yes' : 'No']]);
 
         return back();
     }
@@ -248,6 +332,8 @@ class ResourceController extends Controller
         foreach ($request->validate(['order' => ['required', 'array'], 'order.*' => ['nullable', 'integer', 'min:0']])['order'] as $id => $order) {
             $this->query($config)->whereKey($id)->update(['sort_order' => $order ?? 0]);
         }
+
+        Activity::log('content', 'updated', 'Saved the order of '.Str::lower($config['label']));
 
         return back()->with('status', 'Order saved.');
     }
@@ -276,7 +362,37 @@ class ResourceController extends Controller
             return $copy;
         });
 
+        Activity::log('content', 'created', 'Copied package "'.Str::limit($original->title, 80).'" (unpublished)', $copy->title, route('admin.resource.edit', ['packages', $copy->id]));
+
         return redirect()->route('admin.resource.edit', ['packages', $copy->id])->with('status', 'Copied. It is unpublished.');
+    }
+
+    /** Delete, or switch a Yes/No field, for every ticked row at once. */
+    public function bulk(Request $request, string $resource): RedirectResponse
+    {
+        $config = AdminResources::get($resource);
+        $data = $request->validate(['ids' => ['required', 'array', 'min:1', 'max:200'], 'ids.*' => ['integer'], 'action' => ['required', 'string', 'max:60']]);
+        $records = $this->query($config)->whereKey($data['ids'])->get();
+
+        if ($data['action'] === 'delete') {
+            DB::transaction(fn () => $records->each(function ($record) {
+                if (method_exists($record, 'urlPaths')) {
+                    $record->urlPaths()->delete();
+                }
+                $record->delete();
+            }));
+            $message = $records->count().' deleted.';
+        } elseif (preg_match('/^set:([a-z_]+):([01])$/', $data['action'], $m) && isset($config['toggles'][$m[1]])) {
+            $records->each(fn ($record) => $record->forceFill([$m[1] => (bool) $m[2]])->save());
+            $message = $records->count().' updated: '.$config['toggles'][$m[1]].' '.($m[2] ? 'on' : 'off').'.';
+        } else {
+            abort(422, 'Unknown action.');
+        }
+
+        $titles = $records->map(fn ($r) => (string) ($r->{$config['title']} ?? '#'.$r->getKey()))->take(8)->implode('; ');
+        Activity::log('content', $data['action'] === 'delete' ? 'deleted' : 'updated', 'Bulk: '.Str::lower($message).' ('.$config['label'].')', Str::limit($titles, 240, '…'));
+
+        return back()->with('status', $message);
     }
 
     public function destroy(string $resource, int $id): RedirectResponse
@@ -290,6 +406,7 @@ class ResourceController extends Controller
             }
             $record->delete();
         });
+        $this->record($resource, $config, $record, 'deleted');
 
         return redirect()->route('admin.resource.index', $resource)->with('status', 'Deleted.');
     }

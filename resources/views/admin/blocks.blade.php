@@ -1,7 +1,7 @@
 @extends('admin.layout')
 @section('title', 'Page content')
+@section('heading', 'Page content')
 @section('content')
-    <h1 class="mb-1 text-2xl font-bold text-navy">Page content</h1>
     <p class="mb-4 text-sm"><a class="text-blue underline" href="{{ $row->path }}" target="_blank">{{ $row->path }}</a> · The first block is the picture banner at the top.</p>
     <form method="post" action="{{ route('admin.blocks.update', $row) }}" class="space-y-4">
         @csrf @method('put')

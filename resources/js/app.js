@@ -2,6 +2,65 @@ import Alpine from 'alpinejs';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+/** Visual editor for admin HTML fields. Keeps the original markup, with a Source switch for anything unusual. */
+Alpine.data('wysiwyg', () => ({
+    source: false,
+    init() { this.$nextTick(() => this.pull(true)); },
+    area() { return this.$refs.area; },
+    box() { return this.$refs.src; },
+    pull(force = false) {
+        if (this.source || (!force && document.activeElement === this.area())) return;
+        if (this.area().innerHTML !== this.box().value) this.area().innerHTML = this.box().value;
+    },
+    push() {
+        const html = this.area().innerHTML.replace(/^(<p><br><\/p>|<br>)$/, '');
+        if (this.box().value !== html) {
+            this.box().value = html;
+            this.box().dispatchEvent(new Event('input', { bubbles: true }));
+        }
+    },
+    cmd(name, value = null) {
+        this.area().focus();
+        document.execCommand(name, false, value);
+        this.push();
+    },
+    block(event) { if (event.target.value) this.cmd('formatBlock', event.target.value); event.target.value = ''; },
+    link() {
+        const url = window.prompt('Link address (https://…)');
+        if (url) this.cmd('createLink', url);
+    },
+    paste(event) {
+        // Paste as text so Word or web styles don't leak in.
+        event.preventDefault();
+        document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+    },
+    toggleSource() {
+        if (this.source) { this.source = false; this.$nextTick(() => this.pull(true)); }
+        else { this.push(); this.source = true; }
+    },
+}));
+
+/** Admin lists: tick rows, tick all on the page, and a bar of actions appears. */
+Alpine.data('bulkSelect', () => ({
+    sel: 0,
+    boxes() { return [...this.$root.querySelectorAll('input[name="ids[]"]')]; },
+    refresh() {
+        const boxes = this.boxes();
+        this.sel = boxes.filter((box) => box.checked).length;
+        const all = this.$root.querySelector('[data-select-all]');
+        if (all) {
+            all.checked = boxes.length > 0 && this.sel === boxes.length;
+            all.indeterminate = this.sel > 0 && this.sel < boxes.length;
+        }
+    },
+    toggleAll(event) { this.boxes().forEach((box) => { box.checked = event.target.checked; }); this.refresh(); },
+    clear() { this.boxes().forEach((box) => { box.checked = false; }); this.refresh(); },
+    confirmAction(event) {
+        const action = event.target.elements.action.value;
+        if (action === 'delete' && !window.confirm(`Delete ${this.sel} selected? This cannot be undone.`)) event.preventDefault();
+    },
+}));
+
 /** Arrow buttons for a scroll-snap row. Swiping and keyboard scrolling work without it. */
 Alpine.data('carousel', () => ({
     move(direction) {
