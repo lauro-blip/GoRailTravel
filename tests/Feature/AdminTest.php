@@ -68,7 +68,7 @@ class AdminTest extends TestCase
         $this->actingAs($this->admin(), 'admin');
         $enquiry = $this->enquiry(['answers' => ['flexible_dates' => '1']]);
 
-        foreach (['/admin', '/admin/enquiries', "/admin/enquiries/{$enquiry->id}", '/admin/settings', '/admin/media', '/admin/history', '/admin/trust', '/admin/ghl', '/admin/sheets', '/admin/users', '/admin/users/create'] as $url) {
+        foreach (['/admin', '/admin/enquiries', "/admin/enquiries/{$enquiry->id}", '/admin/settings', '/admin/media', '/admin/history', '/admin/trust', '/admin/ghl', '/admin/sheets', '/admin/users', '/admin/users/create', '/admin/menus', '/admin/menus?menu=footer_quick', '/admin/menus?tab=locations'] as $url) {
             $this->get($url)->assertOk();
         }
         foreach (AdminResources::all() as $key => $config) {
@@ -278,13 +278,13 @@ class AdminTest extends TestCase
         $me = $this->admin();
         $this->actingAs($me, 'admin');
 
-        $this->post('/admin/users', ['name' => 'Sam', 'email' => 'sam@example.test', 'password' => 'short'])->assertSessionHasErrors('password');
-        $this->post('/admin/users', ['name' => 'Sam', 'email' => 'sam@example.test', 'password' => 'a-long-secret-phrase'])->assertRedirect(route('admin.users.index'));
+        $this->post('/admin/users', ['name' => 'Sam', 'email' => 'sam@example.test', 'role' => 'editor', 'password' => 'short'])->assertSessionHasErrors('password');
+        $this->post('/admin/users', ['name' => 'Sam', 'email' => 'sam@example.test', 'role' => 'editor', 'password' => 'a-long-secret-phrase'])->assertRedirect(route('admin.users.index'));
         $sam = AdminUser::where('email', 'sam@example.test')->firstOrFail();
         $this->assertTrue(\Illuminate\Support\Facades\Hash::check('a-long-secret-phrase', $sam->password));
 
         // A blank password keeps the old one.
-        $this->put("/admin/users/{$sam->id}", ['name' => 'Samantha', 'email' => 'sam@example.test', 'password' => ''])->assertRedirect();
+        $this->put("/admin/users/{$sam->id}", ['name' => 'Samantha', 'email' => 'sam@example.test', 'role' => 'editor', 'password' => ''])->assertRedirect();
         $this->assertSame('Samantha', $sam->fresh()->name);
         $this->assertTrue(\Illuminate\Support\Facades\Hash::check('a-long-secret-phrase', $sam->fresh()->password));
 
@@ -376,5 +376,120 @@ class AdminTest extends TestCase
 
         $this->put("/admin/packages/{$package->id}", $base + ['intent' => 'publish']);
         $this->assertTrue($package->fresh()->is_published);
+    }
+
+    private function menuRow(array $over = []): array
+    {
+        return array_merge(['id' => null, 'depth' => 0, 'label' => 'Item', 'url' => '/x/', 'description' => '', 'image' => '', 'icon' => '', 'layout' => '', 'content' => '', 'panel_heading' => '', 'panel_accent' => '', 'panel_text' => '', 'panel_image' => '', 'new_tab' => false, 'is_visible' => true, 'badge_text' => '', 'badge_color' => 'orange', 'mobile_display' => 'list'], $over);
+    }
+
+    public function test_the_menu_builder_saves_structure_mega_menus_and_keeps_scripts_out(): void
+    {
+        $this->actingAs($this->admin(), 'admin');
+        $this->get('/admin/menus')->assertOk()->assertSee('Add menu items')->assertSee('Enable mega menu')->assertSee('Mega menu layout')->assertSee('Megamenu Enabled')->assertSee('Edit Mega-Menu Content');
+
+        $existing = \App\Models\MenuItem::where('menu', 'primary')->whereNull('parent_id')->orderBy('sort_order')->first();
+        $rows = [
+            $this->menuRow(['id' => $existing->id, 'label' => $existing->label, 'url' => $existing->url]),
+            $this->menuRow(['label' => 'Rail Deals', 'url' => '', 'layout' => 'custom', 'badge_text' => 'New', 'badge_color' => 'blue', 'mobile_display' => 'content', 'content' => '<h2>Hi</h2><script>alert(1)</script><p onclick="x()">Go <a href="javascript:alert(1)">now</a></p>']),
+            $this->menuRow(['label' => 'Cards', 'layout' => 'cards', 'panel_heading' => 'Big idea', 'panel_text' => 'Words']),
+            $this->menuRow(['label' => 'Child', 'depth' => 1, 'url' => 'https://example.test/', 'new_tab' => true]),
+            $this->menuRow(['label' => 'Secret', 'depth' => 0, 'is_visible' => false]),
+        ];
+        $this->put('/admin/menus/primary', ['payload' => json_encode($rows)])->assertRedirect()->assertSessionHas('status');
+
+        $items = \App\Models\MenuItem::where('menu', 'primary')->orderBy('sort_order')->get();
+        $this->assertSame(5, $items->count());
+        $this->assertSame($existing->id, $items[0]->id);
+        $custom = $items[1];
+        $this->assertSame('custom', $custom->layout);
+        $this->assertStringNotContainsString('<script', $custom->content);
+        $this->assertStringNotContainsString('onclick', $custom->content);
+        $this->assertStringNotContainsString('javascript:', $custom->content);
+        $this->assertSame($items[2]->id, $items[3]->parent_id);
+        $this->assertTrue($items[3]->new_tab);
+        $this->assertSame('Big idea', $items[2]->panel_heading);
+
+        $page = $this->get('/')->getContent();
+        $this->assertStringContainsString('Rail Deals', $page);
+        $this->assertStringContainsString('<h2>Hi</h2>', $page);
+        $this->assertStringContainsString('Big idea', $page);
+        $this->assertStringNotContainsString('Secret', $page);
+        $this->assertStringContainsString('>New</span>', $page);
+        $this->assertSame('content', $custom->mobile_display);
+        $this->assertSame('blue', $custom->badge_color);
+        $this->assertSame('list', $items[2]->mobile_display);
+        $this->assertStringContainsString('target="_blank"', $page);
+        $this->assertDatabaseHas('activity_logs', ['category' => 'website']);
+
+        // Too deep, a bad link, and a footer menu that cannot nest are all refused and nothing changes.
+        $before = \App\Models\MenuItem::count();
+        $this->put('/admin/menus/primary', ['payload' => json_encode([$this->menuRow(), $this->menuRow(['depth' => 2])])])->assertSessionHasErrors('payload');
+        $this->put('/admin/menus/primary', ['payload' => json_encode([$this->menuRow(['url' => 'javascript:alert(1)'])])])->assertSessionHasErrors('payload');
+        $this->put('/admin/menus/footer_quick', ['payload' => json_encode([$this->menuRow(), $this->menuRow(['depth' => 1])])])->assertSessionHasErrors('payload');
+        $this->assertSame($before, \App\Models\MenuItem::count());
+    }
+
+    public function test_editors_can_edit_content_and_menus_but_not_customer_data_or_settings(): void
+    {
+        $editor = AdminUser::create(['name' => 'Ed', 'email' => 'ed@example.test', 'password' => 'a-long-secret-phrase', 'role' => 'editor']);
+        $this->actingAs($editor, 'admin');
+
+        foreach (['/admin', '/admin/menus', '/admin/packages', '/admin/pages', '/admin/media', '/admin/settings'] as $url) {
+            $this->get($url)->assertOk();
+        }
+        foreach (['/admin/enquiries', '/admin/subscribers', '/admin/history', '/admin/users', '/admin/trust', '/admin/ghl', '/admin/sheets'] as $url) {
+            $this->get($url)->assertForbidden();
+        }
+        $this->put('/admin/settings', ['phone' => '1'])->assertForbidden();
+        $this->get('/admin')->assertDontSee('Enquiries');
+        $this->put('/admin/menus/footer_quick', ['payload' => json_encode([$this->menuRow()])])->assertRedirect();
+
+        // The last admin can never be demoted or deleted.
+        $admin = $this->admin();
+        $this->actingAs($admin, 'admin');
+        $this->put("/admin/users/{$admin->id}", ['name' => $admin->name, 'email' => $admin->email, 'role' => 'editor', 'password' => ''])->assertSessionHasErrors('role');
+        $this->assertSame('admin', $admin->fresh()->role);
+    }
+
+    public function test_the_mega_menu_page_builder_saves_widgets_and_renders_them_safely(): void
+    {
+        $this->actingAs($this->admin(), 'admin');
+        $package = \App\Models\Package::query()->where('is_published', true)->firstOrFail();
+        $builder = ['rows' => [
+            ['cols' => [
+                ['span' => 4, 'widgets' => [
+                    ['type' => 'heading', 'text' => 'Plan <b>your</b> trip', 'size' => 'lg', 'color' => 'orange', 'url' => 'javascript:alert(1)'],
+                    ['type' => 'text', 'html' => '<p onclick="x()">Hello <script>alert(1)</script><a href="javascript:alert(2)">bad</a> <a href="/about-us/">good</a></p>'],
+                    ['type' => 'button', 'label' => 'Book now', 'url' => '/contact-us/', 'style' => 'solid'],
+                    ['type' => 'evil', 'html' => '<script>alert(3)</script>'],
+                ]],
+                ['span' => 8, 'widgets' => [
+                    ['type' => 'links', 'title' => 'Popular', 'source' => 'manual', 'items' => [['label' => 'Scotland trains', 'url' => '/regions/', 'description' => 'Lochs']]],
+                    ['type' => 'tours', 'title' => 'Featured', 'ids' => [$package->id, 999999]],
+                    ['type' => 'promo', 'heading' => 'Big promo', 'image' => 'javascript:alert(4)', 'label' => 'Go', 'url' => '/x/'],
+                ]],
+            ]],
+        ]];
+        $rows = [$this->menuRow(['label' => 'Builder menu', 'url' => '', 'layout' => 'builder', 'builder' => $builder, 'mobile_display' => 'content'])];
+        $this->put('/admin/menus/primary', ['payload' => json_encode($rows)])->assertRedirect()->assertSessionHas('status');
+
+        $item = \App\Models\MenuItem::where('menu', 'primary')->firstOrFail();
+        $saved = $item->builder;
+        $this->assertCount(3, $saved['rows'][0]['cols'][0]['widgets']);
+        $this->assertSame('', $saved['rows'][0]['cols'][0]['widgets'][0]['url']);
+        $this->assertSame('Plan your trip', $saved['rows'][0]['cols'][0]['widgets'][0]['text']);
+        $this->assertSame([$package->id, 999999], $saved['rows'][0]['cols'][1]['widgets'][1]['ids']);
+        $this->assertSame('', $saved['rows'][0]['cols'][1]['widgets'][2]['image']);
+
+        $page = $this->get('/')->getContent();
+        $this->assertStringContainsString('Plan your trip', $page);
+        $this->assertStringContainsString('Scotland trains', $page);
+        $this->assertStringContainsString($package->title, $page);
+        $this->assertStringContainsString('Big promo', $page);
+        $this->assertStringContainsString('href="/about-us/"', $page);
+        $this->assertStringNotContainsString('javascript:', $page);
+        $this->assertStringNotContainsString('alert(1)', $page);
+        $this->assertStringNotContainsString('onclick="x()"', $page);
     }
 }

@@ -34,14 +34,21 @@
     ];
     $placed = collect($sections['tours'][1])->merge($sections['stories'][1])->map(fn ($l) => $l[3])->all();
     $website = [];
-    foreach (['pages', 'menus', 'offers', 'gallery', 'partners'] as $k) {
+    foreach (['pages', 'offers', 'gallery', 'partners'] as $k) {
         if (isset($resources[$k])) { $website[] = $res($k); }
     }
+    $website[] = ['admin.menus.index', [], 'Menus', 'res-menus', 'route:admin.menus.*'];
     $website[] = ['admin.media.index', [], 'Media', 'media', 'route:admin.media.*'];
     foreach ($resources as $k => $r) {
         if (! in_array('res-'.$k, $placed, true) && ! in_array('res-'.$k, array_column($website, 3), true)) { $website[] = $res($k); }
     }
     $sections['website'][1] = $website;
+
+    // Editors work on content only: no customer data, settings, history or other admins.
+    if (! (auth('admin')->user()?->isAdmin() ?? true)) {
+        $sections['overview'][1] = [$sections['overview'][1][0]];
+        $sections['settings'] = ['Account', [['admin.settings.edit', [], 'My account', 'settings', 'route:admin.settings.edit']]];
+    }
 
     $isOn = function (string $match) {
         [$type, $value] = explode(':', $match, 2);

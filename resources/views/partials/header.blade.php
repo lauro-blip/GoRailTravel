@@ -30,12 +30,12 @@
         <nav aria-label="Main" class="hidden xl:block">
             <ul class="flex items-center gap-1 {{ $light ? '' : 'pt-4' }}">
                 @foreach ($items as $i => $item)
-                    @php($has = $item->kids->isNotEmpty())
+                    @php($has = $item->kids->isNotEmpty() || ($item->layout === 'custom' && filled($item->content)) || ($item->layout === 'builder' && ! empty($item->builder['rows'])))
                     <li @pointerenter="if ($event.pointerType === 'mouse') open = {{ $has ? $i : 'null' }}">
                         <div class="flex items-center">
-                            <a href="{{ $item->url ?? '#' }}" @if (! $item->url) @click.prevent="open = {{ $i }}" @endif
+                            <a href="{{ $item->url ?? '#' }}"{!! $item->targetAttrs() !!} @if (! $item->url) @click.prevent="open = {{ $i }}" @endif
                                class="py-3 pl-2.5 text-[15px] font-semibold uppercase hover:text-orange {{ $has ? 'pr-1' : 'pr-2.5' }}"
-                               :class="open === {{ $i }} || {{ $item->url === $current ? 'true' : 'false' }} ? 'text-orange' : '{{ $ink }}'">{{ $item->label }}</a>
+                               :class="open === {{ $i }} || {{ $item->url === $current ? 'true' : 'false' }} ? 'text-orange' : '{{ $ink }}'">@if ($item->icon)<x-icon :name="$item->icon" class="mr-1 inline size-4 align-[-2px]" />@endif{{ $item->label }}@if ($item->badge_text)<span class="ml-1.5 inline-block rounded-full px-1.5 py-0.5 align-middle text-[10px] font-bold normal-case leading-none {{ $item->badgeClasses() }}">{{ $item->badge_text }}</span>@endif</a>
                             @if ($has)
                                 <button type="button" class="py-3 pr-2.5 {{ $ink }}" aria-label="Show {{ $item->label }} menu"
                                         :aria-expanded="open === {{ $i }}" @click="open = $event.pointerType !== 'mouse' && open === {{ $i }} ? null : {{ $i }}">
@@ -54,10 +54,10 @@
     </div>
 
     @foreach ($items as $i => $item)
-        @if ($item->kids->isNotEmpty())
+        @if ($item->kids->isNotEmpty() || ($item->layout === 'custom' && filled($item->content)) || ($item->layout === 'builder' && ! empty($item->builder['rows'])))
             <div x-cloak x-show="open === {{ $i }}" x-transition.opacity.duration.150ms
                  class="absolute inset-x-0 top-full hidden max-h-[calc(100vh-90px)] overflow-y-auto border-t border-white/10 bg-navy text-white shadow-2xl xl:block">
-                @include('partials.menu.'.match ($item->icon) { 'destinations' => 'destinations', 'columns' => 'columns', default => 'cards' }, ['item' => $item])
+                @include('partials.menu.'.(array_key_exists((string) $item->layout, \App\Models\MenuItem::LAYOUTS) ? $item->layout : 'dropdown'), ['item' => $item])
             </div>
         @endif
     @endforeach

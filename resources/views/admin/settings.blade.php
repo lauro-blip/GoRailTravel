@@ -1,6 +1,7 @@
 @extends('admin.layout')
 @section('title', 'Settings')
 @section('content')
+    @if (auth('admin')->user()->isAdmin())
     <form method="post" action="{{ route('admin.settings.update') }}" class="adm-card max-w-2xl space-y-3">
         @csrf @method('put')
         @foreach ($fields as $key => [$label])
@@ -9,6 +10,9 @@
         <button class="adm-btn">Save settings</button>
     </form>
     <p class="mt-3 max-w-2xl text-sm text-muted">API keys (reCAPTCHA, GoHighLevel) are kept in the server's .env file, not here.</p>
+    @else
+        <p class="max-w-2xl text-sm text-muted">Signed in as {{ auth('admin')->user()->name }} (editor). Site settings are for admins; you can change your own password and two-factor sign-in here.</p>
+    @endif
     <form method="post" action="{{ route('admin.password.update') }}" class="adm-card mt-6 max-w-2xl space-y-3">
         @csrf @method('put')
         <h2 class="font-bold text-navy">Change your password</h2>

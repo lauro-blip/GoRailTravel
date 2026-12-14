@@ -16,7 +16,7 @@
                 <p class="text-xl font-bold">{{ $heading }}</p>
                 <ul class="mt-4 space-y-3">
                     @foreach ($menus->get($menu, collect()) as $link)
-                        <li><a href="{{ $link->url }}" class="font-medium hover:text-orange">{{ $link->label }}</a></li>
+                        <li><a href="{{ $link->url }}" class="inline-block py-1 font-medium hover:text-orange">{{ $link->label }}</a></li>
                     @endforeach
                 </ul>
             </nav>

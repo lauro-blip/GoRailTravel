@@ -21,6 +21,10 @@ class DashboardController extends Controller
 
     public function __invoke(Request $request): View
     {
+        if (! $request->user('admin')->isAdmin()) {
+            return view('admin.editor-home');
+        }
+
         $range = in_array((int) $request->query('range'), self::RANGES, true) ? (int) $request->query('range') : 30;
         $from = now()->subDays($range - 1)->startOfDay();
         $prevFrom = $from->copy()->subDays($range);

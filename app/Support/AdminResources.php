@@ -143,16 +143,6 @@ class AdminResources
             'gallery' => ['model' => Models\GalleryItem::class, 'label' => 'Gallery', 'title' => 'title', 'toggles' => ['is_published' => 'Published'], 'fields' => [
                 'title' => ['text', 'Caption', 'required'], 'image' => ['image', 'Image'], 'url' => ['text', 'Link'],
             ] + $published],
-            'menus' => ['model' => Models\MenuItem::class, 'label' => 'Menus', 'title' => 'label', 'columns' => ['menu' => 'Menu', 'url' => 'Link'], 'fields' => [
-                'menu' => ['text', 'Menu', 'required'],
-                'parent_id' => ['select', 'Parent item', fn () => Models\MenuItem::orderBy('menu')->orderBy('label')->get()->mapWithKeys(fn ($i) => [$i->id => "{$i->menu}: {$i->label} #{$i->id}"])->all()],
-                'label' => ['text', 'Label', 'required'],
-                'description' => ['text', 'Description'],
-                'url' => ['text', 'Link'],
-                'image' => ['image', 'Image'],
-                'icon' => ['text', 'Icon'],
-                'sort_order' => ['number', 'Order'],
-            ]],
             'redirects' => ['model' => Models\Redirect::class, 'label' => 'Redirects', 'title' => 'from_path', 'columns' => ['to_path' => 'To'], 'fields' => [
                 'from_path' => ['text', 'From (e.g. /old-page/)', 'required'],
                 'to_path' => ['text', 'To', 'required'],

@@ -1,11 +1,11 @@
-<div class="mx-auto grid max-w-[1330px] grid-cols-3 gap-10 px-10 py-6">
+<div class="mx-auto grid max-w-[1320px] grid-cols-3 gap-10 px-4 py-6">
     @foreach ($item->kids as $group)
         <div>
             @include('partials.menu.head', ['group' => $group])
             <ul class="mt-6">
                 @foreach ($group->kids as $link)
                     <li class="border-b border-white/30 last:border-0">
-                        <a href="{{ $link->url }}" class="group flex items-center gap-7 py-3">
+                        <a href="{{ $link->url }}"{!! $link->targetAttrs() !!} class="group flex items-center gap-7 py-3">
                             @if ($link->image)
                                 <x-img :src="$link->image" class="h-[50px] w-[88px] rounded-md object-cover" />
                             @else

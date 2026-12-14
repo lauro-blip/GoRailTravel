@@ -90,6 +90,8 @@ class HomeSeeder extends Seeder
     private function menu(string $menu, array $items, ?int $parent = null): void
     {
         foreach ($items as $order => $item) {
+            // The top-level mega menu layout was kept in "icon" in the imported data.
+            $layout = ! $parent && in_array($item['icon'] ?? null, ['destinations', 'columns', 'cards'], true) ? $item['icon'] : null;
             $row = MenuItem::create([
                 'menu' => $menu,
                 'parent_id' => $parent,
@@ -97,7 +99,12 @@ class HomeSeeder extends Seeder
                 'url' => $item['url'] ?? null,
                 'description' => $item['description'] ?? null,
                 'image' => $item['image'] ?? null,
-                'icon' => $item['icon'] ?? null,
+                'icon' => $layout ? null : ($item['icon'] ?? null),
+                'layout' => $layout,
+                'panel_heading' => $layout === 'cards' ? 'Extraordinary Rail journeys.' : null,
+                'panel_accent' => $layout === 'cards' ? 'Unforgettable Rail experiences.' : null,
+                'panel_text' => $layout === 'cards' ? 'Curated Rail adventures to the world’s most breathtaking Rail destinations.' : null,
+                'panel_image' => $layout === 'cards' && $item['label'] === 'Travel Style' ? '/images/site/menu/style-panel.webp' : null,
                 'sort_order' => $order,
             ]);
             $this->menu($menu, $item['children'] ?? [], $row->id);

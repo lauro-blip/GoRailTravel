@@ -41,6 +41,9 @@ class UserController extends Controller
     public function update(Request $request, AdminUser $user): RedirectResponse
     {
         $data = $request->validate($this->rules($user));
+        if ($user->isAdmin() && $data['role'] !== 'admin' && AdminUser::where('role', 'admin')->count() <= 1) {
+            return back()->withInput()->withErrors(['role' => 'There must always be at least one admin.']);
+        }
         $passwordChanged = filled($data['password'] ?? null);
         if (! $passwordChanged) {
             unset($data['password']);
@@ -58,7 +61,7 @@ class UserController extends Controller
         if ($user->is($request->user('admin'))) {
             return back()->withErrors(['delete' => 'You cannot delete your own account.']);
         }
-        if (AdminUser::count() <= 1) {
+        if ($user->isAdmin() && AdminUser::where('role', 'admin')->count() <= 1) {
             return back()->withErrors(['delete' => 'You cannot delete the last admin.']);
         }
         $user->delete();
@@ -72,6 +75,7 @@ class UserController extends Controller
         return [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:190', Rule::unique('admin_users', 'email')->ignore($user?->id)],
+            'role' => ['required', Rule::in(array_keys(AdminUser::ROLES))],
             'password' => [$user ? 'nullable' : 'required', 'string', Password::min(12)],
         ];
     }
