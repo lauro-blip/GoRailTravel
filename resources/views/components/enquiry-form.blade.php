@@ -44,12 +44,12 @@
                 <input class="{{ $input }}" type="text" name="{{ $name }}" autocomplete="{{ $auto }}" maxlength="100" required value="{{ $value($name) }}" @if ($mine && $errors->has($name)) aria-invalid="true" @endif>
             </label>
         @endforeach
-        <label class="{{ $label }} {{ $compact ? 'col-span-2 sm:col-span-3' : 'sm:col-span-2' }}">Email *
+        <label class="{{ $label }} {{ $compact ? 'col-span-2 sm:col-span-6' : 'sm:col-span-2' }}">Email *
             <input class="{{ $input }}" type="email" name="email" autocomplete="email" required value="{{ $value('email') }}" @if ($mine && $errors->has('email')) aria-invalid="true" @endif>
         </label>
         @if ($compact)
             @php($short_codes = ['+1' => '+1 US / CA', '+61' => '+61 AU', '+1340' => '+1 340 USVI', '+44' => '+44 UK', '+353' => '+353 IE'])
-            <div class="col-span-2 grid grid-cols-[6.75rem_1fr] gap-x-2 sm:col-span-3">
+            <div class="col-span-2 grid grid-cols-[9.5rem_1fr] gap-x-2 sm:col-span-6">
                 <label class="{{ $label }}">Code *
                     <select class="{{ $input }}" name="country_code" required>
                         @foreach (Phone::CODES as $code => $text)<option value="{{ $code }}" title="{{ $text }}" @selected($value('country_code', '+1') === $code)>{{ $short_codes[$code] ?? $text }}</option>@endforeach

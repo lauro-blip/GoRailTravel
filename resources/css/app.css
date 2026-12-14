@@ -71,7 +71,7 @@
             linear-gradient(var(--color-orange), var(--color-orange)) 0 calc(100% - 2px) / 100% 2px no-repeat,
             repeating-linear-gradient(90deg, var(--color-orange) 0 2px, transparent 2px 9px);
     }
-    .eyebrow-sub { @apply mx-auto mt-4 max-w-3xl font-display text-lg leading-relaxed text-ink; }
+    .eyebrow-sub { @apply mx-auto text-center mt-4 max-w-3xl font-display text-lg leading-relaxed text-ink; }
     .on-dark .eyebrow-sub, .bg-navy .eyebrow-sub { @apply text-white/85; }
     .headline-accent { @apply border-b-[3px] border-orange pb-0.5 font-bold italic text-orange-ink; }
     .bg-navy .eyebrow, .on-dark .eyebrow, .bg-navy .headline-accent, .on-dark .headline-accent { @apply text-orange; }

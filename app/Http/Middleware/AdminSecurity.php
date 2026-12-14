@@ -29,6 +29,10 @@ class AdminSecurity
         }
 
         $response = $next($request);
+        // Any change made here may change the public site: drop the saved copies.
+        if (! $request->isMethodSafe() && $response->getStatusCode() < 400) {
+            \App\Support\SiteCache::bump();
+        }
         $response->headers->set('Cache-Control', 'no-store, private');
         $response->headers->set('X-Frame-Options', 'DENY');
         $response->headers->set('X-Content-Type-Options', 'nosniff');

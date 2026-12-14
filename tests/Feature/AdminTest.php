@@ -492,4 +492,27 @@ class AdminTest extends TestCase
         $this->assertStringNotContainsString('alert(1)', $page);
         $this->assertStringNotContainsString('onclick="x()"', $page);
     }
+
+    public function test_public_pages_are_cached_and_admin_changes_show_straight_away(): void
+    {
+        config(['site.cache_in_tests' => true]);
+        \Illuminate\Support\Facades\Cache::flush();
+        $this->actingAs($this->admin(), 'admin');
+
+        $first = \App\Models\Package::published()->orderByDesc('is_trending')->orderBy('sort_order')->orderBy('id')->firstOrFail();
+        $this->assertStringContainsString(e($first->title), $this->get('/')->getContent());
+
+        // A direct database change is not seen while the copy is fresh...
+        $first->update(['title' => 'Renamed Behind The Back']);
+        $this->assertStringNotContainsString('Renamed Behind The Back', $this->get('/')->getContent());
+
+        // ...but any admin save drops the saved copies.
+        $v = \App\Support\SiteCache::version();
+        $this->put('/admin/settings', ['brand_name' => 'Go Rail Travel', 'phone' => '+1 555 0100'])->assertRedirect();
+        $this->assertGreaterThan($v, \App\Support\SiteCache::version());
+        $page = $this->get('/')->getContent();
+        $this->assertStringContainsString('Renamed Behind The Back', $page);
+        app()->forgetInstance(\App\View\Composers\SiteComposer::class); // the test process keeps singletons between requests; a real request starts fresh
+        $this->assertStringContainsString('+1 555 0100', $this->get('/about-us/')->getContent());
+    }
 }

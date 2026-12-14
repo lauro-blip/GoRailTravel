@@ -15,7 +15,7 @@ class SiteComposer
 
     public function compose(View $view): void
     {
-        $view->with($this->data ??= $this->load());
+        $view->with($this->data ??= \App\Support\SiteCache::remember('shared', fn () => $this->load()));
     }
 
     private function load(): array

@@ -65,6 +65,9 @@
         <h2 class="font-display text-3xl font-bold leading-tight md:text-[44px]">{{ $block['title'] }}</h2>
     </div>
 </section>
+@elseif ($cards && ! $tiles && ($block['eyebrow'] ?? null) === 'The Go Rail Difference' && ($featureBg = \App\Support\Img::url($block['bg'] ?? null)))
+    <x-feature-grid :image="$featureBg" :eyebrow="$block['eyebrow']" :title="$block['title'] ?? null" :intro="$block['subtitle'] ?? 'What to expect when you plan your rail journey with us.'"
+        :items="collect($cards)->map(fn ($c) => ['icon' => $icon($c['title']), 'title' => $c['title'], 'text' => $c['text'] ?? ''])->all()" />
 @elseif (! $empty)
 <section class="px-4 py-14 md:py-20 {{ $dark ? 'on-dark bg-navy text-white' : 'text-navy' }}" @if ($shade && (! $dark || $shaded) && preg_match('/^#[0-9A-F]{6}$/', $shade)) style="background-color: {{ $shade }}" @endif>
     <div class="mx-auto max-w-[1400px]">

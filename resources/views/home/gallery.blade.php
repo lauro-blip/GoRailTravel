@@ -16,7 +16,6 @@
                     <div class="invisible absolute inset-0 flex flex-col justify-start overflow-y-auto lg:justify-center bg-navy/90 p-5 text-white opacity-0 transition duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 sm:p-7"
                          :class="open && '!visible !opacity-100'">
                         <p class="font-display text-2xl font-bold">{{ $item->title }}</p>
-                        <p class="eyebrow mt-1 !text-xs">Tours in the area</p>
                         <ul class="mt-4 divide-y divide-white/15">
                             @foreach ($tours as $tour)
                                 <li>

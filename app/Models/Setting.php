@@ -16,6 +16,8 @@ class Setting extends Model
 
     public static function get(string $key, ?string $default = null): ?string
     {
-        return static::query()->find($key)?->value ?? $default;
+        $all = \App\Support\SiteCache::remember('settings', fn () => static::query()->pluck('value', 'key')->all());
+
+        return ($all[$key] ?? null) ?? $default;
     }
 }
