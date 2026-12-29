@@ -55,10 +55,12 @@
 
     @foreach ($items as $i => $item)
         @if ($item->kids->isNotEmpty() || ($item->layout === 'custom' && filled($item->content)) || ($item->layout === 'builder' && ! empty($item->builder['rows'])))
-            <div x-cloak x-show="open === {{ $i }}" x-transition.opacity.duration.150ms
-                 class="absolute inset-x-0 top-full hidden max-h-[calc(100vh-90px)] overflow-y-auto border-t border-white/10 bg-navy text-white shadow-2xl xl:block">
-                @include('partials.menu.'.(array_key_exists((string) $item->layout, \App\Models\MenuItem::LAYOUTS) ? $item->layout : 'dropdown'), ['item' => $item])
-            </div>
+            {{-- Each panel is built when it is opened, so the page does not carry every menu hidden. --}}
+            <template x-if="open === {{ $i }}">
+                <div class="absolute inset-x-0 top-full hidden max-h-[calc(100vh-90px)] overflow-y-auto border-t border-white/10 bg-navy text-white shadow-2xl xl:block">
+                    @include('partials.menu.'.(array_key_exists((string) $item->layout, \App\Models\MenuItem::LAYOUTS) ? $item->layout : 'dropdown'), ['item' => $item])
+                </div>
+            </template>
         @endif
     @endforeach
 
