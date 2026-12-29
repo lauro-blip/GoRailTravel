@@ -77,6 +77,10 @@
     .bg-navy .eyebrow, .on-dark .eyebrow, .bg-navy .headline-accent, .on-dark .headline-accent { @apply text-orange; }
 
     /* Horizontal, swipeable card rows driven by the "carousel" script. */
+    /* Ticket card: half-circle holes punched into the perforation, so the page shows through. */
+    .notch-top, .notch-bottom { --notch: 0.625rem; mask-composite: intersect; -webkit-mask-composite: source-in; }
+    .notch-top { mask-image: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000), radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000); -webkit-mask-image: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000), radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000); }
+    .notch-bottom { mask-image: radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000), radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000); -webkit-mask-image: radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000), radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000); }
     .track { @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth; scrollbar-width: none; }
     .track::-webkit-scrollbar { display: none; }
 

@@ -8,8 +8,8 @@
         <ul class="track pb-5" x-ref="track">
             @foreach ($countries as $country)
                 @php($url = $country->urlPaths->firstWhere('path', "/regions/western-europe/{$country->slug}/")?->path ?? $country->path())
-                <li class="slide group/card flex flex-col bg-white shadow-card transition-shadow duration-300 hover:shadow-xl">
-                    <div class="relative overflow-hidden">
+                <li class="slide group/card flex flex-col drop-shadow-[0_4px_12px_rgb(0_0_0/0.10)] transition-[filter] duration-300 hover:drop-shadow-[0_10px_22px_rgb(0_0_0/0.18)]">
+                    <div class="notch-bottom relative overflow-hidden bg-navy">
                         @if ($country->hero_image)<x-img :src="$country->hero_image" :alt="$country->name" class="h-[260px] w-full object-cover transition-transform duration-700 group-hover/card:scale-105 lg:h-[350px]" />@endif
                         <span class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-navy/85 to-transparent"></span>
                         @if ($region = $country->regions->first())
@@ -17,9 +17,7 @@
                         @endif
                         <h3 class="absolute inset-x-5 bottom-4 font-display text-3xl font-bold uppercase text-white md:text-4xl">{{ $country->name }}</h3>
                     </div>
-                    <div class="relative flex flex-1 flex-col px-5 pb-5 pt-6">
-                        <span class="absolute -top-2.5 -left-2.5 size-5 rounded-full bg-white"></span>
-                        <span class="absolute -right-2.5 -top-2.5 size-5 rounded-full bg-white"></span>
+                    <div class="notch-top relative flex flex-1 flex-col bg-white px-5 pb-5 pt-6">
                         <span class="absolute inset-x-5 top-0 border-t-2 border-dashed border-navy/15"></span>
                         <p class="text-2xl font-medium leading-snug text-navy-soft">{{ $country->tagline }}</p>
                         @if ($country->popular_cities)
