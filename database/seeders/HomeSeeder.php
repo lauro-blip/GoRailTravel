@@ -51,6 +51,7 @@ class HomeSeeder extends Seeder
                 $this->menu($menu, $items);
             }
         }
+        \App\Support\DestinationsMenu::rebuild();
 
         $home = UrlPath::with('routable')->firstWhere('path', '/')?->routable;
         if ($home && ! $home->sections) {
