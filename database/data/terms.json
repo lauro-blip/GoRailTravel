@@ -2075,13 +2075,6 @@
    "description": null
   },
   {
-   "wp_id": 115,
-   "name": "Test",
-   "slug": "test",
-   "path": "/tour-type/test/",
-   "description": null
-  },
-  {
    "wp_id": 111,
    "name": "Wales",
    "slug": "wales",
