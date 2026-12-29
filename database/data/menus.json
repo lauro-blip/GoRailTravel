@@ -601,6 +601,12 @@
        "url": "/famous-train/goldenpass-express/",
        "description": "Mountains to lakes",
        "image": "/images/site/menu/train-2.webp"
+      },
+      {
+       "label": "Jacobite Steam Train",
+       "url": "/famous-train/jacobite-steam-train/",
+       "description": "Iconic Scottish steam journey",
+       "image": "/images/site/menu/train-3.webp"
       }
      ]
     }
