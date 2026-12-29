@@ -9,7 +9,7 @@
     <div class="relative overflow-hidden">
         @if ($image)
             @if ($path)<a href="{{ $path }}" tabindex="-1" aria-hidden="true" class="block">@endif
-                <x-img :src="$image" :alt="$package->title" class="h-[260px] w-full object-cover transition-transform duration-700 group-hover/card:scale-105" />
+                <x-img :src="$image" :alt="$package->title" sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" class="h-[260px] w-full object-cover transition-transform duration-700 group-hover/card:scale-105" />
             @if ($path)</a>@endif
         @endif
         <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-navy/90 to-transparent"></span>

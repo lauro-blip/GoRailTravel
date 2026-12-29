@@ -15,6 +15,9 @@ class ImageStore
 
     private const SMALL_WIDTH = 640;
 
+    /** Between the small and full copies, for phones with sharp screens. */
+    public const MEDIUM_WIDTH = 1000;
+
     public function store(string $binary, string $name, array $attributes = []): Media
     {
         $info = @getimagesizefromstring($binary);
@@ -34,6 +37,9 @@ class ImageStore
         $variants = [];
         if ($width > self::SMALL_WIDTH) {
             $variants[self::SMALL_WIDTH] = $this->write($source, $base.'-640.webp', self::SMALL_WIDTH)[0];
+        }
+        if ($width > self::MEDIUM_WIDTH) {
+            $variants[self::MEDIUM_WIDTH] = $this->write($source, $base.'-1000.webp', self::MEDIUM_WIDTH)[0];
         }
 
         $media = Media::create(['path' => $path, 'width' => $width, 'height' => $height, 'variants' => $variants] + $attributes);

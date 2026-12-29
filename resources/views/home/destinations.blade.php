@@ -10,7 +10,7 @@
                 @php($url = $country->urlPaths->firstWhere('path', "/regions/western-europe/{$country->slug}/")?->path ?? $country->path())
                 <li class="slide group/card flex flex-col drop-shadow-[0_4px_12px_rgb(0_0_0/0.10)] transition-[filter] duration-300 hover:drop-shadow-[0_10px_22px_rgb(0_0_0/0.18)]">
                     <div class="notch-bottom relative overflow-hidden bg-navy">
-                        @if ($country->hero_image)<x-img :src="$country->hero_image" :alt="$country->name" class="h-[260px] w-full object-cover transition-transform duration-700 group-hover/card:scale-105 lg:h-[350px]" />@endif
+                        @if ($country->hero_image)<x-img :src="$country->hero_image" :alt="$country->name" sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 85vw" class="h-[260px] w-full object-cover transition-transform duration-700 group-hover/card:scale-105 lg:h-[350px]" />@endif
                         <span class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-navy/85 to-transparent"></span>
                         @if ($region = $country->regions->first())
                             <p class="absolute left-4 top-4 rounded-button bg-white/95 px-3 py-1 font-condensed text-xs font-semibold uppercase tracking-[0.18em] text-navy shadow">{{ $region->name }}</p>
