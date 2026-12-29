@@ -42,6 +42,8 @@
     [x-cloak] { display: none !important; }
     :focus-visible { outline: 3px solid var(--color-orange); outline-offset: 2px; }
     button { cursor: pointer; }
+    /* The header is fixed, so anchors and focused elements must stop below it. */
+    html { scroll-padding: 6rem 0 6rem; }
 }
 
 @layer components {
@@ -75,6 +77,8 @@
     .on-dark .eyebrow-sub, .bg-navy .eyebrow-sub { @apply text-white/85; }
     .headline-accent { @apply border-b-[3px] border-orange pb-0.5 font-bold italic text-orange-ink; }
     .bg-navy .eyebrow, .on-dark .eyebrow, .bg-navy .headline-accent, .on-dark .headline-accent { @apply text-orange; }
+    /* A white card sitting inside a navy band is a light surface again. */
+    .bg-navy .bg-white .eyebrow, .on-dark .bg-white .eyebrow, .bg-navy .bg-white .headline-accent, .on-dark .bg-white .headline-accent { @apply text-orange-ink; }
 
     /* Horizontal, swipeable card rows driven by the "carousel" script. */
     /* Ticket card: half-circle holes punched into the perforation, so the page shows through. */

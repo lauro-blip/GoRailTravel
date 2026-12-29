@@ -14,9 +14,9 @@
         @foreach (['footer_quick' => 'Quick Links', 'footer_support' => 'Supports'] as $menu => $heading)
             <nav aria-label="{{ $heading }}">
                 <p class="text-xl font-bold">{{ $heading }}</p>
-                <ul class="mt-4 space-y-3">
+                <ul class="mt-3 space-y-0.5">
                     @foreach ($menus->get($menu, collect()) as $link)
-                        <li><a href="{{ $link->url }}" class="inline-block py-1 font-medium hover:text-orange">{{ $link->label }}</a></li>
+                        <li><a href="{{ $link->url }}" class="block py-1.5 font-medium hover:text-orange">{{ $link->label }}</a></li>
                     @endforeach
                 </ul>
             </nav>
