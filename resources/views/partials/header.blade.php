@@ -67,8 +67,11 @@
             <x-img :src="$settings['logo'] ?? '/images/site/logo.webp'" :alt="$settings['brand_name'] ?? 'Go Rail Travel'" class="h-auto w-36" />
             <button type="button" @click="mobile = false" class="p-2" aria-label="Close menu"><x-icon name="close" class="size-7" /></button>
         </div>
-        <nav aria-label="Mobile" class="px-4 pb-28">
-            @include('partials.menu.mobile', ['items' => $items, 'depth' => 0])
-        </nav>
+        {{-- Built only when the menu is opened: it repeats every link and is large. --}}
+        <template x-if="mobile">
+            <nav aria-label="Mobile" class="px-4 pb-28">
+                @include('partials.menu.mobile', ['items' => $items, 'depth' => 0])
+            </nav>
+        </template>
     </div>
 </header>
