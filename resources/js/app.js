@@ -62,6 +62,27 @@ Alpine.data('bulkSelect', () => ({
 }));
 
 /** Arrow buttons for a scroll-snap row. Swiping and keyboard scrolling work without it. */
+/** Dots under a phone swipe row: they follow the scroll position and jump to a card when tapped. */
+Alpine.data('swipe', () => ({
+    count: 0,
+    active: 0,
+    init() {
+        this.$nextTick(() => { this.count = this.$refs.track.children.length; });
+    },
+    step() {
+        const track = this.$refs.track;
+        const first = track.firstElementChild;
+        return first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 0;
+    },
+    sync() {
+        const step = this.step();
+        if (step) this.active = Math.min(this.count - 1, Math.round(this.$refs.track.scrollLeft / step));
+    },
+    go(index) {
+        this.$refs.track.scrollTo({ left: index * this.step(), behavior: 'smooth' });
+    },
+}));
+
 Alpine.data('carousel', () => ({
     move(direction) {
         const track = this.$refs.track;

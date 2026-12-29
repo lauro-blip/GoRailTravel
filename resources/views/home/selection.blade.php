@@ -3,7 +3,8 @@
     <p class="eyebrow">Tour Collections</p>
     <h2 class="section-title mt-2">{!! \App\Support\Headline::html($selection['title']) !!}</h2>
     <p class="section-text !max-w-[760px]">{{ $selection['text'] }}</p>
-    <ul class="mx-auto mt-12 grid max-w-[1300px] gap-6 text-left sm:grid-cols-2 md:mt-16 lg:grid-cols-3 lg:gap-8">
+    <div x-data="swipe" class="mx-auto mt-12 max-w-[1300px] md:mt-16">
+    <ul x-ref="track" @scroll.passive="sync()" tabindex="0" aria-label="Tour collections" class="swipe grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         @foreach ($selection['cards'] as $card)
             <li class="group flex flex-col overflow-hidden rounded-card bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgb(5_30_52/0.2)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                 <a href="{{ $card['url'] }}" tabindex="-1" aria-hidden="true" class="relative block h-[225px] overflow-hidden">
@@ -30,4 +31,6 @@
             </li>
         @endforeach
     </ul>
+    <x-swipe-dots />
+    </div>
 </section>

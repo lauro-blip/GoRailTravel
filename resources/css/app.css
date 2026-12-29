@@ -99,6 +99,25 @@
     .arrow { @apply absolute top-1/2 z-10 hidden -translate-y-1/2 rounded-[4px] bg-blue p-2.5 text-white hover:bg-navy md:block; }
 }
 
+/* Phones: card grids become one swipeable row with the next card peeking in (see x-data="swipe"). */
+@media (max-width: 639px) {
+    .swipe {
+        display: flex;
+        gap: 1rem;
+        margin-inline: -1rem;
+        padding: 0 1rem 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1rem;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+    .swipe::-webkit-scrollbar { display: none; }
+    .swipe > * { flex: 0 0 85%; min-width: 0; scroll-snap-align: start; }
+}
+.swipe-dots { display: flex; justify-content: center; }
+@media (min-width: 640px) { .swipe-dots { display: none; } }
+
 .partner-track { animation: ticker var(--partner-time, 40s) linear infinite; will-change: transform; }
 .partner-strip:hover .partner-track { animation-play-state: paused; }
 .ticker { animation: ticker 60s linear infinite; }

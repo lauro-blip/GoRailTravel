@@ -5,7 +5,8 @@
     @if ($eyebrow)<div class="text-center"><p class="eyebrow">{{ $eyebrow }}</p></div>@endif
     @if ($title)<h2 class="mt-3 text-center font-display text-[32px] font-bold md:text-[60px]">{!! \App\Support\Headline::html($title) !!}</h2>@endif
     @if ($intro)<p class="eyebrow-sub">{{ $intro }}</p>@endif
-    <ul class="mx-auto mt-12 grid max-w-[1380px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div x-data="swipe" class="mx-auto mt-12 max-w-[1380px]">
+    <ul x-ref="track" @scroll.passive="sync()" tabindex="0" aria-label="{{ $title ? strip_tags($title) : 'Why choose us' }}" class="swipe grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($items as $item)
             <li class="border border-white/20 bg-navy/70 p-7">
                 <x-icon :name="$item['icon']" class="size-9 text-orange" />
@@ -14,4 +15,6 @@
             </li>
         @endforeach
     </ul>
+    <x-swipe-dots dark />
+    </div>
 </section>

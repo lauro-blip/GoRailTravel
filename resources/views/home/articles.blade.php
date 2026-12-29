@@ -2,8 +2,8 @@
     <p class="eyebrow">From the Blog</p>
     <h2 class="mt-2 font-display text-[32px] font-bold text-navy-soft md:text-[56px]">Explore Our <span class="headline-accent">Articles</span></h2>
     <p class="eyebrow-sub">Ideas and guides to help you plan your rail journey.</p>
-    <div class="mx-auto mt-12 max-w-[1260px] text-left">
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div x-data="swipe" class="mx-auto mt-12 max-w-[1260px] text-left">
+        <div x-ref="track" @scroll.passive="sync()" tabindex="0" role="region" aria-label="Articles" class="swipe grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($posts as $post)
                 <article class="flex flex-col bg-white p-2.5 shadow-card">
                     @if ($src = \App\Support\Img::url($post->image))<x-img :src="$src" :alt="$post->title" class="h-[250px] w-full object-cover" />@endif
@@ -15,5 +15,6 @@
                 </article>
             @endforeach
         </div>
+        <x-swipe-dots />
     </div>
 </section>

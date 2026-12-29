@@ -3,7 +3,8 @@
     <h2 class="section-title mt-2">Our <span class="headline-accent">Gallery</span></h2>
     <p class="section-text !max-w-[790px]">{{ $content['gallery_text'] }}</p>
     {{-- Three columns of short and tall tiles, as on the previous site. --}}
-    <ul class="mx-auto mt-12 grid max-w-[1390px] gap-5 text-left sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-[repeat(22,50px)] lg:gap-y-0">
+    <div x-data="swipe" class="mx-auto mt-12 max-w-[1390px]">
+    <ul x-ref="track" @scroll.passive="sync()" tabindex="0" aria-label="Gallery" class="swipe grid gap-5 text-left sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-[repeat(22,50px)] lg:gap-y-0">
         @foreach ($gallery as $item)
             @php($tours = \App\Support\GalleryPackages::for($item->title))
             <li class="group relative h-80 overflow-hidden lg:mb-5 lg:h-auto {{ in_array($loop->index, [1, 2, 5], true) ? 'lg:row-span-12' : 'lg:row-span-10' }}"
@@ -31,4 +32,6 @@
             </li>
         @endforeach
     </ul>
+    <x-swipe-dots />
+    </div>
 </section>

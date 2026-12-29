@@ -1,7 +1,10 @@
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    @foreach ($trending as $package)
-        <x-package-card :package="$package" />
-    @endforeach
+<div x-data="swipe">
+    <div x-ref="track" @scroll.passive="sync()" tabindex="0" role="region" aria-label="Trending vacations" class="swipe grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @foreach ($trending as $package)
+            <x-package-card :package="$package" />
+        @endforeach
+    </div>
+    <x-swipe-dots />
 </div>
 
 @if ($trending->hasPages())
