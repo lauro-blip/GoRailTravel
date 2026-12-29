@@ -102,6 +102,8 @@
 /* Phones: card grids become one swipeable row with the next card peeking in (see x-data="swipe"). */
 @media (max-width: 639px) {
     .swipe {
+        /* Positioned, so visually hidden labels inside the cards are clipped by the row instead of widening the page. */
+        position: relative;
         display: flex;
         gap: 1rem;
         margin-inline: -1rem;
