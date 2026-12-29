@@ -140,12 +140,6 @@
     .adm-pill { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize; }
 }
 
-/* Skip rendering of below-the-fold home sections until they near the viewport. */
-#main > section:nth-of-type(n+2) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 700px;
-}
-
 @layer components {
     .wys-bar { @apply flex flex-wrap items-center gap-1 rounded-t-lg border border-b-0 border-black/20 bg-black/5 p-1.5; }
     .wys-btn { @apply min-w-8 rounded px-2 py-1 text-sm font-semibold text-navy hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue/40; }
