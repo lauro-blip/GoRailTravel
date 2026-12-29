@@ -4,6 +4,7 @@
     use App\Support\Img;
 
     $gallery = Img::urls($package->gallery) ?: array_filter([Img::url($package->social_image)]);
+    $gallerySets = array_map(fn ($g) => Img::srcset($g), array_values($gallery));
     $days = $package->itineraryDays->sortBy('sort_order')->values();
     $features = ['train' => 'Scenic First-Class Rail Travel', 'user' => 'Expert Local Guides', 'briefcase' => 'Handpicked Accommodations',
                  'clipboard' => 'Seamless Itinerary Planning', 'users' => 'Inclusive Excursion Activities', 'route' => 'Luggage Handling Services'];
@@ -20,12 +21,12 @@
         </div>
         @if ($gallery)
             <div x-data="{ current: 0 }" class="min-w-0">
-                <img src="{{ $gallery[0] }}" :src="@js($gallery)[current]" alt="{{ $package->title }}" fetchpriority="high" class="aspect-[16/9] w-full rounded-card object-cover">
+                <img src="{{ $gallery[0] }}" :src="@js(array_values($gallery))[current]" @if ($gallerySets[0]) srcset="{{ $gallerySets[0] }}" :srcset="@js($gallerySets)[current]" sizes="(min-width: 1024px) 760px, 100vw" @endif alt="{{ $package->title }}" fetchpriority="high" class="aspect-[16/9] w-full rounded-card object-cover">
                 @if (count($gallery) > 1)
                     <div class="mt-2 flex gap-2 overflow-x-auto">
                         @foreach ($gallery as $i => $image)
                             <button type="button" @click="current = {{ $i }}" class="w-24 shrink-0 border-2" :class="current === {{ $i }} ? 'border-orange' : 'border-transparent'" aria-label="Show photo {{ $i + 1 }}">
-                                <img src="{{ $image }}" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                                <img src="{{ $image }}" @if ($gallerySets[$i] ?? null) srcset="{{ $gallerySets[$i] }}" sizes="96px" @endif alt="" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover">
                             </button>
                         @endforeach
                     </div>
